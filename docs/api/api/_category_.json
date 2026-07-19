@@ -1,0 +1,10 @@
+{
+  "label": "Version",
+  "position": 2,
+  "collapsed": true,
+  "key": "api-api",
+  "link": {
+    "type": "generated-index",
+    "description": "Version functions."
+  }
+}

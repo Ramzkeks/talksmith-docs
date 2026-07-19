@@ -1,0 +1,28 @@
+---
+title: "Variable catalog"
+description: "All bundled Talksmith placeholders."
+sidebar_position: 4
+---
+
+
+## Syntax
+
+<code>&#123;id&#125;</code> calls a resolver without an argument. <code>&#123;id:argument&#125;</code> passes a bounded string argument.
+
+## Bundled variables
+
+| Integration | IDs |
+| --- | --- |
+| Generic inventory | <code>inventory.item_count:itemID</code> |
+| PointShop 1 | <code>pointshop.points</code> |
+| Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
+| GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |
+| Barney | <code>barney.item_count:itemID</code>, <code>barney.free_weight</code> |
+| DarkRP Leveling | <code>darkrp_leveling.level</code>, <code>darkrp_leveling.xp</code>, <code>darkrp_leveling.max_xp</code> |
+| DarkRP Multi Character | <code>darkrp_multicharacter.name</code>, <code>darkrp_multicharacter.index</code>, <code>darkrp_multicharacter.job</code> |
+| Advanced Character Creator | <code>advanced_character_creator.name</code>, <code>advanced_character_creator.first_name</code>, <code>advanced_character_creator.last_name</code>, <code>advanced_character_creator.id</code>, <code>advanced_character_creator.job</code>, <code>advanced_character_creator.faction</code>, <code>advanced_character_creator.faction_id</code> |
+| StormFox 2 | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> |
+| ULib | <code>ulib.usergroup</code> |
+| sAdmin | <code>sadmin.usergroup</code> |
+
+An unknown or disabled variable remains visible as a placeholder. Resolver errors and nil become an empty string. Each resolver result is limited to 512 Unicode characters.

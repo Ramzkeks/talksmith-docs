@@ -1,0 +1,10 @@
+{
+  "label": "Actions",
+  "position": 6,
+  "collapsed": true,
+  "key": "api-actions",
+  "link": {
+    "type": "generated-index",
+    "description": "Actions functions."
+  }
+}

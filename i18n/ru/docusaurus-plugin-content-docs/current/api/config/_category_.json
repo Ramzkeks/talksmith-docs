@@ -1,0 +1,10 @@
+{
+  "label": "Конфигурация",
+  "position": 3,
+  "collapsed": true,
+  "key": "api-config",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Конфигурация."
+  }
+}

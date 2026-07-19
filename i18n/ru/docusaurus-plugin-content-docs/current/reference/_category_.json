@@ -1,0 +1,10 @@
+{
+  "label": "Справочник",
+  "position": 8,
+  "collapsed": true,
+  "key": "section-reference",
+  "link": {
+    "type": "generated-index",
+    "description": "Каталоги и лимиты."
+  }
+}

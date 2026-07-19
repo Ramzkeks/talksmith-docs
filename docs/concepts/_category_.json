@@ -1,0 +1,10 @@
+{
+  "label": "Concepts",
+  "position": 5,
+  "collapsed": true,
+  "key": "section-concepts",
+  "link": {
+    "type": "generated-index",
+    "description": "Schema, logic, and persistence."
+  }
+}

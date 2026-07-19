@@ -1,0 +1,10 @@
+{
+  "label": "Developers",
+  "position": 7,
+  "collapsed": true,
+  "key": "section-developers",
+  "link": {
+    "type": "generated-index",
+    "description": "Architecture and extension."
+  }
+}

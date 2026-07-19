@@ -1,0 +1,10 @@
+{
+  "label": "Начало работы",
+  "position": 2,
+  "collapsed": false,
+  "key": "section-getting-started",
+  "link": {
+    "type": "generated-index",
+    "description": "Установка и первый диалог."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Условия",
+  "position": 7,
+  "collapsed": true,
+  "key": "api-conditions",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Условия."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Talksmith Studio",
+  "position": 3,
+  "collapsed": true,
+  "key": "section-studio",
+  "link": {
+    "type": "generated-index",
+    "description": "Визуальный редактор."
+  }
+}

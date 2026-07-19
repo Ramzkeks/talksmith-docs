@@ -1,0 +1,10 @@
+{
+  "label": "Диалоги",
+  "position": 4,
+  "collapsed": true,
+  "key": "api-dialogues",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Диалоги."
+  }
+}

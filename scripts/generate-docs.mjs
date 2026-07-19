@@ -1,0 +1,144 @@
+import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {pages} from './content.mjs';
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const siteDir = resolve(scriptDir, '..');
+const guideRoot = join(siteDir, 'developer-guides');
+const enRoot = join(siteDir, 'docs');
+const ruRoot = join(siteDir, 'i18n', 'ru', 'docusaurus-plugin-content-docs', 'current');
+const utf8 = 'utf8';
+
+function ensureDirectory(path) {
+  mkdirSync(path, {recursive: true});
+}
+
+function write(path, content) {
+  ensureDirectory(dirname(path));
+  writeFileSync(path, content.replace(/\r\n/g, '\n').trimEnd() + '\n', utf8);
+}
+
+function yamlText(value) {
+  return JSON.stringify(String(value));
+}
+
+function frontmatter(page, locale) {
+  const title = page.title[locale] || page.title.en;
+  const description = page.description[locale] || page.description.en;
+  return `---\ntitle: ${yamlText(title)}\ndescription: ${yamlText(description)}\nsidebar_position: ${page.position}\n---\n\n`;
+}
+
+for (const page of pages) {
+  write(join(enRoot, page.path), frontmatter(page, 'en') + page.content.en);
+  write(join(ruRoot, page.path), frontmatter(page, 'ru') + page.content.ru);
+}
+
+const categories = [
+  ['getting-started', 2, 'Начало работы', 'Getting started', 'Установка и первый диалог.', 'Installation and the first dialogue.'],
+  ['studio', 3, 'Talksmith Studio', 'Talksmith Studio', 'Визуальный редактор.', 'Visual editor.'],
+  ['runtime', 4, 'Runtime', 'Runtime', 'Разговор в игровом мире.', 'Conversation in the game world.'],
+  ['concepts', 5, 'Концепции', 'Concepts', 'Схема, логика и хранение.', 'Schema, logic, and persistence.'],
+  ['integrations', 6, 'Интеграции', 'Integrations', 'Адаптеры игровых систем.', 'Game system adapters.'],
+  ['developers', 7, 'Разработчикам', 'Developers', 'Архитектура и расширение.', 'Architecture and extension.'],
+  ['reference', 8, 'Справочник', 'Reference', 'Каталоги и лимиты.', 'Catalogs and limits.'],
+  ['api', 9, 'API', 'API', 'Публичный Lua API.', 'Public Lua API.'],
+];
+
+function categoryData(label, position, description, collapsed = true, key) {
+  return JSON.stringify({label, position, collapsed, key, link: {type: 'generated-index', description}}, null, 2);
+}
+
+for (const [directory, position, ruLabel, enLabel, ruDescription, enDescription] of categories) {
+  write(join(enRoot, directory, '_category_.json'), categoryData(enLabel, position, enDescription, directory !== 'getting-started', 'section-' + directory));
+  write(join(ruRoot, directory, '_category_.json'), categoryData(ruLabel, position, ruDescription, directory !== 'getting-started', 'section-' + directory));
+}
+
+const catalogSource = readFileSync(join(siteDir, 'src', 'data', 'apiCatalog.js'), utf8);
+const apiEntries = [];
+const entryPattern = /id: '([^']+)', group: '([^']+)', slug: '([^']+)', name: '([^']+)'/g;
+let match;
+while ((match = entryPattern.exec(catalogSource)) !== null) {
+  apiEntries.push({id: match[1], group: match[2], slug: match[3], name: match[4]});
+}
+
+if (apiEntries.length < 40) {
+  throw new Error(`Expected at least 40 API entries, found ${apiEntries.length}`);
+}
+
+const groupLabels = {
+  api: ['Версия', 'Version'],
+  config: ['Конфигурация', 'Configuration'],
+  dialogues: ['Диалоги', 'Dialogues'],
+  actors: ['Actor', 'Actors'],
+  actions: ['Действия', 'Actions'],
+  conditions: ['Условия', 'Conditions'],
+  validation: ['Валидация', 'Validation'],
+  integrations: ['Интеграции', 'Integrations'],
+  providers: ['Providers', 'Providers'],
+  utils: ['Утилиты', 'Utilities'],
+};
+
+const groupOrder = Object.keys(groupLabels);
+for (const [index, group] of groupOrder.entries()) {
+  const [ruLabel, enLabel] = groupLabels[group];
+  write(join(enRoot, 'api', group, '_category_.json'), categoryData(enLabel, index + 2, enLabel + ' functions.', true, 'api-' + group));
+  write(join(ruRoot, 'api', group, '_category_.json'), categoryData(ruLabel, index + 2, 'Функции ' + ruLabel + '.', true, 'api-' + group));
+}
+
+const groupPositions = new Map();
+for (const entry of apiEntries) {
+  const position = (groupPositions.get(entry.group) || 0) + 1;
+  groupPositions.set(entry.group, position);
+  const shortName = entry.name.replace(/^Talksmith\./, '');
+  const ruDescription = `Справочник функции ${entry.name}: realm, сигнатура, параметры, возвраты и пример.`;
+  const enDescription = `${entry.name} reference: realm, signature, parameters, returns, and example.`;
+  const body = `import ApiFunction from '@site/src/components/ApiFunction';\n\n<ApiFunction id="${entry.id}" />`;
+  const ruPage = {title: {ru: shortName}, description: {ru: ruDescription}, position};
+  const enPage = {title: {en: shortName}, description: {en: enDescription}, position};
+  write(join(ruRoot, 'api', entry.group, `${entry.slug}.mdx`), frontmatter(ruPage, 'ru') + body);
+  write(join(enRoot, 'api', entry.group, `${entry.slug}.mdx`), frontmatter(enPage, 'en') + body);
+}
+
+function fullGuide(locale) {
+  const sourceName = locale === 'ru' ? 'developer-guide.ru.md' : 'developer-guide.en.md';
+  const source = readFileSync(join(guideRoot, sourceName), utf8)
+    .replace(/^# .*?\n+/, '')
+    .replace(/```mermaid/g, '```text')
+    .replace(/^\[[^\n]+\]\(developer-guide\.(?:en|ru)\.md\).*$/m, '');
+  const page = {
+    title: locale === 'ru' ? {ru: 'Полное руководство разработчика'} : {en: 'Complete developer guide'},
+    description: locale === 'ru'
+      ? {ru: 'Полная архитектура, API, интеграции, providers, hooks и checklist.'}
+      : {en: 'Complete architecture, API, integrations, providers, hooks, and checklist.'},
+    position: 6,
+  };
+  return frontmatter(page, locale) + source;
+}
+
+write(join(enRoot, 'developers', 'complete-guide.md'), fullGuide('en'));
+write(join(ruRoot, 'developers', 'complete-guide.md'), fullGuide('ru'));
+
+const navbarRu = {
+  title: {message: 'Talksmith', description: 'The title in the navbar'},
+  'item.label.Start': {message: 'Начало', description: 'Navbar item with label Start'},
+  'item.label.Studio': {message: 'Studio', description: 'Navbar item with label Studio'},
+  'item.label.Integrations': {message: 'Интеграции', description: 'Navbar item with label Integrations'},
+  'item.label.Developers': {message: 'Разработчикам', description: 'Navbar item with label Developers'},
+  'item.label.API': {message: 'API', description: 'Navbar item with label API'},
+};
+
+const footerRu = {
+  'link.title.Talksmith': {message: 'Talksmith', description: 'Footer link column title'},
+  'link.title.Development': {message: 'Разработка', description: 'Footer link column title'},
+  'link.item.label.Getting started': {message: 'Начало работы', description: 'Footer link item'},
+  'link.item.label.Talksmith Studio': {message: 'Talksmith Studio', description: 'Footer link item'},
+  'link.item.label.API': {message: 'API', description: 'Footer link item'},
+  'link.item.label.Integration guide': {message: 'Создание интеграции', description: 'Footer link item'},
+  copyright: {message: `Talksmith ${new Date().getFullYear()}.`, description: 'Footer copyright'},
+};
+
+write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'navbar.json'), JSON.stringify(navbarRu, null, 2));
+write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'footer.json'), JSON.stringify(footerRu, null, 2));
+
+console.log(`Generated ${pages.length + apiEntries.length + 1} documentation pages in Russian and English.`);

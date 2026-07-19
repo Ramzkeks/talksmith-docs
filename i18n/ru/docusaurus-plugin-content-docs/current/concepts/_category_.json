@@ -1,0 +1,10 @@
+{
+  "label": "Концепции",
+  "position": 5,
+  "collapsed": true,
+  "key": "section-concepts",
+  "link": {
+    "type": "generated-index",
+    "description": "Схема, логика и хранение."
+  }
+}

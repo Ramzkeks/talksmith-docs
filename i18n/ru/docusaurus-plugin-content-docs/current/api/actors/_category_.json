@@ -1,0 +1,10 @@
+{
+  "label": "Actor",
+  "position": 5,
+  "collapsed": true,
+  "key": "api-actors",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Actor."
+  }
+}

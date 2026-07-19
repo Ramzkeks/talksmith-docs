@@ -1,0 +1,30 @@
+---
+title: "Talksmith Studio"
+description: "Overview of the visual editor."
+sidebar_position: 1
+---
+
+
+Talksmith Studio combines the dialogue library, graph canvas, inspector, Problems, Preview, Actor tools, and server settings.
+
+## Interface areas
+
+| Area | Purpose |
+| --- | --- |
+| Left panel | Documents, search, presets, and library operations |
+| Canvas | Nodes, options, links, selection, pan, and zoom |
+| Right panel | Selected node or document properties |
+| Toolbar | Create, save, undo, redo, Preview, and utility actions |
+| Problems | Errors and warnings with node navigation |
+
+## Live updates
+
+The Studio language changes immediately. Open windows receive fresh configuration after server settings change. Enabling an integration rebuilds the editor catalog, so its actions, conditions, variables, and providers appear without reconnecting.
+
+## Unsaved changes
+
+Studio keeps local undo and redo history. Closing a modified document requires confirmation. Save uses an expected revision, preventing a newer server revision from being overwritten silently.
+
+## Input
+
+Text fields accept normal keyboard input. The canvas, Slider, and most editor operations are mouse-oriented; the Slider value can also be entered through its numeric field. Runtime supports number keys 1-6 when hotkeys are enabled.

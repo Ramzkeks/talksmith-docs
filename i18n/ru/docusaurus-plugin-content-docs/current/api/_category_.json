@@ -1,0 +1,10 @@
+{
+  "label": "API",
+  "position": 9,
+  "collapsed": true,
+  "key": "section-api",
+  "link": {
+    "type": "generated-index",
+    "description": "Публичный Lua API."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Интеграции",
+  "position": 6,
+  "collapsed": true,
+  "key": "section-integrations",
+  "link": {
+    "type": "generated-index",
+    "description": "Адаптеры игровых систем."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "label": "Validation",
+  "position": 8,
+  "collapsed": true,
+  "key": "api-validation",
+  "link": {
+    "type": "generated-index",
+    "description": "Validation functions."
+  }
+}

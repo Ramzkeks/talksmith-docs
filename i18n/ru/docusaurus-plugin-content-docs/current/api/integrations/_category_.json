@@ -1,0 +1,10 @@
+{
+  "label": "Интеграции",
+  "position": 9,
+  "collapsed": true,
+  "key": "api-integrations",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Интеграции."
+  }
+}

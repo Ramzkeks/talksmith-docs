@@ -1,0 +1,10 @@
+{
+  "label": "Reference",
+  "position": 8,
+  "collapsed": true,
+  "key": "section-reference",
+  "link": {
+    "type": "generated-index",
+    "description": "Catalogs and limits."
+  }
+}

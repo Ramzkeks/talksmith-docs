@@ -1,0 +1,26 @@
+{
+  "title": {
+    "message": "Talksmith",
+    "description": "The title in the navbar"
+  },
+  "item.label.Start": {
+    "message": "Начало",
+    "description": "Navbar item with label Start"
+  },
+  "item.label.Studio": {
+    "message": "Studio",
+    "description": "Navbar item with label Studio"
+  },
+  "item.label.Integrations": {
+    "message": "Интеграции",
+    "description": "Navbar item with label Integrations"
+  },
+  "item.label.Developers": {
+    "message": "Разработчикам",
+    "description": "Navbar item with label Developers"
+  },
+  "item.label.API": {
+    "message": "API",
+    "description": "Navbar item with label API"
+  }
+}
