@@ -24,4 +24,45 @@ sidebar_position: 5
 | <code>talksmith.actions.events</code> | Server events |
 | <code>talksmith.wire.manage</code> | Wiremod I/O |
 
-Every permission defaults to <code>superadmin</code>. Talksmith registers CAMI privileges and can consult supported permission systems. Publishing permission does not replace action permission: a document with an economy operation requires both categories.
+## How access sources are combined
+
+Every permission has a default minimum group of <code>superadmin</code>. Access is granted when at least one condition succeeds:
+
+- Garry's Mod reports the player as a native <code>superadmin</code>;
+- the player's SteamID64 is in Talksmith's individual list;
+- the player's group meets the configured minimum for that specific permission.
+
+Group permissions are read from sAdmin, ULX/ULib, or a CAMI-compatible admin mod. If several backends are available, Talksmith uses them in this order: sAdmin, ULX/ULib, CAMI. Groups continue to work alongside the individual list.
+
+A group member receives only the operations allowed for that level. An individual entry grants every Talksmith permission, but does not change the player's real group or grant anything outside the addon. After an entry is removed, the player may still retain separate rights through their group.
+
+:::warning
+A user with <code>talksmith.settings.manage</code> can change the individual list and therefore delegate every Talksmith permission. Treat this permission as full access management.
+:::
+
+## Individual superadmins
+
+Up to 16 accounts can be added by SteamID or SteamID64 on <strong>Settings → Permissions</strong>. The same list is available from the server console and RCON:
+
+~~~text
+talksmith_superadmin_add "STEAM_0:1:12345678"
+talksmith_superadmin_remove "STEAM_0:1:12345678"
+talksmith_superadmin_status
+talksmith_superadmin_clear
+~~~
+
+<code>talksmith_superadmin_status</code> prints the entire list and marks players as online or offline. The commands work only from the server console or RCON; a client console cannot use them.
+
+## Convar and storage
+
+The protected archived convar replaces the entire list:
+
+~~~text
+talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
+~~~
+
+SteamIDs are comma-separated, and an empty value clears the list. Unlike <code>talksmith_superadmin_add</code>, the convar does not append entries; it replaces all of them.
+
+Talksmith normalizes values to SteamID64 and stores the <code>superadmins</code> field in <code>data/talksmith/settings.json</code>. The list becomes active only after the JSON write succeeds; the previous version remains active if saving fails. Invalid, duplicate, or over-limit values are rejected.
+
+Publishing permission does not replace action permission: a document with an economy operation requires both categories.

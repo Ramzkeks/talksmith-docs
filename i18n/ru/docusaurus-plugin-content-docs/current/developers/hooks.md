@@ -26,6 +26,7 @@ sidebar_position: 3
 | <code>Talksmith.IntegrationSettingChanged</code> | id, enabled, status, reason | Настройка integration сохранена |
 | <code>Talksmith.ConfigChanged</code> | key, value, previous | Настройка Config сохранена |
 | <code>Talksmith.PermissionSettingChanged</code> | right, groups, actor | Группы permission сохранены |
+| <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Индивидуальный доступ изменён |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Список admin groups изменился |
 
 ## Клиент

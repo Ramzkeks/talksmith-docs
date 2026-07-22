@@ -24,4 +24,45 @@ sidebar_position: 5
 | <code>talksmith.actions.events</code> | Server events |
 | <code>talksmith.wire.manage</code> | Wiremod I/O |
 
-По умолчанию все права назначены <code>superadmin</code>. Talksmith регистрирует CAMI privileges и умеет сверяться с поддерживаемыми permission systems. Право публикации не заменяет action permission: документ с экономической операцией требует обе категории.
+## Как объединяются источники доступа
+
+По умолчанию минимальная группа для каждого права — <code>superadmin</code>. Доступ выдаётся, если выполняется хотя бы одно условие:
+
+- Garry's Mod считает игрока native <code>superadmin</code>;
+- SteamID64 игрока находится в индивидуальном списке Talksmith;
+- группа игрока достигает настроенного минимума для конкретного permission.
+
+Групповые права читаются из sAdmin, ULX/ULib или CAMI-совместимого админ-мода. Если доступно несколько backend, Talksmith использует их в порядке sAdmin, ULX/ULib, CAMI. Группы продолжают действовать параллельно с индивидуальным списком.
+
+Участник группы получает только разрешённые для его уровня операции. Индивидуальная запись выдаёт все permissions Talksmith, но не меняет настоящую группу игрока и ничего не разрешает за пределами аддона. После удаления записи игрок всё ещё может сохранить отдельные права через свою группу.
+
+:::warning
+Пользователь с <code>talksmith.settings.manage</code> может изменять индивидуальный список и тем самым делегировать все права Talksmith. Считайте это permission правом полного управления доступом.
+:::
+
+## Индивидуальные superadmin
+
+На странице <strong>Settings → Permissions</strong> можно добавить до 16 аккаунтов по SteamID или SteamID64. Тот же список доступен из серверной консоли и RCON:
+
+~~~text
+talksmith_superadmin_add "STEAM_0:1:12345678"
+talksmith_superadmin_remove "STEAM_0:1:12345678"
+talksmith_superadmin_status
+talksmith_superadmin_clear
+~~~
+
+Команда <code>talksmith_superadmin_status</code> выводит весь список и отмечает online/offline игроков. Команды работают только из серверной консоли или RCON; клиентская консоль не может ими воспользоваться.
+
+## Convar и хранение
+
+Защищённый архивируемый convar заменяет весь список:
+
+~~~text
+talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
+~~~
+
+SteamID разделяются запятыми, а пустое значение очищает список. В отличие от <code>talksmith_superadmin_add</code>, convar не добавляет записи к текущим, а полностью их заменяет.
+
+Talksmith нормализует значения в SteamID64 и сохраняет поле <code>superadmins</code> в <code>data/talksmith/settings.json</code>. Список активируется только после успешной записи JSON; при ошибке остаётся предыдущая версия. Некорректные, повторяющиеся и превышающие лимит значения отклоняются.
+
+Право публикации не заменяет action permission: документ с экономической операцией требует обе категории.

@@ -9,7 +9,7 @@ sidebar_position: 1
 
 - a Garry's Mod server with access to <code>garrysmod/addons</code>;
 - permission to restart the server or refresh Lua;
-- the <code>superadmin</code> group for initial permission setup;
+- a native <code>superadmin</code> or server-console/RCON access for initial permission setup;
 - third-party addons only for their matching integrations.
 
 ## Placement
@@ -30,15 +30,17 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 
 ## First verification
 
-1. Join as <code>superadmin</code>.
+1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
 2. Open the developer console and run <code>talksmith_editor</code>.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
 
+An individual entry grants every permission inside Talksmith only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
+
 ## Server data
 
-Talksmith creates files under <code>garrysmod/data/talksmith</code>. Do not copy presets there manually or edit active JSON while the server is running. Use Import and Export to move dialogues.
+Talksmith creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
 
 :::warning
 Do not grant publishing rights to untrusted groups. Documents can contain economy, inventory, job, and event actions, and the server checks them through separate permission categories.

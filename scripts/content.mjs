@@ -88,7 +88,7 @@ If Talksmith is new to you, follow Installation, Quick start, and First dialogue
 
 - сервер Garry's Mod с доступом к каталогу <code>garrysmod/addons</code>;
 - право перезапустить сервер или обновить Lua;
-- группа <code>superadmin</code> для исходной настройки прав;
+- native <code>superadmin</code> или доступ к серверной консоли/RCON для исходной настройки прав;
 - дополнительные аддоны нужны только для соответствующих интеграций.
 
 ## Размещение
@@ -109,15 +109,17 @@ garrysmod/
 
 ## Первая проверка
 
-1. Зайдите под <code>superadmin</code>.
+1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
 2. Откройте developer console и выполните <code>talksmith_editor</code>.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.
 
+Индивидуальная запись выдаёт все права только внутри Talksmith и не меняет настоящую группу игрока. Подробности и команды удаления, просмотра и очистки приведены на странице [Права](../reference/permissions.md).
+
 ## Данные сервера
 
-Talksmith создаёт файлы в <code>garrysmod/data/talksmith</code>. Не копируйте туда presets вручную и не редактируйте активные JSON во время работы сервера. Для переноса диалогов используйте Import и Export.
+Talksmith создаёт файлы в <code>garrysmod/data/talksmith</code>. Индивидуальный список и остальные серверные настройки сохраняются в <code>settings.json</code>. Не редактируйте активные JSON во время работы сервера; используйте Settings, серверную консоль или RCON. Для переноса диалогов используйте Import и Export.
 
 :::warning
 Не выдавайте право публикации недоверенным группам. Документ может содержать действия экономики, inventory, профессий и событий, а сервер проверяет их отдельными permission-категориями.
@@ -131,7 +133,7 @@ Talksmith создаёт файлы в <code>garrysmod/data/talksmith</code>. Н
 
 - a Garry's Mod server with access to <code>garrysmod/addons</code>;
 - permission to restart the server or refresh Lua;
-- the <code>superadmin</code> group for initial permission setup;
+- a native <code>superadmin</code> or server-console/RCON access for initial permission setup;
 - third-party addons only for their matching integrations.
 
 ## Placement
@@ -152,15 +154,17 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 
 ## First verification
 
-1. Join as <code>superadmin</code>.
+1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
 2. Open the developer console and run <code>talksmith_editor</code>.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
 
+An individual entry grants every permission inside Talksmith only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
+
 ## Server data
 
-Talksmith creates files under <code>garrysmod/data/talksmith</code>. Do not copy presets there manually or edit active JSON while the server is running. Use Import and Export to move dialogues.
+Talksmith creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
 
 :::warning
 Do not grant publishing rights to untrusted groups. Documents can contain economy, inventory, job, and event actions, and the server checks them through separate permission categories.
@@ -1381,6 +1385,7 @@ The expected status after enabling and successful detection is <code>available</
 | <code>Talksmith.IntegrationSettingChanged</code> | id, enabled, status, reason | Настройка integration сохранена |
 | <code>Talksmith.ConfigChanged</code> | key, value, previous | Настройка Config сохранена |
 | <code>Talksmith.PermissionSettingChanged</code> | right, groups, actor | Группы permission сохранены |
+| <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Индивидуальный доступ изменён |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Список admin groups изменился |
 
 ## Клиент
@@ -1420,6 +1425,7 @@ The expected status after enabling and successful detection is <code>available</
 | <code>Talksmith.IntegrationSettingChanged</code> | id, enabled, status, reason | Integration setting saved |
 | <code>Talksmith.ConfigChanged</code> | key, value, previous | Config setting saved |
 | <code>Talksmith.PermissionSettingChanged</code> | right, groups, actor | Permission groups saved |
+| <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Individual access changed |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Admin group list changed |
 
 ## Client
@@ -1841,7 +1847,48 @@ An unknown or disabled variable remains visible as a placeholder. Resolver error
 | <code>talksmith.actions.events</code> | Server events |
 | <code>talksmith.wire.manage</code> | Wiremod I/O |
 
-По умолчанию все права назначены <code>superadmin</code>. Talksmith регистрирует CAMI privileges и умеет сверяться с поддерживаемыми permission systems. Право публикации не заменяет action permission: документ с экономической операцией требует обе категории.
+## Как объединяются источники доступа
+
+По умолчанию минимальная группа для каждого права — <code>superadmin</code>. Доступ выдаётся, если выполняется хотя бы одно условие:
+
+- Garry's Mod считает игрока native <code>superadmin</code>;
+- SteamID64 игрока находится в индивидуальном списке Talksmith;
+- группа игрока достигает настроенного минимума для конкретного permission.
+
+Групповые права читаются из sAdmin, ULX/ULib или CAMI-совместимого админ-мода. Если доступно несколько backend, Talksmith использует их в порядке sAdmin, ULX/ULib, CAMI. Группы продолжают действовать параллельно с индивидуальным списком.
+
+Участник группы получает только разрешённые для его уровня операции. Индивидуальная запись выдаёт все permissions Talksmith, но не меняет настоящую группу игрока и ничего не разрешает за пределами аддона. После удаления записи игрок всё ещё может сохранить отдельные права через свою группу.
+
+:::warning
+Пользователь с <code>talksmith.settings.manage</code> может изменять индивидуальный список и тем самым делегировать все права Talksmith. Считайте это permission правом полного управления доступом.
+:::
+
+## Индивидуальные superadmin
+
+На странице <strong>Settings → Permissions</strong> можно добавить до 16 аккаунтов по SteamID или SteamID64. Тот же список доступен из серверной консоли и RCON:
+
+~~~text
+talksmith_superadmin_add "STEAM_0:1:12345678"
+talksmith_superadmin_remove "STEAM_0:1:12345678"
+talksmith_superadmin_status
+talksmith_superadmin_clear
+~~~
+
+Команда <code>talksmith_superadmin_status</code> выводит весь список и отмечает online/offline игроков. Команды работают только из серверной консоли или RCON; клиентская консоль не может ими воспользоваться.
+
+## Convar и хранение
+
+Защищённый архивируемый convar заменяет весь список:
+
+~~~text
+talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
+~~~
+
+SteamID разделяются запятыми, а пустое значение очищает список. В отличие от <code>talksmith_superadmin_add</code>, convar не добавляет записи к текущим, а полностью их заменяет.
+
+Talksmith нормализует значения в SteamID64 и сохраняет поле <code>superadmins</code> в <code>data/talksmith/settings.json</code>. Список активируется только после успешной записи JSON; при ошибке остаётся предыдущая версия. Некорректные, повторяющиеся и превышающие лимит значения отклоняются.
+
+Право публикации не заменяет action permission: документ с экономической операцией требует обе категории.
 `, String.raw`
 | Permission | Purpose |
 | --- | --- |
@@ -1862,7 +1909,48 @@ An unknown or disabled variable remains visible as a placeholder. Resolver error
 | <code>talksmith.actions.events</code> | Server events |
 | <code>talksmith.wire.manage</code> | Wiremod I/O |
 
-Every permission defaults to <code>superadmin</code>. Talksmith registers CAMI privileges and can consult supported permission systems. Publishing permission does not replace action permission: a document with an economy operation requires both categories.
+## How access sources are combined
+
+Every permission has a default minimum group of <code>superadmin</code>. Access is granted when at least one condition succeeds:
+
+- Garry's Mod reports the player as a native <code>superadmin</code>;
+- the player's SteamID64 is in Talksmith's individual list;
+- the player's group meets the configured minimum for that specific permission.
+
+Group permissions are read from sAdmin, ULX/ULib, or a CAMI-compatible admin mod. If several backends are available, Talksmith uses them in this order: sAdmin, ULX/ULib, CAMI. Groups continue to work alongside the individual list.
+
+A group member receives only the operations allowed for that level. An individual entry grants every Talksmith permission, but does not change the player's real group or grant anything outside the addon. After an entry is removed, the player may still retain separate rights through their group.
+
+:::warning
+A user with <code>talksmith.settings.manage</code> can change the individual list and therefore delegate every Talksmith permission. Treat this permission as full access management.
+:::
+
+## Individual superadmins
+
+Up to 16 accounts can be added by SteamID or SteamID64 on <strong>Settings → Permissions</strong>. The same list is available from the server console and RCON:
+
+~~~text
+talksmith_superadmin_add "STEAM_0:1:12345678"
+talksmith_superadmin_remove "STEAM_0:1:12345678"
+talksmith_superadmin_status
+talksmith_superadmin_clear
+~~~
+
+<code>talksmith_superadmin_status</code> prints the entire list and marks players as online or offline. The commands work only from the server console or RCON; a client console cannot use them.
+
+## Convar and storage
+
+The protected archived convar replaces the entire list:
+
+~~~text
+talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
+~~~
+
+SteamIDs are comma-separated, and an empty value clears the list. Unlike <code>talksmith_superadmin_add</code>, the convar does not append entries; it replaces all of them.
+
+Talksmith normalizes values to SteamID64 and stores the <code>superadmins</code> field in <code>data/talksmith/settings.json</code>. The list becomes active only after the JSON write succeeds; the previous version remains active if saving fails. Invalid, duplicate, or over-limit values are rejected.
+
+Publishing permission does not replace action permission: a document with an economy operation requires both categories.
 `),
   },
   {
