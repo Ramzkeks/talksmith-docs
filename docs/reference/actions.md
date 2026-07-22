@@ -21,6 +21,8 @@ sidebar_position: 2
 | <code>core.close_dialogue</code> | none | safe |
 | <code>core.open_dialogue</code> | dialogue | safe, dependency preflight |
 
+Weapon actions are accepted only when their class is present in the active allowlist described on the [configuration page](configuration.md). Preview reports the action but does not grant or remove a real weapon.
+
 ## DarkRP
 
 These register only after DarkRP loads.

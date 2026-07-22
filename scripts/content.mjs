@@ -1456,6 +1456,8 @@ Client hooks are presentation signals. Never grant rewards or mutate server stat
 
 Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith allowlist.
 
+Списком разрешённого оружия можно управлять через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>. Операция требует права <code>talksmith.settings.manage</code>, проверяется на сервере и сохраняется в <code>data/talksmith/settings.json</code>. Если блок <code>allowed_weapons</code> изменён в Lua-конфиге, он имеет приоритет, а меню переходит в режим просмотра.
+
 ## Action sequences
 
 1. Все IDs и params повторно валидируются.
@@ -1482,6 +1484,8 @@ Only boolean, finite number, and string are allowed. Unknown keys and tables are
 ## Allowlists
 
 Models, weapons, teams, DarkRP jobs, sounds, remote audio hosts, and inventory entities are constrained by Config. Native addon policy does not replace the Talksmith allowlist.
+
+The weapon allowlist can be managed under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>. Changes require <code>talksmith.settings.manage</code>, are validated server-side, and persist in <code>data/talksmith/settings.json</code>. If the Lua <code>allowed_weapons</code> block differs from stock, it takes priority and the menu becomes read-only.
 
 ## Action sequences
 
@@ -1583,6 +1587,14 @@ The current build restores keyboard and mouse input when focus returns. If it re
 
 <code>allowed_models</code>, <code>allowed_weapons</code>, <code>allowed_teams</code>, <code>allowed_darkrp_jobs</code>, <code>allowed_inventory_entities</code>, <code>allowed_sounds</code>, <code>allowed_remote_audio_hosts</code> и <code>allowed_themes</code> ограничивают пользовательские документы.
 
+## Разрешённое оружие
+
+Действия <code>core.give_weapon</code>, <code>core.take_weapon</code> и условия, связанные с оружием, используют активный серверный список разрешений. По умолчанию суперадминистратор управляет им через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>: можно просматривать список, добавлять классы и удалять их без правки файлов.
+
+Изменения применяются сразу и сохраняются в <code>data/talksmith/settings.json</code>. Нужное право — <code>talksmith.settings.manage</code>. Список ограничен 256 уникальными записями; класс содержит не более 64 символов и может использовать строчные <code>a-z</code>, цифры и <code>_</code>.
+
+Если владелец сервера вручную изменил блок <code>allowed_weapons</code> в Lua-конфиге относительно штатного списка, включается переопределение из Lua. Код становится авторитетным источником: Studio показывает фактический список, но блокирует добавление и удаление через меню. Некорректный Lua-список блокирует оружейные действия до исправления.
+
 ## Integrations и language
 
 <code>integrations</code> хранит enabled state. <code>language</code> принимает ru или en. Смена языка и catalog передаются открытым Studio без переподключения.
@@ -1612,6 +1624,14 @@ The current build restores keyboard and mouse input when focus returns. If it re
 
 <code>allowed_models</code>, <code>allowed_weapons</code>, <code>allowed_teams</code>, <code>allowed_darkrp_jobs</code>, <code>allowed_inventory_entities</code>, <code>allowed_sounds</code>, <code>allowed_remote_audio_hosts</code>, and <code>allowed_themes</code> constrain user-authored documents.
 
+## Weapon allowlist
+
+The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
+
+Changes apply immediately and persist in <code>data/talksmith/settings.json</code>. The required permission is <code>talksmith.settings.manage</code>. The list accepts up to 256 unique entries; each class is at most 64 characters and may contain lowercase <code>a-z</code>, digits, and <code>_</code>.
+
+If a server owner manually changes the Lua <code>allowed_weapons</code> block from its stock value, Lua override becomes active. The code is then authoritative: Studio displays the effective list but disables menu add/remove. An invalid Lua list fails closed and blocks weapon actions until corrected.
+
 ## Integrations and language
 
 <code>integrations</code> stores enabled state. <code>language</code> accepts ru or en. Language and catalog changes propagate to open Studio windows without reconnecting.
@@ -1637,6 +1657,8 @@ The current build restores keyboard and mouse input when focus returns. If it re
 | <code>core.emit_event</code> | event, data | talksmith.actions.events, dangerous |
 | <code>core.close_dialogue</code> | none | safe |
 | <code>core.open_dialogue</code> | dialogue | safe, dependency preflight |
+
+Оружейные действия выполняются, только если класс есть в активном списке разрешений, описанном на [странице конфигурации](configuration.md). Предпросмотр показывает действие, но не выдаёт и не забирает настоящее оружие.
 
 ## DarkRP
 
@@ -1669,6 +1691,8 @@ Integration-specific IDs перечислены в [каталоге интег�
 | <code>core.emit_event</code> | event, data | talksmith.actions.events, dangerous |
 | <code>core.close_dialogue</code> | none | safe |
 | <code>core.open_dialogue</code> | dialogue | safe, dependency preflight |
+
+Weapon actions are accepted only when their class is present in the active allowlist described on the [configuration page](configuration.md). Preview reports the action but does not grant or remove a real weapon.
 
 ## DarkRP
 

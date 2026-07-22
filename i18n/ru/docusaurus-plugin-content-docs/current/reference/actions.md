@@ -21,6 +21,8 @@ sidebar_position: 2
 | <code>core.close_dialogue</code> | none | safe |
 | <code>core.open_dialogue</code> | dialogue | safe, dependency preflight |
 
+Оружейные действия выполняются, только если класс есть в активном списке разрешений, описанном на [странице конфигурации](configuration.md). Предпросмотр показывает действие, но не выдаёт и не забирает настоящее оружие.
+
 ## DarkRP
 
 Регистрируются только после загрузки DarkRP.

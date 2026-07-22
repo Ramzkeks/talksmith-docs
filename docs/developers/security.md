@@ -17,6 +17,8 @@ Only boolean, finite number, and string are allowed. Unknown keys and tables are
 
 Models, weapons, teams, DarkRP jobs, sounds, remote audio hosts, and inventory entities are constrained by Config. Native addon policy does not replace the Talksmith allowlist.
 
+The weapon allowlist can be managed under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>. Changes require <code>talksmith.settings.manage</code>, are validated server-side, and persist in <code>data/talksmith/settings.json</code>. If the Lua <code>allowed_weapons</code> block differs from stock, it takes priority and the menu becomes read-only.
+
 ## Action sequences
 
 1. Revalidate every ID and parameter set.

@@ -30,6 +30,14 @@ sidebar_position: 1
 
 <code>allowed_models</code>, <code>allowed_weapons</code>, <code>allowed_teams</code>, <code>allowed_darkrp_jobs</code>, <code>allowed_inventory_entities</code>, <code>allowed_sounds</code>, <code>allowed_remote_audio_hosts</code>, and <code>allowed_themes</code> constrain user-authored documents.
 
+## Weapon allowlist
+
+The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
+
+Changes apply immediately and persist in <code>data/talksmith/settings.json</code>. The required permission is <code>talksmith.settings.manage</code>. The list accepts up to 256 unique entries; each class is at most 64 characters and may contain lowercase <code>a-z</code>, digits, and <code>_</code>.
+
+If a server owner manually changes the Lua <code>allowed_weapons</code> block from its stock value, Lua override becomes active. The code is then authoritative: Studio displays the effective list but disables menu add/remove. An invalid Lua list fails closed and blocks weapon actions until corrected.
+
 ## Integrations and language
 
 <code>integrations</code> stores enabled state. <code>language</code> accepts ru or en. Language and catalog changes propagate to open Studio windows without reconnecting.
