@@ -818,6 +818,10 @@ Callbacks commonly receive <code>player</code>, <code>actor</code>, <code>sessio
 
 Хранилище ограничивает размер, проверяет JSON и не перезаписывает повреждённый файл молча. Лог сообщает путь и причину. Администратор должен восстановить корректную копию или удалить только конкретный повреждённый файл после backup.
 
+## Подтверждение записи
+
+Garry's Mod обычно возвращает boolean из <code>file.Write</code>. Если серверное окружение или другой addon возвращает неоднозначное значение после фактической записи, Talksmith перечитывает целевой файл. Операция считается успешной только при точном совпадении содержимого. Поэтому настройки и реестр диалогов обновляются сразу, но настоящий отказ записи по-прежнему возвращает ошибку.
+
 ## Revision control
 
 Каждая успешная публикация увеличивает <code>meta.revision</code>. Studio отправляет expected revision. Если сервер уже содержит другую revision, сохранение отклоняется как conflict, а пользователь должен загрузить свежую версию и повторить изменения.
@@ -839,6 +843,10 @@ Callbacks commonly receive <code>player</code>, <code>actor</code>, <code>sessio
 ## Corrupt data
 
 Storage limits size, validates JSON, and does not silently overwrite a corrupt file. Logs include the path and reason. An administrator should restore a valid copy or remove only the specific damaged file after taking a backup.
+
+## Write confirmation
+
+Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
 
 ## Revision control
 

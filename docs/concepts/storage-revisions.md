@@ -19,6 +19,10 @@ sidebar_position: 3
 
 Storage limits size, validates JSON, and does not silently overwrite a corrupt file. Logs include the path and reason. An administrator should restore a valid copy or remove only the specific damaged file after taking a backup.
 
+## Write confirmation
+
+Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
+
 ## Revision control
 
 Every successful publish increases <code>meta.revision</code>. Studio sends the expected revision. If the server already holds a different revision, save is rejected as a conflict, and the editor must load the current version before applying changes again.
