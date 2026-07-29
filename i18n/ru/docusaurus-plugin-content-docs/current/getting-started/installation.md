@@ -31,7 +31,7 @@ garrysmod/
 ## Первая проверка
 
 1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
-2. Откройте developer console и выполните <code>talksmith_editor</code>.
+2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.

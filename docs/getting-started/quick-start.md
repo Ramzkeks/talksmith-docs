@@ -7,7 +7,7 @@ sidebar_position: 2
 
 ## Working path
 
-1. Open Studio by running <code>talksmith_editor</code> in the developer console.
+1. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
 2. Create a dialogue and assign a safe ID such as <code>city_medic</code>.
 3. Select the <code>greeting</code> start node.
 4. Enter the Actor line.

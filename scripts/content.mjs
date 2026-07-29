@@ -110,7 +110,7 @@ garrysmod/
 ## Первая проверка
 
 1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
-2. Откройте developer console и выполните <code>talksmith_editor</code>.
+2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.
@@ -155,7 +155,7 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 ## First verification
 
 1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
-2. Open the developer console and run <code>talksmith_editor</code>.
+2. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
@@ -182,7 +182,7 @@ Back up <code>data/talksmith</code> before replacing addon files. Replace only t
     content: T(String.raw`
 ## Рабочий маршрут
 
-1. Откройте Studio командой <code>talksmith_editor</code> в developer console.
+1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
 2. Нажмите создание диалога и задайте безопасный ID, например <code>city_medic</code>.
 3. Выберите стартовый узел <code>greeting</code>.
 4. Введите реплику Actor.
@@ -214,7 +214,7 @@ Studio отправляет документ на сервер. Сервер п�
 `, String.raw`
 ## Working path
 
-1. Open Studio by running <code>talksmith_editor</code> in the developer console.
+1. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
 2. Create a dialogue and assign a safe ID such as <code>city_medic</code>.
 3. Select the <code>greeting</code> start node.
 4. Enter the Actor line.
@@ -322,6 +322,14 @@ Talksmith Studio объединяет библиотеку диалогов, г�
 | Toolbar | Создание, сохранение, undo, redo, Preview и служебные действия |
 | Problems | Ошибки и предупреждения с переходом к узлу |
 
+## Открытие Studio
+
+Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
+
+## Выбор действий и условий
+
+Кнопки **Добавить действие** и **Добавить условие** открывают каталог с поиском и прокруткой вместо длинного выпадающего списка. Записи сгруппированы по встроенным возможностям Talksmith и источникам интеграций; для каждой показаны локализованное название, краткое описание, стабильный ID и источник. Поиск учитывает все эти поля, поэтому каталог остаётся удобным даже при большом количестве интеграций.
+
 ## Живые обновления
 
 Язык Studio меняется сразу. После изменения серверных настроек открытое окно получает свежую конфигурацию. При включении интеграции сервер пересобирает editor catalog, поэтому её действия, условия, переменные и providers появляются без перезахода.
@@ -345,6 +353,14 @@ Talksmith Studio combines the dialogue library, graph canvas, inspector, Problem
 | Right panel | Selected node or document properties |
 | Toolbar | Create, save, undo, redo, Preview, and utility actions |
 | Problems | Errors and warnings with node navigation |
+
+## Opening Studio
+
+Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+
+## Choosing actions and conditions
+
+The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
 
 ## Live updates
 
