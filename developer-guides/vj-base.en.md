@@ -270,3 +270,6 @@ Neither condition spawns NPCs, starts combat, or grants rewards. An unset result
 | Old test cannot be repeated | Completion/reward flags still set, or old target/attempt still exists |
 
 Preview does not execute server actions: it cannot verify actual spawning, AI, combat, or money. Test a published dialogue in the world. Before resetting flags, finish or remove the old target and end the conversation. Reset only this quest's keys through `core.clear_flag` in an administrator-only test dialogue or trusted server code. Clearing flags alone does not cancel a live attempt, and that attempt can write them again. Do not ship unrestricted reset responses to players. No test script installation is required to follow this guide.
+
+
+For playtesting, use the [Player flags window](../studio/player-flags.md) to inspect and reset this quest’s flags without console commands. End active conversations and combat before editing.

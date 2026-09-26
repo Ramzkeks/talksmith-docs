@@ -16,6 +16,8 @@ sidebar_position: 5
 | <code>talksmith.settings.manage</code> | Менять server settings |
 | <code>talksmith.integrations.manage</code> | Включать integrations |
 | <code>talksmith.diagnostics.view</code> | Смотреть diagnostics |
+| <code>talksmith.flags.view</code> | Смотреть флаги игроков онлайн |
+| <code>talksmith.flags.manage</code> | Менять флаги игроков; также нужно flags.view |
 | <code>talksmith.actions.dangerous</code> | Публиковать dangerous actions |
 | <code>talksmith.actions.economy</code> | Экономика |
 | <code>talksmith.actions.inventory</code> | Inventory, weapons, health, armor |

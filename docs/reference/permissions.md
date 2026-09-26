@@ -16,6 +16,8 @@ sidebar_position: 5
 | <code>talksmith.settings.manage</code> | Change server settings |
 | <code>talksmith.integrations.manage</code> | Enable integrations |
 | <code>talksmith.diagnostics.view</code> | View diagnostics |
+| <code>talksmith.flags.view</code> | View online players’ flags |
+| <code>talksmith.flags.manage</code> | Edit player flags; also requires flags.view |
 | <code>talksmith.actions.dangerous</code> | Publish dangerous actions |
 | <code>talksmith.actions.economy</code> | Economy |
 | <code>talksmith.actions.inventory</code> | Inventory, weapons, health, armor |

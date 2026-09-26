@@ -1867,6 +1867,8 @@ An unknown or disabled variable remains visible as a placeholder. Resolver error
 | <code>talksmith.settings.manage</code> | Менять server settings |
 | <code>talksmith.integrations.manage</code> | Включать integrations |
 | <code>talksmith.diagnostics.view</code> | Смотреть diagnostics |
+| <code>talksmith.flags.view</code> | Смотреть флаги игроков онлайн |
+| <code>talksmith.flags.manage</code> | Менять флаги игроков; также нужно flags.view |
 | <code>talksmith.actions.dangerous</code> | Публиковать dangerous actions |
 | <code>talksmith.actions.economy</code> | Экономика |
 | <code>talksmith.actions.inventory</code> | Inventory, weapons, health, armor |
@@ -1929,6 +1931,8 @@ Talksmith нормализует значения в SteamID64 и сохраня
 | <code>talksmith.settings.manage</code> | Change server settings |
 | <code>talksmith.integrations.manage</code> | Enable integrations |
 | <code>talksmith.diagnostics.view</code> | View diagnostics |
+| <code>talksmith.flags.view</code> | View online players’ flags |
+| <code>talksmith.flags.manage</code> | Edit player flags; also requires flags.view |
 | <code>talksmith.actions.dangerous</code> | Publish dangerous actions |
 | <code>talksmith.actions.economy</code> | Economy |
 | <code>talksmith.actions.inventory</code> | Inventory, weapons, health, armor |
@@ -2086,3 +2090,81 @@ Client editor functions are not public addon API and are intentionally omitted. 
 `),
   },
 ];
+
+
+pages.push({
+  path: 'studio/player-flags.md', position: 5,
+  title: T('Флаги игроков', 'Player flags'),
+  description: T('Просмотр и изменение прогресса квестов для тестирования.', 'Inspect and edit quest state for playtesting.'),
+  content: T(String.raw`
+## Открыть флаги игрока
+
+Нажмите **Флаги игроков** в верхней панели Talksmith Studio. Выберите игрока в списке слева: справа появятся его сохранённые флаги, типы и значения. В одиночной игре выберите себя. Отображаются игроки онлайн; боты и офлайн-аккаунты не включены.
+
+Поиск слева фильтрует игроков по имени или SteamID64. Поиск справа фильтрует имена флагов: введите текст и нажмите Enter. Переключатель **Только boolean true** скрывает остальные значения. Стрелки переключают страницы по 24 флага. Нажмите **Обновить**, чтобы получить актуальные значения из игры; список не обновляется непрерывно.
+
+## Добавить, изменить или удалить
+
+- **Добавить**: задайте уникальное имя, тип и значение.
+- **Изменить**: выберите строку и измените значение или тип. Имя существующего флага не переименовывается.
+- **Удалить**: выберите строку и подтвердите удаление.
+
+Типы: boolean — true или false; number — конечное число; string — текст без внешних кавычек, до 256 символов. Имя должно соответствовать обычным правилам ключей Talksmith. Удалённый флаг отсутствует; это не то же самое, что сохранённое false. Строки active, success и failed не являются boolean-значениями.
+
+После успешного сохранения появляется подтверждение сервера. При ошибке записи предыдущее значение сохраняется. Если флаг изменился после загрузки списка, операция отклоняется: обновите данные перед повтором. Если ответ не пришёл, сначала обновите список и проверьте результат, прежде чем повторять изменение.
+
+## Права доступа
+
+В **Настройки → Права** доступны отдельные права:
+
+| Право | Назначение |
+| --- | --- |
+| talksmith.flags.view | Просмотр флагов игроков онлайн |
+| talksmith.flags.manage | Добавление, изменение и удаление; также требуется право просмотра |
+
+Оба права по умолчанию назначены superadmin. Также необходим доступ к Studio. Сервер проверяет права при каждом запросе. Право редактирования позволяет менять прогресс чужих квестов — выдавайте его доверенным администраторам.
+
+## Повторное тестирование квеста
+
+Завершите разговор и активный бой игрока: пока они идут, редактирование блокируется. Найдите флаги нужного задания по префиксу и удалите только те, которые должны быть сброшены, включая флаги сдачи и получения награды. Затем снова поговорите с заказчиком.
+
+Изменение флагов не удаляет NPC, не отменяет попытку боя и не возвращает деньги или предметы. Ожидающую VJ-цель при необходимости удалите отдельно. Сброс флага получения награды может разрешить повторную выплату. Не сбрасывайте весь прогресс игрока ради одного задания.
+
+Окно использует общий стиль и систему модальных окон Studio. Закрытие списка флагов закрывает его дочерние окна; закрытие Studio закрывает все окна флагов. Для настройки боевых квестов см. [VJ Base](../integrations/vj-base.md).
+`, String.raw`
+## Open a player's flags
+
+Click **Player flags** in the Talksmith Studio toolbar. Select an online player on the left to see their saved flags, types, and values on the right. In single-player, select yourself. Bots and offline accounts are not listed.
+
+The left search filters names or SteamID64. The right search filters flag names: enter text and press Enter. **Only boolean true** hides other values. Use the arrows to navigate pages of 24 flags. Click **Refresh** to fetch current game state; the list does not update continuously.
+
+## Add, edit, or delete
+
+- **Add**: enter a unique name, type, and value.
+- **Edit**: select a row and change its value or type. Existing keys are not renamed.
+- **Delete**: select a row and confirm removal.
+
+Supported types: boolean — true or false; number — a finite number; string — literal text without surrounding quotes, up to 256 characters. Names follow the normal Talksmith flag-key rules. A deleted flag is absent, which differs from a stored false value. The strings active, success, and failed are not booleans.
+
+A server confirmation appears after a successful save. Failed writes preserve the old value. If a flag changed since the list was loaded, the edit is rejected: refresh before retrying. If a reply times out, refresh and inspect the server state before repeating an edit.
+
+## Permissions
+
+Configure these separately in **Settings → Permissions**:
+
+| Permission | Purpose |
+| --- | --- |
+| talksmith.flags.view | Inspect online players' flags |
+| talksmith.flags.manage | Add, edit, and delete flags; viewing permission is also required |
+
+Both default to superadmin. Studio access is also required. The server checks permissions for every request. Editing can alter other players' quest progress, so grant it only to trusted administrators.
+
+## Retest a quest
+
+End the player's conversation and active combat first: editing is blocked during either. Search for the quest's flag prefix and delete only the keys that should reset, including completion and reward-claimed flags. Then speak to the quest giver again.
+
+Editing flags does not remove NPCs, cancel combat attempts, or refund money/items. Remove a waiting VJ target separately if needed. Clearing a reward-claimed flag may permit another payout. Do not erase unrelated progress to reset one quest.
+
+The window uses Studio's shared theme and modal handling. Closing the flag list closes its child dialogs; closing Studio closes all flag windows. See [VJ Base](../integrations/vj-base.md) for combat quest setup.
+`),
+});
