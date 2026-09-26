@@ -96,7 +96,7 @@ Editor binding requires `talksmith.actors.manage`. Publishing combat/spawn actio
 
 ## Shared world and compatibility limits
 
-Combat is not an isolated instance or visibility phase. Everyone sees the NPC, which retains normal collisions and can be blocked by players or props. Other players can damage it during combat. Physgun movement is blocked during a scene. Direct damage from the combat target and projectiles with correct ownership is blocked against unrelated players/NPCs. Props, secondary explosions, fire, chain reactions, and assistance from other NPCs are not isolated.
+Combat is not an isolated instance or visibility phase. Everyone sees the NPC, which retains normal collisions and can be blocked by players or props. Other players can damage it during combat. Physgun movement is blocked during conversation and combat. Administrators can reposition a staged NPC while it waits; other addons’ ownership and physgun restrictions still apply. Direct damage from the combat target and projectiles with correct ownership is blocked against unrelated players/NPCs. Props, secondary explosions, fire, chain reactions, and assistance from other NPCs are not isolated.
 
 The adapter intercepts standard VJ methods and known callbacks on the individual entity, not globally on the class. Addons with custom Think logic, external timers, unusual projectile ownership, or API bypasses require separate checks/adapters. Avoid controllers and other AI tools during a scene. Complete suspension of arbitrary custom Lua timers is not guaranteed.
 
