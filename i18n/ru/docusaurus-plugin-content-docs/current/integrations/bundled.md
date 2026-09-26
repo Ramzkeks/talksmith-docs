@@ -1,6 +1,6 @@
 ---
 title: "Встроенные интеграции"
-description: "Все 12 встроенных адаптеров и их возможности."
+description: "Все 13 встроенных адаптеров и их возможности."
 sidebar_position: 2
 ---
 
@@ -9,6 +9,7 @@ sidebar_position: 2
 
 | ID | Поддерживаемый addon | Conditions | Actions | Variables / provider |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
@@ -26,6 +27,7 @@ sidebar_position: 2
 
 | Integration | Conditions | Actions | Variables | Providers |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |

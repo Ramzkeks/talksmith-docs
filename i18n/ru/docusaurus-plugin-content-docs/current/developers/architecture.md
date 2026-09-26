@@ -12,7 +12,7 @@ sidebar_position: 1
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | стабильные wrappers диалогов и версии |
 | <code>server</code> | permissions, storage, sessions, actions, Actor, network |
-| <code>integrations</code> | lifecycle, providers и 12 adapters |
+| <code>integrations</code> | lifecycle, providers и 13 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | игровые темы, typing, audio, input и camera |
 

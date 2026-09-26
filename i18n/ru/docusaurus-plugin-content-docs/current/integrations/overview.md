@@ -17,7 +17,7 @@ sidebar_position: 1
 | <code>unavailable</code> | Точный API не обнаружен |
 | <code>error</code> | detect завершился Lua error |
 
-Все 12 поставляемых интеграций имеют строгий detect и выключены по умолчанию, если не объявлены automatic. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
+Все 13 поставляемых интеграций имеют строгий detect и выключены по умолчанию, если не объявлены automatic. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
 
 ## Почему определения не исчезают
 

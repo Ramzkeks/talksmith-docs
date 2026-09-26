@@ -37,6 +37,7 @@ For a normal project repository, the workflow publishes to <code>https://OWNER.g
 - focused guides live in <code>scripts/content.mjs</code>;
 - function metadata lives in <code>src/data/apiCatalog.js</code>;
 - <code>scripts/generate-docs.mjs</code> writes localized Markdown and MDX;
+- bilingual VJ Base guide sources live in <code>developer-guides/vj-base.en.md</code> and <code>developer-guides/vj-base.ru.md</code>;
 - the complete developer guides are stored in <code>developer-guides</code> and imported during generation.
 
 Generated pages are committed so the documentation can be inspected without running the generator. Run <code>npm run docs:generate</code> after changing content or API metadata.

@@ -20,7 +20,7 @@ Talksmith - полноценная система нелинейных NPC-ди�
 - безопасный Preview без выдачи наград;
 - импорт, экспорт, presets и revision-контроль;
 - права для редактора, публикации, Actor, настроек и опасных действий;
-- 12 встроенных интеграций и универсальные providers.
+- 13 встроенных интеграций и универсальные providers.
 
 ## Кому предназначены разделы
 
@@ -56,7 +56,7 @@ Talksmith is a complete nonlinear NPC dialogue system for Garry's Mod servers. D
 - safe Preview without reward execution;
 - import, export, presets, and revision control;
 - separate rights for Studio, publishing, Actors, settings, and sensitive actions;
-- 12 bundled integrations and generic providers.
+- 13 bundled integrations and generic providers.
 
 ## Where to begin
 
@@ -890,7 +890,7 @@ Every successful publish increases <code>meta.revision</code>. Studio sends the 
 | <code>unavailable</code> | Точный API не обнаружен |
 | <code>error</code> | detect завершился Lua error |
 
-Все 12 поставляемых интеграций имеют строгий detect и выключены по умолчанию, если не объявлены automatic. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
+Все 13 поставляемых интеграций имеют строгий detect и выключены по умолчанию, если не объявлены automatic. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
 
 ## Почему определения не исчезают
 
@@ -921,7 +921,7 @@ An integration adapts another addon's trusted API into Talksmith actions, condit
 | <code>unavailable</code> | The exact API was not found |
 | <code>error</code> | Detection raised a Lua error |
 
-All 12 bundled integrations use strict detection and are off by default unless marked automatic. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
+All 13 bundled integrations use strict detection and are off by default unless marked automatic. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
 
 ## Why definitions remain visible
 
@@ -944,12 +944,13 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
   {
     path: 'integrations/bundled.md', position: 2,
     title: T('Встроенные интеграции', 'Bundled integrations'),
-    description: T('Все 12 встроенных адаптеров и их возможности.', 'All 12 bundled adapters and their capabilities.'),
+    description: T('Все 13 встроенных адаптеров и их возможности.', 'All 13 bundled adapters and their capabilities.'),
     content: T(String.raw`
 ## Каталог
 
 | ID | Поддерживаемый addon | Conditions | Actions | Variables / provider |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
@@ -967,6 +968,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 
 | Integration | Conditions | Actions | Variables | Providers |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |
@@ -997,6 +999,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 
 | ID | Supported addon | Conditions | Actions | Variables / provider |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
@@ -1014,6 +1017,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 
 | Integration | Conditions | Actions | Variables | Providers |
 | --- | --- | --- | --- | --- |
+| <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |
@@ -1133,7 +1137,7 @@ A typical backend implements <code>get_amount</code>, <code>add</code>, and <cod
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | стабильные wrappers диалогов и версии |
 | <code>server</code> | permissions, storage, sessions, actions, Actor, network |
-| <code>integrations</code> | lifecycle, providers и 12 adapters |
+| <code>integrations</code> | lifecycle, providers и 13 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | игровые темы, typing, audio, input и camera |
 
@@ -1156,7 +1160,7 @@ Autorun сначала создаёт namespaces и версии. Затем sha
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | stable dialogue and version wrappers |
 | <code>server</code> | permissions, storage, sessions, actions, Actors, network |
-| <code>integrations</code> | lifecycle, providers, and 12 adapters |
+| <code>integrations</code> | lifecycle, providers, and 13 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | game themes, typing, audio, input, and camera |
 

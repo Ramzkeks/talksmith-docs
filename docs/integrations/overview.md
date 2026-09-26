@@ -17,7 +17,7 @@ An integration adapts another addon's trusted API into Talksmith actions, condit
 | <code>unavailable</code> | The exact API was not found |
 | <code>error</code> | Detection raised a Lua error |
 
-All 12 bundled integrations use strict detection and are off by default unless marked automatic. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
+All 13 bundled integrations use strict detection and are off by default unless marked automatic. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
 
 ## Why definitions remain visible
 

@@ -12,7 +12,7 @@ sidebar_position: 1
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | stable dialogue and version wrappers |
 | <code>server</code> | permissions, storage, sessions, actions, Actors, network |
-| <code>integrations</code> | lifecycle, providers, and 12 adapters |
+| <code>integrations</code> | lifecycle, providers, and 13 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | game themes, typing, audio, input, and camera |
 

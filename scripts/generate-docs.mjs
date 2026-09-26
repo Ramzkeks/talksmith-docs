@@ -29,7 +29,17 @@ function frontmatter(page, locale) {
   return `---\ntitle: ${yamlText(title)}\ndescription: ${yamlText(description)}\nsidebar_position: ${page.position}\n---\n\n`;
 }
 
-for (const page of pages) {
+const vjPage = {
+  path: 'integrations/vj-base.md', position: 4,
+  title: {en: 'VJ Base', ru: 'VJ Base'},
+  description: {en: 'Optional VJ NPC dialogue, spawning, and personal combat.', ru: 'Необязательная интеграция VJ NPC: диалоги, спавн и персональные бои.'},
+  content: {
+    en: readFileSync(join(guideRoot, 'vj-base.en.md'), utf8),
+    ru: readFileSync(join(guideRoot, 'vj-base.ru.md'), utf8),
+  },
+};
+
+for (const page of [...pages, vjPage]) {
   write(join(enRoot, page.path), frontmatter(page, 'en') + page.content.en);
   write(join(ruRoot, page.path), frontmatter(page, 'ru') + page.content.ru);
 }
@@ -141,4 +151,4 @@ const footerRu = {
 write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'navbar.json'), JSON.stringify(navbarRu, null, 2));
 write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'footer.json'), JSON.stringify(footerRu, null, 2));
 
-console.log(`Generated ${pages.length + apiEntries.length + 1} documentation pages in Russian and English.`);
+console.log(`Generated ${pages.length + apiEntries.length + 2} documentation pages in Russian and English.`);
