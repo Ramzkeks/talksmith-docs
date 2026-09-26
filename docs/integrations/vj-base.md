@@ -206,6 +206,27 @@ Add a failure response conditioned on `vj.result_is` with `result = failed`. A r
 
 Use a different prefix for each independent quest. Boolean values must be JSON `true` / `false`, not strings. The integration does not automatically invent assignment, completion, or reward flags.
 
+## Minimal node map: build this first
+
+If Studio is new to you, first read [your first dialogue](../getting-started/first-dialogue.md) and [the graph editor](../studio/graph.md). The following map uses the same keys as this guide and a personal spawned target. All conditions listed in a row must pass.
+
+**Do not set `contract_success = true` or `contract_result = success` in the target's lines or responses.** `vj.start_combat` begins an attempt; the integration records success only when the owner actually kills that target. Turning in the assignment and receiving money happen separately at the giver.
+
+| Document / node | Response | Conditions | Actions and destination |
+| --- | --- | --- | --- |
+| Giver / `greeting` | I accept | `core.flag_is_not_set`: `contract_assigned`, `contract_completed`, `contract_reward_claimed` | Only `vj.spawn_target`; connect to `accepted` |
+| Giver / `accepted` | I'll find him | None | Put acceptance/reset actions on this **node**, not this response; end conversation with the response |
+| Target / `greeting` | Your time is up | `core.flag_is_set`: `contract_assigned`; `core.flag_is_not_set`: `contract_success`, `contract_failed`, `contract_completed`, `contract_reward_claimed` | Only `vj.start_combat`; end of dialogue |
+| Giver / `greeting` | Not yet | `core.flag_is_set`: `contract_assigned`; `core.flag_is_not_set`: `contract_success`, `contract_failed`, `contract_completed` | No actions; end conversation |
+| Giver / `greeting` | It is done | `vj.result_is`: `contract_result = success`; `core.flag_is_not_set`: `contract_reward_claimed`, `contract_completed` | Reward/completion list above; end conversation |
+| Giver / `greeting` | Let me try again | `core.flag_is_set`: `contract_assigned`; `core.flag_is_not_set`: `contract_success`, `contract_completed`, `contract_reward_claimed` | Only `vj.spawn_target`; connect to `accepted` |
+
+For each comma-separated flag above, add a separate condition in Studio. In the `accepted` node, set `contract_assigned` to boolean true and clear `contract_result`, `contract_success`, `contract_failed`, and `contract_combat_active`. Leave completion/reward flags untouched. Set each document's start node to `greeting`. Use the response's end connection where the table says “end”; the fight action closes the conversation itself.
+
+The retry response also covers a target that expired before combat, without relying on a failure flag that does not yet exist. It can be visible while a target remains, but spawning will safely reject that duplicate. After a successful kill, `contract_success` hides retry until turn-in, preserving the result and pending reward. Use the optional `success_flag` and `failure_flag` parameters in the combat action for this map to work as written.
+
+Save both documents, place only the giver as an ordinary Actor, then test outside Preview: accept → find the spawned NPC → select the combat response → kill it yourself → return to the giver → claim the reward → reopen the giver and confirm that acceptance and reward are hidden. Repeat with death and another player's finishing blow. Sandbox needs no money action. Free coordinates and your installed NPC class still have to be supplied by you.
+
 ## Complete parameter reference
 
 ### `vj.spawn_target`
