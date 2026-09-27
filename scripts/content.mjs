@@ -326,6 +326,12 @@ Talksmith Studio объединяет библиотеку диалогов, г�
 
 Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
 
+## Пресеты и импорт
+
+Каталог пресетов содержит вкладки **Стандартные**, **Интеграции** и **Тесты**. Во вкладке **Тесты** доступны три проверки анимаций Actor: одиночный idle, список idle и запасной idle. Названия, описания и содержимое диалогов выбираются по языку Studio. Пресет добавляется как черновик.
+
+Ошибки импорта показываются красным внизу окна без дополнительного всплывающего окна. Полный список доступен в подсказке при наведении на сообщение; введённый JSON сохраняется для исправления.
+
 ## Выбор действий и условий
 
 Кнопки **Добавить действие** и **Добавить условие** открывают каталог с поиском и прокруткой вместо длинного выпадающего списка. Записи сгруппированы по встроенным возможностям Talksmith и источникам интеграций; для каждой показаны локализованное название, краткое описание, стабильный ID и источник. Поиск учитывает все эти поля, поэтому каталог остаётся удобным даже при большом количестве интеграций.
@@ -357,6 +363,12 @@ Talksmith Studio combines the dialogue library, graph canvas, inspector, Problem
 ## Opening Studio
 
 Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+
+## Presets and import
+
+The preset catalog has **Standard**, **Integrations**, and **Test** tabs. **Test** contains three Actor animation checks: single idle, idle list, and fallback idle. Names, descriptions, and dialogue content follow the Studio language. Presets are added as drafts.
+
+Import errors appear in red at the bottom of the window without an additional popup. Hover over the message for the full list; the entered JSON stays available for correction.
 
 ## Choosing actions and conditions
 
@@ -458,6 +470,14 @@ Actor - серверная сущность <code>talksmith_actor</code>, свя
 
 Серверные настройки отдельно включают имя, описание и подсказку взаимодействия над Actor. Небольшие интервалы между строками сохраняют читаемость.
 
+## Анимации
+
+Жесты из реплик и ответов проигрываются до конца, затем Actor возвращается к idle. Жест последнего ответа продолжает проигрываться после закрытия разговора, если модель Actor не изменилась. Новый жест заменяет текущий; пустое или неизвестное имя не прерывает анимацию.
+
+В списке idle следующая последовательность выбирается случайно по окончании текущей. Длительность зависит от модели, а одна и та же последовательность может выпасть повторно. При недоступном idle используется запасной вариант, если модель его предоставляет. Для визуальной проверки используйте пресеты во вкладке **Тесты**.
+
+Эти изменения не требуют миграции или пересохранения диалогов schema 3. Форматы сохранённых Actor и автоспавна не изменены.
+
 ## Размещение и сохранение
 
 Actor, размещённый из Studio, входит в layout текущей карты. При включённом autosave перемещение физганом сохраняет позицию после отпускания. Actor, созданный через <code>Talksmith.Actors.Create(table)</code>, является code-configured и в layout не записывается.
@@ -485,6 +505,14 @@ An Actor is a server <code>talksmith_actor</code> entity linked to a published d
 | <code>use_limit</code> | Lock Actor to one active session |
 
 Server settings separately control the overhead name, description, and interaction prompt. Small gaps between the lines keep them readable.
+
+## Animations
+
+Node and response gestures play to completion, then the Actor returns to idle. A final response gesture continues after the conversation closes if the Actor model stays the same. A new gesture replaces the current one; an empty or unknown name does not interrupt it.
+
+An idle list randomly selects its next sequence when the current one ends. Duration depends on the model, and the same sequence can be selected again. An unavailable idle uses a fallback if the model provides one. Use the **Test** presets for visual checks.
+
+These changes require no migration or resaving of schema 3 dialogues. Saved Actor and automatic spawning formats remain unchanged.
 
 ## Placement and persistence
 

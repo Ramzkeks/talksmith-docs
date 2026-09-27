@@ -25,6 +25,14 @@ An Actor is a server <code>talksmith_actor</code> entity linked to a published d
 
 Server settings separately control the overhead name, description, and interaction prompt. Small gaps between the lines keep them readable.
 
+## Animations
+
+Node and response gestures play to completion, then the Actor returns to idle. A final response gesture continues after the conversation closes if the Actor model stays the same. A new gesture replaces the current one; an empty or unknown name does not interrupt it.
+
+An idle list randomly selects its next sequence when the current one ends. Duration depends on the model, and the same sequence can be selected again. An unavailable idle uses a fallback if the model provides one. Use the **Test** presets for visual checks.
+
+These changes require no migration or resaving of schema 3 dialogues. Saved Actor and automatic spawning formats remain unchanged.
+
 ## Placement and persistence
 
 An Actor placed from Studio belongs to the current map layout. With autosave enabled, moving it with the physgun persists its position after drop. An Actor created through <code>Talksmith.Actors.Create(table)</code> is code-configured and is not written to the layout.
