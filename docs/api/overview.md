@@ -30,3 +30,7 @@ The API is organized into namespaces. Every function below has its own page with
 :::info
 Client editor functions are not public addon API and are intentionally omitted. Use hooks and the server catalog instead of binding to internal panels.
 :::
+
+## Defaults and saved content
+
+Use Dialogues.Normalize with DefaultSettings, DefaultNodeFields, and DefaultOptionFields for additive document fields. ValidateParams now returns a validated resolved params table as its third result; ResolveParams alone does not validate. The rules for defaults, selector hints, revisions, rewards, and NPC restoration are covered in [update compatibility](../concepts/backward-compatibility.md).

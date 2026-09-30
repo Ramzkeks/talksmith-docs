@@ -31,6 +31,14 @@ Import errors appear in red at the bottom of the window without an additional po
 
 The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
 
+## Class selection and clipboard
+
+The magnifying glass next to a class field opens the familiar catalog with search by name or ID and one-click insertion. Weapon actions and conditions offer classes from the server weapon allowlist. In <code>vj.spawn_target</code>, <code>class</code> offers eligible VJ NPCs subject to server restrictions and AdminOnly; <code>weapon</code> offers equipment supported by the selected NPC. Changing the class through search, clipboard, or manual input clears the previous weapon. Manual input remains available. A copy button in each row copies its class ID.
+
+The **Clipboard** button in the Studio header opens up to 32 recent text entries. History captures game buttons that use <code>SetClipboardText</code>, including spawnmenu class copying and dialogue export, plus Ctrl+C/Ctrl+X in Studio text fields. Clicking an entry copies it; the clipboard button beside a string parameter inserts it with Undo support. History supports searching and clearing.
+
+Add text from another application by pasting with Ctrl+V into the lower field and clicking **Add**. There is no automatic system clipboard reading. History stays in client memory for the current game session, separate from copied graph nodes. Limits are 64 KB per entry and 256 KB total. Notifications use the existing addon theme; Russian and English interfaces update immediately.
+
 ## Live updates
 
 The Studio language changes immediately. Open windows receive fresh configuration after server settings change. Enabling an integration rebuilds the editor catalog, so its actions, conditions, variables, and providers appear without reconnecting.

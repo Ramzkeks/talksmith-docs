@@ -13,6 +13,8 @@ sidebar_position: 4
 
 Разрешены только boolean, конечный number и string. Unknown keys и tables отклоняются. Для чисел задавайте min, max и integer, для строк max в байтах, для перечислений options.
 
+Правило может задавать <code>default</code> для отсутствующего параметра. Значение по умолчанию проверяется по required, типу, границам и options; явно заданные false, 0 и пустые строки сохраняют смысл. Runtime использует проверенную таблицу resolved params для условий, preflight, стоимости и выполнения без изменения сохранённых params и ключей журнала наград. <code>picker</code> только предлагает Studio выбор класса и не отменяет права или allowlists.
+
 ## Allowlists
 
 Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith allowlist.

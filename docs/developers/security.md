@@ -13,6 +13,8 @@ Every important decision is repeated on the server. Never trust a client-selecte
 
 Only boolean, finite number, and string are allowed. Unknown keys and tables are rejected. Use min, max, and integer for numbers, byte-based max for strings, and options for enumerations.
 
+A rule may provide <code>default</code> for an absent parameter. The fallback is validated before required, bounds, and options are accepted; explicit false, 0, and empty strings keep their meaning. Runtime uses the validated resolved table for conditions, preflight, action cost, and execution without changing saved params or reward journal keys. <code>picker</code> only suggests a Studio class selector and grants no permission or allowlist bypass.
+
 ## Allowlists
 
 Models, weapons, teams, DarkRP jobs, sounds, remote audio hosts, and inventory entities are constrained by Config. Native addon policy does not replace the Talksmith allowlist.

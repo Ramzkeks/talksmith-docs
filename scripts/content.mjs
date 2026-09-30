@@ -336,6 +336,14 @@ Talksmith Studio объединяет библиотеку диалогов, г�
 
 Кнопки **Добавить действие** и **Добавить условие** открывают каталог с поиском и прокруткой вместо длинного выпадающего списка. Записи сгруппированы по встроенным возможностям Talksmith и источникам интеграций; для каждой показаны локализованное название, краткое описание, стабильный ID и источник. Поиск учитывает все эти поля, поэтому каталог остаётся удобным даже при большом количестве интеграций.
 
+## Выбор классов и клипборд
+
+Лупа рядом с полем класса открывает знакомый каталог с поиском по названию и ID и вставкой одним нажатием. У действий и условий с оружием показываются классы из серверного списка разрешённого оружия. В <code>vj.spawn_target</code> поле <code>class</code> предлагает подходящих VJ NPC с учётом ограничений сервера и AdminOnly; поле <code>weapon</code> — оборудование выбранного NPC. Смена класса через поиск, клипборд или ручной ввод сбрасывает прежнее оружие. Ручной ввод остаётся доступен. Кнопка копирования в строке сохраняет ID в буфер обмена.
+
+Кнопка **Клипборд** в шапке Studio открывает до 32 недавних текстовых записей. История учитывает игровые кнопки с <code>SetClipboardText</code>, включая копирование классов в spawnmenu и экспорт диалогов, а также Ctrl+C/Ctrl+X в текстовых полях Studio. Нажатие на запись копирует её; кнопка клипборда рядом со строковым параметром вставляет её в поле с поддержкой Undo. История поддерживает поиск и очистку.
+
+Текст из другой программы добавляется через Ctrl+V в нижнее поле и кнопку **Добавить**. Автоматического чтения системного буфера нет. История живёт только в памяти клиента за текущую игровую сессию, отдельно от скопированных узлов графа. Ограничения: 64 КБ на запись и 256 КБ суммарно. Уведомления используют существующую тему аддона; русский и английский интерфейсы обновляются сразу.
+
 ## Живые обновления
 
 Язык Studio меняется сразу. После изменения серверных настроек открытое окно получает свежую конфигурацию. При включении интеграции сервер пересобирает editor catalog, поэтому её действия, условия, переменные и providers появляются без перезахода.
@@ -373,6 +381,14 @@ Import errors appear in red at the bottom of the window without an additional po
 ## Choosing actions and conditions
 
 The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
+
+## Class selection and clipboard
+
+The magnifying glass next to a class field opens the familiar catalog with search by name or ID and one-click insertion. Weapon actions and conditions offer classes from the server weapon allowlist. In <code>vj.spawn_target</code>, <code>class</code> offers eligible VJ NPCs subject to server restrictions and AdminOnly; <code>weapon</code> offers equipment supported by the selected NPC. Changing the class through search, clipboard, or manual input clears the previous weapon. Manual input remains available. A copy button in each row copies its class ID.
+
+The **Clipboard** button in the Studio header opens up to 32 recent text entries. History captures game buttons that use <code>SetClipboardText</code>, including spawnmenu class copying and dialogue export, plus Ctrl+C/Ctrl+X in Studio text fields. Clicking an entry copies it; the clipboard button beside a string parameter inserts it with Undo support. History supports searching and clearing.
+
+Add text from another application by pasting with Ctrl+V into the lower field and clicking **Add**. There is no automatic system clipboard reading. History stays in client memory for the current game session, separate from copied graph nodes. Limits are 64 KB per entry and 256 KB total. Notifications use the existing addon theme; Russian and English interfaces update immediately.
 
 ## Live updates
 
@@ -736,6 +752,10 @@ Settings описывают Actor, interaction distance, внешний вид, 
 ~~~
 
 JSON хранит только зарегистрированный ID и скалярные params. Callback остаётся в доверенном серверном Lua.
+
+## Совместимость старых документов
+
+Текущая схема остаётся <code>3</code>. <code>Talksmith.Dialogues.Normalize</code> дополняет только отсутствующие настройки, поля узлов и ответов, не изменяя исходную таблицу. Полная валидация проверяет нормализованную копию; неправильные заданные значения не исправляются молча. Правила добавления новых полей и параметров описаны в [совместимости обновлений](backward-compatibility.md).
 `, String.raw`
 ## Root
 
@@ -791,6 +811,10 @@ Settings describe the Actor, interaction distance, appearance, idle animations, 
 ~~~
 
 JSON stores only a registered ID and scalar params. The callback remains in trusted server Lua.
+
+## Older document compatibility
+
+The current schema remains <code>3</code>. <code>Talksmith.Dialogues.Normalize</code> fills only absent settings, node fields, and option fields without mutating the source table. Full validation checks the normalized copy; malformed supplied values are not silently repaired. See [update compatibility](backward-compatibility.md) for rules on adding fields and parameters.
 `),
   },
   {
@@ -873,6 +897,10 @@ Garry's Mod обычно возвращает boolean из <code>file.Write</cod
 ## Cross-dialogue dependency
 
 <code>core.open_dialogue</code> привязывает source document к revision и fingerprint target document. Если target меняется, старый переход не выполняется, пока source не будет перепроверен и опубликован снова.
+
+Дополнение отсутствующих defaults при загрузке не является публикацией: JSON, ревизии и исторические отпечатки зависимостей остаются прежними. Backup неизменённого загруженного документа сохраняет исходное представление, поэтому восстановление старой копии возвращает и её исторический отпечаток. Недостающие старые снимки зависимостей дополняются в памяти после загрузки всех целевых документов; записанные ревизии целей сохраняются.
+
+Восстановление расстановки Actor и автоспавн из конфигурации используют нормализованные диалоги. Отсутствующие модель, имя и подзаголовок записи берутся из настроек документа. Ошибка одного спавна не прерывает последующие записи; записи расстановки, которые не удалось создать, остаются отложенными. Подробнее — в [совместимости обновлений](backward-compatibility.md).
 `, String.raw`
 ## What is persisted
 
@@ -899,6 +927,10 @@ Every successful publish increases <code>meta.revision</code>. Studio sends the 
 ## Cross-dialogue dependency
 
 <code>core.open_dialogue</code> pins the source document to the target revision and fingerprint. If the target changes, the old transition stops until the source is reviewed and published again.
+
+Applying missing defaults during loading is not a publish operation: JSON, revisions, and historical dependency fingerprints remain unchanged. Backups of unchanged loaded documents preserve their original serialized form, so restoring an old backup also restores its historical fingerprint. Legacy dependency snapshots are completed in memory only after all target documents load; recorded target revisions are retained.
+
+Actor layout restoration and configured autospawns use normalized documents. Missing layout model/name/subtitle values fall back to document settings. A failed spawn does not stop subsequent records; unspawnable layout records remain deferred. See [update compatibility](backward-compatibility.md).
 `),
   },
   {
@@ -1514,6 +1546,8 @@ Client hooks are presentation signals. Never grant rewards or mutate server stat
 
 Разрешены только boolean, конечный number и string. Unknown keys и tables отклоняются. Для чисел задавайте min, max и integer, для строк max в байтах, для перечислений options.
 
+Правило может задавать <code>default</code> для отсутствующего параметра. Значение по умолчанию проверяется по required, типу, границам и options; явно заданные false, 0 и пустые строки сохраняют смысл. Runtime использует проверенную таблицу resolved params для условий, preflight, стоимости и выполнения без изменения сохранённых params и ключей журнала наград. <code>picker</code> только предлагает Studio выбор класса и не отменяет права или allowlists.
+
 ## Allowlists
 
 Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith allowlist.
@@ -1542,6 +1576,8 @@ Every important decision is repeated on the server. Never trust a client-selecte
 ## Parameter schemas
 
 Only boolean, finite number, and string are allowed. Unknown keys and tables are rejected. Use min, max, and integer for numbers, byte-based max for strings, and options for enumerations.
+
+A rule may provide <code>default</code> for an absent parameter. The fallback is validated before required, bounds, and options are accepted; explicit false, 0, and empty strings keep their meaning. Runtime uses the validated resolved table for conditions, preflight, action cost, and execution without changing saved params or reward journal keys. <code>picker</code> only suggests a Studio class selector and grants no permission or allowlist bypass.
 
 ## Allowlists
 
@@ -2089,6 +2125,10 @@ API организован по namespaces. Каждая функция ниже
 :::info
 Client editor functions не являются публичным addon API и намеренно не перечислены. Используйте hooks и server catalog вместо привязки к внутренним panels.
 :::
+
+## Defaults и сохранённые данные
+
+Используйте Dialogues.Normalize вместе с DefaultSettings, DefaultNodeFields и DefaultOptionFields для совместимых новых полей документа. ValidateParams возвращает проверенную таблицу resolved params третьим результатом; ResolveParams сам по себе не валидирует. Правила defaults, выбора классов, ревизий, наград и восстановления NPC описаны в [совместимости обновлений](../concepts/backward-compatibility.md).
 `, String.raw`
 The API is organized into namespaces. Every function below has its own page with realm, signature, params, returns, failure reasons, notes, and an example.
 
@@ -2115,6 +2155,10 @@ The API is organized into namespaces. Every function below has its own page with
 :::info
 Client editor functions are not public addon API and are intentionally omitted. Use hooks and the server catalog instead of binding to internal panels.
 :::
+
+## Defaults and saved content
+
+Use Dialogues.Normalize with DefaultSettings, DefaultNodeFields, and DefaultOptionFields for additive document fields. ValidateParams now returns a validated resolved params table as its third result; ResolveParams alone does not validate. The rules for defaults, selector hints, revisions, rewards, and NPC restoration are covered in [update compatibility](../concepts/backward-compatibility.md).
 `),
   },
 ];
@@ -2194,5 +2238,142 @@ End the player's conversation and active combat first: editing is blocked during
 Editing flags does not remove NPCs, cancel combat attempts, or refund money/items. Remove a waiting VJ target separately if needed. Clearing a reward-claimed flag may permit another payout. Do not erase unrelated progress to reset one quest.
 
 The window uses Studio's shared theme and modal handling. Closing the flag list closes its child dialogs; closing Studio closes all flag windows. See [VJ Base](../integrations/vj-base.md) for combat quest setup.
+`),
+});
+
+pages.push({
+  path: 'concepts/backward-compatibility.md', position: 4,
+  title: T('Совместимость обновлений', 'Update compatibility'),
+  description: T('Как добавлять поля и параметры, сохраняя работу старых диалогов, наград и NPC.', 'Adding fields and parameters while preserving older dialogues, rewards, and NPCs.'),
+  content: T(String.raw`
+## Документы схемы 3
+
+Новая необязательная настройка не должна требовать пересохранения всех старых квестов. [Dialogues.Normalize](../api/dialogues/normalize.mdx) создаёт копию документа и дополняет только отсутствующие значения из общих defaults:
+
+| Область | Источник defaults |
+| --- | --- |
+| Настройки документа | [DefaultSettings](../api/dialogues/default-settings.mdx) |
+| Поля каждого узла | [DefaultNodeFields](../api/dialogues/default-node-fields.mdx) |
+| Поля каждого ответа | [DefaultOptionFields](../api/dialogues/default-option-fields.mdx) |
+
+Если settings отсутствует целиком, используется пустая таблица с дополнением defaults. Если отсутствует meta.revision, используется 0. Явные false, 0 и пустые строки не заменяются. Некорректные заданные значения сохраняются для отклонения валидатором. Отсутствующие ID, text, start и полноценный граф не выдумываются.
+
+Загрузка с диска, API Register, импорт, пресеты, создание и сохранение документов используют общие значения по умолчанию. Полная валидация проверяет нормализованную копию без изменения исходного объекта. В коде ядра новое совместимое поле добавляйте в соответствующую фабрику defaults; Studio и New используют те же фабрики.
+
+## Новый параметр действия или условия
+
+Для совместимого добавления параметра укажите допустимый default, воспроизводящий прежнее поведение:
+
+~~~lua
+local rules = {
+    amount = {type = "number", required = true, min = 1, max = 64},
+    enabled = {type = "boolean", required = true, default = false},
+}
+local oldParams = {amount = 5}
+local ok, reason, resolved = Talksmith.Validation.ValidateParams(rules, oldParams)
+if not ok then return false, reason end
+print(resolved.enabled) -- false
+print(oldParams.enabled) -- nil
+~~~
+
+[ValidateParams](../api/validation/validate-params.mdx) возвращает третьим значением проверенную отдельную таблицу. Default проходит те же проверки типа, границ и options. Required без default по-прежнему требует значение. [ResolveParams](../api/validation/resolve-params.mdx) только дополняет таблицу и не заменяет валидацию.
+
+Runtime передаёт resolved params условиям, предварительным проверкам, подсчёту стоимости и run. Прямые Actions.Execute и Conditions.Evaluate также используют resolved params. Сохранённый JSON params остаётся прежним, как и ключи журнала последовательностей наград: новое значение по умолчанию не превращает старое выполненное или неудачное действие в новую операцию.
+
+## Подсказки выбора классов
+
+Правило строкового параметра может задавать picker. Это метаданные Studio; в JSON сохраняется обычная строка класса.
+
+~~~lua
+params = {
+    class = {type = "string", required = true, max = 64, picker = "weapon"},
+}
+~~~
+
+| picker | Каталог |
+| --- | --- |
+| weapon | Серверный список разрешённых классов оружия |
+| npc | Зарегистрированные обычные NPC сервера |
+| vj_npc | Подходящие VJ NPC, включая ограничения классов и AdminOnly |
+| vj_weapon | Оборудование NPC из params.class того же действия |
+
+Picker не проверяет безопасность и не добавляет разрешённые классы сам. Действие обязано повторно проверить allowlist, права и ограничения на сервере. Для встроенных оружейных действий и условий используется weapon; у vj.spawn_target используются vj_npc и vj_weapon. Смена NPC сбрасывает прежнее оборудование.
+
+## Ревизии, связи и NPC
+
+Автоматическое дополнение в памяти не пишет JSON и не повышает revision. Неизменённый загруженный документ сохраняет исторический fingerprint для core.open_dialogue; последующее изменение содержимого или публикация по-прежнему обнаруживаются. Backup сохраняет исходное представление неизменённого документа. Старые отсутствующие снимки зависимостей достраиваются после загрузки целей; существующие ожидаемые ревизии не заменяются свежими.
+
+Сохранённые Actor и автоспавн из конфигурации получают нормализованный документ. Отсутствующие модель, имя и подзаголовок старой записи берутся из настроек диалога. Ошибка отдельного спавна не останавливает остальные записи; неудавшиеся записи расстановки остаются отложенными. Отсутствующий целевой диалог или запрещённая модель по-прежнему требуют исправления. Повреждённая расстановка не заменяется пустым файлом.
+
+## Границы совместимости
+
+Схема документа остаётся 3; API аддона — 2.0.0, контракт интеграций — 1. Normalize не конвертирует другие версии схемы. Удаление ID действия, изменение смысла параметра, ужесточение allowlist или несовместимое изменение структуры требует отдельной миграции. Одна фабрика defaults не делает произвольное изменение совместимым.
+
+При проверке обновления используйте копии реальных диалогов: загрузку, выбор ответов, награды, журнал, переходы между диалогами, восстановление расстановок и повторный автоспавн. Затем проверьте физику, UI и внешние интеграции внутри Garry's Mod.
+`, String.raw`
+## Schema 3 documents
+
+A new optional setting should not require resaving every older quest. [Dialogues.Normalize](../api/dialogues/normalize.mdx) copies a document and fills only absent values from shared defaults:
+
+| Area | Defaults source |
+| --- | --- |
+| Document settings | [DefaultSettings](../api/dialogues/default-settings.mdx) |
+| Fields of each node | [DefaultNodeFields](../api/dialogues/default-node-fields.mdx) |
+| Fields of each option | [DefaultOptionFields](../api/dialogues/default-option-fields.mdx) |
+
+If settings is absent entirely, an empty table is filled with defaults. An absent meta.revision becomes 0. Explicit false, 0, and empty strings are preserved. Malformed supplied values remain for validation to reject. Missing IDs, text, start nodes, and a complete graph are not invented.
+
+Disk loading, API Register, import, presets, document creation, and saving use shared defaults. Full validation checks a normalized copy without mutating the source object. When maintaining core, add a compatible field to the appropriate defaults factory; Studio and New use the same factories.
+
+## A new action or condition parameter
+
+For a compatible parameter addition, provide a valid default that reproduces the previous behavior:
+
+~~~lua
+local rules = {
+    amount = {type = "number", required = true, min = 1, max = 64},
+    enabled = {type = "boolean", required = true, default = false},
+}
+local oldParams = {amount = 5}
+local ok, reason, resolved = Talksmith.Validation.ValidateParams(rules, oldParams)
+if not ok then return false, reason end
+print(resolved.enabled) -- false
+print(oldParams.enabled) -- nil
+~~~
+
+[ValidateParams](../api/validation/validate-params.mdx) returns a validated separate table as its third result. Defaults pass the same type, bounds, and options checks. Required parameters without defaults still require a value. [ResolveParams](../api/validation/resolve-params.mdx) only fills a table and does not replace validation.
+
+Runtime passes resolved params to conditions, preflight, action cost calculation, and run. Direct Actions.Execute and Conditions.Evaluate also use resolved params. Serialized JSON params and reward sequence journal keys remain unchanged: a new default does not turn a previously completed or failed action into a new operation.
+
+## Class selector hints
+
+A string parameter rule may provide picker. This is Studio metadata; JSON still stores an ordinary class string.
+
+~~~lua
+params = {
+    class = {type = "string", required = true, max = 64, picker = "weapon"},
+}
+~~~
+
+| picker | Catalog |
+| --- | --- |
+| weapon | Server weapon class allowlist |
+| npc | Registered ordinary server NPCs |
+| vj_npc | Eligible VJ NPCs, including class restrictions and AdminOnly |
+| vj_weapon | Equipment supported by the NPC in the same action's params.class |
+
+Picker does not enforce security or add allowed classes. The action must recheck allowlists, permissions, and restrictions on the server. Built-in weapon actions and conditions use weapon; vj.spawn_target uses vj_npc and vj_weapon. Changing the NPC clears previous equipment.
+
+## Revisions, links, and NPCs
+
+Filling defaults in memory does not write JSON or increment revisions. An unchanged loaded document retains its historical fingerprint for core.open_dialogue; subsequent content edits or publication are still detected. Backups preserve the unchanged document's original representation. Missing legacy dependency snapshots are completed after targets load; existing expected revisions are not replaced with current ones.
+
+Saved Actors and configured autospawns receive normalized documents. Missing model, name, and subtitle in an old record fall back to dialogue settings. A single spawn failure does not stop subsequent records; failed layout records stay deferred. Missing target dialogues and disallowed models still require correction. A corrupt layout is not replaced with an empty file.
+
+## Compatibility boundaries
+
+Document schema remains 3; addon API is 2.0.0 and the integration contract is 1. Normalize does not convert other schema versions. Removing an action ID, changing a parameter's meaning, narrowing an allowlist, or changing structure incompatibly requires an explicit migration. A defaults factory cannot make an arbitrary change compatible.
+
+Verify an update on copies of real dialogues: loading, option selection, rewards, journals, cross-dialogue transitions, layout restoration, and repeated autospawn. Then verify physics, UI, and external integrations inside Garry's Mod.
 `),
 });

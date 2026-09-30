@@ -30,3 +30,7 @@ API организован по namespaces. Каждая функция ниже
 :::info
 Client editor functions не являются публичным addon API и намеренно не перечислены. Используйте hooks и server catalog вместо привязки к внутренним panels.
 :::
+
+## Defaults и сохранённые данные
+
+Используйте Dialogues.Normalize вместе с DefaultSettings, DefaultNodeFields и DefaultOptionFields для совместимых новых полей документа. ValidateParams возвращает проверенную таблицу resolved params третьим результатом; ResolveParams сам по себе не валидирует. Правила defaults, выбора классов, ревизий, наград и восстановления NPC описаны в [совместимости обновлений](../concepts/backward-compatibility.md).

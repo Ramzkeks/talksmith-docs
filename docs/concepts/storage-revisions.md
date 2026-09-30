@@ -30,3 +30,7 @@ Every successful publish increases <code>meta.revision</code>. Studio sends the 
 ## Cross-dialogue dependency
 
 <code>core.open_dialogue</code> pins the source document to the target revision and fingerprint. If the target changes, the old transition stops until the source is reviewed and published again.
+
+Applying missing defaults during loading is not a publish operation: JSON, revisions, and historical dependency fingerprints remain unchanged. Backups of unchanged loaded documents preserve their original serialized form, so restoring an old backup also restores its historical fingerprint. Legacy dependency snapshots are completed in memory only after all target documents load; recorded target revisions are retained.
+
+Actor layout restoration and configured autospawns use normalized documents. Missing layout model/name/subtitle values fall back to document settings. A failed spawn does not stop subsequent records; unspawnable layout records remain deferred. See [update compatibility](backward-compatibility.md).

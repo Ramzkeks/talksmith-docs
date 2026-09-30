@@ -59,3 +59,7 @@ Settings describe the Actor, interaction distance, appearance, idle animations, 
 ~~~
 
 JSON stores only a registered ID and scalar params. The callback remains in trusted server Lua.
+
+## Older document compatibility
+
+The current schema remains <code>3</code>. <code>Talksmith.Dialogues.Normalize</code> fills only absent settings, node fields, and option fields without mutating the source table. Full validation checks the normalized copy; malformed supplied values are not silently repaired. See [update compatibility](backward-compatibility.md) for rules on adding fields and parameters.

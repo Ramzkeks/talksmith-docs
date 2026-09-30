@@ -7,6 +7,7 @@ const registrySource = 'lua/talksmith/core/sh_registry.lua';
 const integrationSource = 'lua/talksmith/integrations/sh_integrations.lua';
 const actorSource = 'lua/talksmith/server/sv_actor_manager.lua';
 const utilSource = 'lua/talksmith/core/sh_util.lua';
+const schemaSource = 'lua/talksmith/core/sh_schema.lua';
 
 export const apiCatalog = [
   {
@@ -36,6 +37,39 @@ print(maxActors)`, source: 'lua/talksmith/core/sh_config.lua',
     example: `local settings = Talksmith.Dialogues.DefaultSettings()
 settings.actor_name = "Quartermaster"
 settings.theme = "panorama"`, source: 'lua/talksmith/core/sh_schema.lua',
+  },
+  {
+    id: 'dialogues.default-node-fields', group: 'dialogues', slug: 'default-node-fields', name: 'Talksmith.Dialogues.DefaultNodeFields', realm: ['Shared'],
+    signature: 'table Talksmith.Dialogues.DefaultNodeFields()',
+    description: [T('Создаёт независимую таблицу значений по умолчанию для полей узла: sound, gesture, actions и options.', 'Creates an independent table of node field defaults: sound, gesture, actions, and options.')],
+    params: [], returns: [R('table', 'Новая таблица значений по умолчанию.', 'A fresh defaults table.')],
+    notes: [T('Это заготовка, а не законченный узел: добавьте text и хотя бы один ответ. New и Studio используют эти же значения; Normalize дополняет ими старые узлы.', 'This is a template, not a complete node: add text and at least one option. New and Studio use the same defaults; Normalize fills missing fields in older nodes.')],
+    example: `local node = Talksmith.Dialogues.DefaultNodeFields()
+node.text = "Hello."
+local option = Talksmith.Dialogues.DefaultOptionFields()
+option.text = "Goodbye."
+node.options = {option}`, source: schemaSource,
+  },
+  {
+    id: 'dialogues.default-option-fields', group: 'dialogues', slug: 'default-option-fields', name: 'Talksmith.Dialogues.DefaultOptionFields', realm: ['Shared'],
+    signature: 'table Talksmith.Dialogues.DefaultOptionFields()',
+    description: [T('Создаёт независимые значения по умолчанию ответа: next_random, gesture, conditions и actions.', 'Creates independent option defaults: next_random, gesture, conditions, and actions.')],
+    params: [], returns: [R('table', 'Новая таблица полей ответа.', 'A fresh option fields table.')],
+    notes: [T('Добавьте text. Отсутствие next и пустой next_random означают завершающий ответ, если действие не открывает другой диалог.', 'Add text. An absent next and empty next_random make an ending option unless an action opens another dialogue.')],
+    example: `local option = Talksmith.Dialogues.DefaultOptionFields()
+option.text = "Tell me more."
+option.next = "details"`, source: schemaSource,
+  },
+  {
+    id: 'dialogues.normalize', group: 'dialogues', slug: 'normalize', name: 'Talksmith.Dialogues.Normalize', realm: ['Shared'],
+    signature: 'any Talksmith.Dialogues.Normalize(any document)',
+    description: [T('Копирует документ текущей схемы и заполняет только отсутствующие настройки, поля узлов и ответов из общих defaults. Если отсутствует meta.revision, задаёт 0.', 'Copies a current-schema document and fills only absent settings, node fields, and option fields from shared defaults. Sets an absent meta.revision to 0.')],
+    params: [P('document', 'any', true, 'Документ для дополнения. Нетабличные значения возвращаются без изменения.', 'Document to normalize. Non-table inputs are returned unchanged.')],
+    returns: [R('any', 'Независимая копия таблицы или исходное нетабличное значение.', 'An independent table copy, or the original non-table value.')],
+    notes: [T('Не валидирует, не сохраняет JSON и не повышает ревизию. false, 0, пустые строки и некорректные заданные значения не заменяются. Для неподдерживаемой схемы возвращает копию без дополнения; такой документ по-прежнему отклоняет валидатор.', 'Does not validate, write JSON, or increment revisions. Explicit false, 0, empty strings, and malformed supplied values are not replaced. Unsupported schemas are copied without defaults and remain rejected by validation.'), T('Загрузка, импорт, Register, Save и создание новых документов используют эту нормализацию. Параметры действий и условий дополняются отдельно через ValidateParams, без изменения сохранённого params.', 'Loading, import, Register, Save, and new-document creation use this normalization. Action and condition parameters are resolved separately by ValidateParams without changing saved params.')],
+    example: `local normalized = Talksmith.Dialogues.Normalize(document)
+local ok, issues = Talksmith.Dialogues.Validate(normalized)
+if not ok then return false, issues end`, source: schemaSource,
   },
   {
     id: 'dialogues.new', group: 'dialogues', slug: 'new', name: 'Talksmith.Dialogues.New', realm: ['Shared'],
@@ -71,13 +105,13 @@ end`, source: apiSource,
   {
     id: 'dialogues.validate', group: 'dialogues', slug: 'validate', name: 'Talksmith.Dialogues.Validate', realm: ['Shared'],
     signature: 'boolean, table Talksmith.Dialogues.Validate(table document)',
-    description: [T('Запускает полный валидатор документа: schema, ID, meta, настройки, узлы, переходы, условия, действия, ресурсы и лимиты.', 'Runs the complete document validator: schema, ID, metadata, settings, nodes, transitions, conditions, actions, resources, and limits.')],
+    description: [T('Проверяет нормализованную копию документа: schema, ID, meta, настройки, узлы, переходы, условия, действия, ресурсы и лимиты. Исходная таблица не изменяется.', 'Validates a normalized document copy: schema, ID, metadata, settings, nodes, transitions, conditions, actions, resources, and limits. The source table is not mutated.')],
     params: [P('document', 'table', true, 'Документ диалога схемы 3.', 'Schema 3 dialogue document.')],
-    returns: [R('boolean', 'true, если нет ошибок уровня error.', 'true when no error-level issues exist.'), R('table', 'Массив issue с level, message и при наличии code, params, node.', 'Issue array with level, message, and optional code, params, and node.')],
+    returns: [R('boolean', 'true, если нет ошибок уровня error.', 'true when no error-level issues exist.'), R('table', 'Массив issue с severity, path и message.', 'Issue array with severity, path, and message.')],
     notes: [T('Предупреждения не делают первый результат false. Сохранение отдельно проверяет права публикации и действий. Preview только блокируется ошибками валидатора.', 'Warnings do not make the first result false. Saving separately checks publish and action permissions. Preview is blocked only by validator errors.')],
     example: `local ok, issues = Talksmith.Dialogues.Validate(document)
 for _, issue in ipairs(issues) do
-    print(issue.level, issue.message)
+    print(issue.severity, issue.path, issue.message)
 end`, source: apiSource,
   },
   {
@@ -95,7 +129,7 @@ end`, source: apiSource,
   {
     id: 'dialogues.register', group: 'dialogues', slug: 'register', name: 'Talksmith.Dialogues.Register', realm: ['Shared'],
     signature: 'boolean, any, table? Talksmith.Dialogues.Register(string id, table data, string? author, number? expected)',
-    description: [T('Копирует, валидирует и регистрирует документ. На сервере вызывает безопасное хранилище и проверяет revision. На клиенте обновляет локальный реестр.', 'Copies, validates, and registers a document. On the server it uses protected storage and checks the revision. On the client it updates the local registry.')],
+    description: [T('Копирует, дополняет отсутствующие поля через Normalize, валидирует и регистрирует документ. На сервере вызывает безопасное хранилище и проверяет revision. На клиенте обновляет локальный реестр.', 'Copies the document, fills absent fields through Normalize, validates, and registers it. On the server it uses protected storage and checks the revision. On the client it updates the local registry.')],
     params: [P('id', 'string', true, 'Безопасный ID документа.', 'Safe document ID.'), P('data', 'table', true, 'Полный документ. Исходная таблица не изменяется.', 'Complete document. The input table is not mutated.'), P('author', 'string', false, 'Автор записи в истории публикации.', 'Author stored with the published revision.', {defaultValue: 'Talksmith API'}), P('expected', 'number', false, 'Ожидаемая текущая revision. Если не передана, берётся revision из реестра.', 'Expected current revision. Defaults to the registry revision.')],
     returns: [R('boolean', 'Успех регистрации или сохранения.', 'Registration or save success.'), R('any', 'Документ при клиентской регистрации, серверный результат или reason.', 'Client registry document, server result, or reason.'), R('table?', 'Issue list при reason invalid.', 'Issue list when the reason is invalid.')],
     failures: [T('bad_id: ID недопустим или data не является таблицей.', 'bad_id: invalid ID or data is not a table.'), T('invalid: валидатор отклонил документ.', 'invalid: the validator rejected the document.'), T('revision_conflict: опубликованная revision отличается от expected.', 'revision_conflict: the published revision differs from expected.'), T('file_exists: файл существует, но не загружен в реестр.', 'file_exists: a file exists but is not loaded in the registry.'), T('invalid_author: author не является строкой или длиннее 64 Unicode-символов.', 'invalid_author: author is not a string or exceeds 64 Unicode characters.'), T('invalid_dependency или missing_dependency: зависимость open_dialogue недействительна.', 'invalid_dependency or missing_dependency: an open_dialogue dependency is invalid.'), T('too_large: JSON превышает max_document_bytes.', 'too_large: JSON exceeds max_document_bytes.'), T('backup_failed или write_failed: сервер не смог создать backup или записать файл.', 'backup_failed or write_failed: the server could not create a backup or write the file.')],
@@ -255,7 +289,7 @@ print(action and action.name)`, source: registrySource,
   {
     id: 'actions.execute', group: 'actions', slug: 'execute', name: 'Talksmith.Actions.Execute', realm: ['Shared'],
     signature: 'boolean, any Talksmith.Actions.Execute(string id, table? context, table? params)',
-    description: [T('Находит действие, проверяет параметры и безопасно вызывает run.', 'Resolves an action, validates parameters, and safely invokes run.')],
+    description: [T('Находит действие, дополняет отсутствующие параметры их default, валидирует и безопасно вызывает run с отдельной таблицей resolved params.', 'Resolves an action, fills absent parameters from their defaults, validates, and safely invokes run with a separate resolved params table.')],
     params: [P('id', 'string', true, 'Полный ID действия.', 'Full action ID.'), P('context', 'table', false, 'Контекст player, actor, session и scope.', 'Context containing player, actor, session, and scope.'), P('params', 'table', false, 'Скалярные значения по схеме определения.', 'Scalar values matching the definition schema.')],
     returns: [R('boolean', 'true, если callback вызван и не вернул false.', 'true when the callback ran and did not return false.'), R('any', 'Результат callback или причина.', 'Callback result or reason.')],
     failures: [T('unknown_action: ID не зарегистрирован.', 'unknown_action: ID is not registered.'), T('Ошибка ValidateParams возвращается вторым значением.', 'ValidateParams errors are returned as the second value.')],
@@ -292,7 +326,7 @@ print(condition and condition.name)`, source: registrySource,
   {
     id: 'conditions.evaluate', group: 'conditions', slug: 'evaluate', name: 'Talksmith.Conditions.Evaluate', realm: ['Shared'],
     signature: 'boolean, any Talksmith.Conditions.Evaluate(string id, table? context, table? params)',
-    description: [T('Проверяет параметры и безопасно вызывает run условия.', 'Validates parameters and safely invokes a condition run callback.')],
+    description: [T('Дополняет отсутствующие параметры их default, валидирует и безопасно вызывает run условия с отдельной таблицей resolved params.', 'Fills absent parameters from their defaults, validates, and safely invokes the condition run callback with a separate resolved params table.')],
     params: [P('id', 'string', true, 'Полный ID условия.', 'Full condition ID.'), P('context', 'table', false, 'Текущий runtime-контекст.', 'Current runtime context.'), P('params', 'table', false, 'Параметры по схеме.', 'Schema-compliant parameters.')],
     returns: [R('boolean', 'Нормализованный логический результат.', 'Normalized boolean result.'), R('any', 'Исходный результат или причина.', 'Raw result or reason.')],
     failures: [T('unknown_condition: ID не зарегистрирован.', 'unknown_condition: ID is not registered.')],
@@ -303,17 +337,30 @@ print(condition and condition.name)`, source: registrySource,
 )`, source: registrySource,
   },
   {
+    id: 'validation.resolve-params', group: 'validation', slug: 'resolve-params', name: 'Talksmith.Validation.ResolveParams', realm: ['Shared'],
+    signature: 'table Talksmith.Validation.ResolveParams(table? schema, table? values)',
+    description: [T('Копирует values и добавляет rule.default только для отсутствующих ключей. Studio использует это при создании действия или условия.', 'Copies values and adds rule.default only for missing keys. Studio uses this when creating an action or condition.')],
+    params: [P('schema', 'table', false, 'Таблица правил параметров; nil означает отсутствие правил.', 'Parameter rules table; nil means no rules.'), P('values', 'table', false, 'Исходные параметры; nil означает пустую таблицу.', 'Source parameters; nil means an empty table.')],
+    returns: [R('table', 'Отдельная таблица с дополненными значениями.', 'A separate table with defaults filled in.')],
+    notes: [T('Не выполняет валидацию и не удаляет неизвестные ключи. До вызова игрового callback используйте ValidateParams и его третий результат. Исходные values и defaults не изменяются.', 'Does not validate or remove unknown keys. Before calling a gameplay callback, use ValidateParams and its third result. Source values and defaults are not mutated.')],
+    example: `local rules = {enabled = {type = "boolean", default = false}}
+local values = Talksmith.Validation.ResolveParams(rules, {})
+print(values.enabled) -- false`, source: registrySource,
+  },
+  {
     id: 'validation.validate-params', group: 'validation', slug: 'validate-params', name: 'Talksmith.Validation.ValidateParams', realm: ['Shared'],
-    signature: 'boolean, string? Talksmith.Validation.ValidateParams(table? schema, table? values)',
+    signature: 'boolean, string?, table? Talksmith.Validation.ValidateParams(table? schema, table? values)',
     description: [T('Валидирует скалярные параметры по декларативной схеме.', 'Validates scalar values against a declarative parameter schema.'), T('Поддерживаются boolean, конечные number и string. Неизвестные поля и таблицы отклоняются.', 'Supported values are boolean, finite number, and string. Unknown fields and tables are rejected.')],
-    params: [P('schema', 'table', false, 'Правила type, required, min, max, integer и options.', 'Rules using type, required, min, max, integer, and options.'), P('values', 'table', false, 'Проверяемые параметры.', 'Parameter values to validate.')],
-    returns: [R('boolean', 'true при полном соответствии.', 'true on a complete match.'), R('string?', 'Понятная причина первого нарушения.', 'Readable reason for the first violation.')],
-    notes: [T('Для string правило max измеряет длину в байтах. Для пользовательского Unicode-текста применяйте отдельные UTF-8-aware ограничения.', 'For strings, the max rule measures byte length. Use separate UTF-8-aware limits for user-facing Unicode text.')],
+    params: [P('schema', 'table', false, 'Правила type, required, default, min, max, integer и options. picker — подсказка интерфейсу, не проверка безопасности.', 'Rules using type, required, default, min, max, integer, and options. picker is an interface hint, not a security check.'), P('values', 'table', false, 'Проверяемые параметры. Исходная таблица не изменяется.', 'Parameter values to validate. The source table is not mutated.')],
+    returns: [R('boolean', 'true при полном соответствии после дополнения defaults.', 'true on a complete match after defaults are applied.'), R('string?', 'Причина первого нарушения; nil при успехе.', 'Reason for the first violation; nil on success.'), R('table?', 'Проверенная отдельная таблица resolved params при успехе; nil при ошибке.', 'A validated separate resolved params table on success; nil on failure.')],
+    notes: [T('default проверяется по тем же типу, границам и options, что заданное значение. required проверяется после defaults. Явные false, 0 и пустые строки не заменяются.', 'default is checked against the same type, bounds, and options as a supplied value. required is checked after defaults. Explicit false, 0, and empty strings are not replaced.'), T('Runtime использует resolved params для условий, preflight, стоимости и run. Сохранённые params и ключи журнала наград остаются неизменными.', 'Runtime uses resolved params for conditions, preflight, cost, and run. Saved params and reward journal keys remain unchanged.'), T('Для string правило max измеряет длину в байтах. Для пользовательского Unicode-текста применяйте отдельные UTF-8-aware ограничения.', 'For strings, the max rule measures byte length. Use separate UTF-8-aware limits for user-facing Unicode text.')],
     example: `local schema = {
     amount = {type = "number", required = true, integer = true, min = 1, max = 64},
+    enabled = {type = "boolean", required = true, default = false},
 }
 
-local ok, reason = Talksmith.Validation.ValidateParams(schema, {amount = 5})`, source: registrySource,
+local ok, reason, resolved = Talksmith.Validation.ValidateParams(schema, {amount = 5})
+if ok then print(resolved.enabled) end -- false`, source: registrySource,
   },
   {
     id: 'integrations.register', group: 'integrations', slug: 'register', name: 'Talksmith.API.Integrations.Register', realm: ['Shared'],

@@ -152,6 +152,14 @@ local ok, savedOrReason, issues = Talksmith.Dialogues.Register(
 
 `Talksmith.Dialogues.Register` validates before saving. Pass the current revision as `expected` when replacing an existing document.
 
+### Compatibility when adding fields
+
+`Talksmith.Dialogues.Normalize(document)` copies a schema 3 document and fills only absent settings, node fields, and option fields from `DefaultSettings`, `DefaultNodeFields`, and `DefaultOptionFields`. Validation, loading, import, and registration use this normalization. `New` and Studio use the same defaults when creating content. Explicit `false`, `0`, empty strings, and malformed supplied values are not overwritten; normalization does not replace validation.
+
+Loading does not rewrite JSON or increment revisions. Unchanged loaded documents retain their historical `core.open_dialogue` fingerprints, and backups preserve their original representation. Legacy dependency snapshots are completed after targets load while retaining recorded target revisions. Saved Actor layouts and configured autospawns use normalized documents; one failed spawn does not stop subsequent records, and failed layout records remain deferred.
+
+For an additive core field, add a fallback to the appropriate defaults factory. For a new action or condition parameter, provide a valid `default` matching the old behavior as described below. Other schema versions, removed action IDs, changed semantics, and incompatible structures require an explicit migration. Current schema, addon API, and integration contract remain `3`, `2.0.0`, and `1`.
+
 ### Important limits
 
 Defaults in the current build include:
@@ -451,13 +459,30 @@ params = {
 | Rule | Applies to | Meaning |
 | --- | --- | --- |
 | `type` | all | `boolean`, `number`, or `string` |
-| `required` | all | value must be present |
+| `required` | all | value must be present after defaults are applied |
+| `default` | scalars | fallback for an absent value; validated against the same rules |
+| `picker` | strings | Studio hint: `weapon`, `npc`, `vj_npc`, or `vj_weapon`; does not enforce server policy |
 | `min`, `max` | numbers | inclusive numeric bounds |
 | `integer` | numbers | rejects fractional values |
 | `max` | strings | maximum encoded byte length in the parameter validator |
 | `options` | scalars | exact allowlist; entries may be values or `{ value = ... }` records |
 
 Keep limits narrow. The schema is used by Studio and revalidated on the server during both publishing and execution.
+
+`Talksmith.Validation.ValidateParams(schema, values)` returns `ok, reason, resolved`. On success, reason is nil and resolved is a separate validated table; on failure, resolved is nil. Runtime uses it for condition checks, preflight, action cost, and execution. `Actions.Execute` and `Conditions.Evaluate` also pass resolved params. Original serialized params and reward journal keys are unchanged. `ResolveParams` only fills defaults and must not replace validation.
+
+```lua
+local schema = {enabled = {type = "boolean", required = true, default = false}}
+local oldParams = {}
+local ok, reason, resolved = Talksmith.Validation.ValidateParams(schema, oldParams)
+if not ok then return false, reason end
+print(resolved.enabled) -- false
+print(oldParams.enabled) -- nil
+```
+
+Studio uses `picker = "weapon"` for the server weapon allowlist. `vj_npc` offers supported VJ classes subject to class restrictions and AdminOnly; `vj_weapon` offers equipment from the selected NPC in the same action's `params.class`. Changing its class clears the old equipment. Manual typing and clipboard insertion remain available. Every callback must still enforce permissions and native constraints server-side.
+
+Studio's text clipboard holds up to 32 recent entries in session-local client memory, separate from copied graph nodes. It captures game `SetClipboardText` calls and Ctrl+C/Ctrl+X in Studio fields, supports search, clearing, and Undo-aware parameter insertion. External text can be added manually with Ctrl+V. Limits are 64 KB per entry and 256 KB total. Internal editor panels and clipboard helpers are not public integration API.
 
 ### 10.5 Action security and execution
 

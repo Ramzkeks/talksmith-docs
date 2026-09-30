@@ -139,6 +139,8 @@ Place the giver as an ordinary Talksmith Actor. Do not also place `contract_targ
 
 Select the giver's node, add a response such as “I accept”, open its action picker, and search for the stable ID `vj.spawn_target`. Fill in the parameters below. The block is an **action fragment**, not a complete importable dialogue.
 
+Use the magnifying glass beside `class` to search eligible VJ NPCs by name or class ID. The server filters supported classes, configured class restrictions, and AdminOnly access. The `weapon` picker lists equipment supported by the selected NPC; changing `class` clears the previous equipment. Class rows can copy their IDs, and parameter fields can insert text from Studio's recent clipboard with Undo support. Manual input remains available; server-side spawn validation still applies.
+
 ```json
 {
   "id": "vj.spawn_target",
