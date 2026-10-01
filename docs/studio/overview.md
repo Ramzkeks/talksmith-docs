@@ -19,7 +19,7 @@ Talksmith Dialogue Studio combines the dialogue library, graph canvas, inspector
 
 ## Opening Studio
 
-Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith Dialogue → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
 
 ## Presets and import
 

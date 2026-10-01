@@ -31,7 +31,7 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 ## First verification
 
 1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
-2. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
+2. Open Studio from **Spawnmenu → Utilities → Talksmith Dialogue → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.

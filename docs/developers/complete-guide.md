@@ -495,7 +495,7 @@ Every action must be classified:
 | Classification | Use |
 | --- | --- |
 | `safe = true` | Requires no separate action right at publish time; use only for intentionally broadly publishable actions |
-| `permission = "<known Talksmith right>"` | Requires that action right at publish time and takes precedence over dangerous |
+| `permission = "<known Talksmith Dialogue right>"` | Requires that action right at publish time and takes precedence over dangerous |
 | `dangerous = true` | Requires `talksmith.actions.dangerous` when no known permission is set |
 
 Known rights are `talksmith.actions.economy`, `talksmith.actions.inventory`, `talksmith.actions.progression`, `talksmith.actions.jobs`, `talksmith.actions.events`, `talksmith.actions.dangerous`, and `talksmith.wire.manage`. An action without `safe`, `dangerous`, or a permission is treated as dangerous.

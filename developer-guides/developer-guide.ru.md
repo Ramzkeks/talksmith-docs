@@ -491,7 +491,7 @@ Studio использует `picker = "weapon"` для серверного сп
 | Классификация | Когда использовать |
 | --- | --- |
 | `safe = true` | Не требует отдельного права action при публикации; используйте только для намеренно общедоступных действий |
-| `permission = "<известное право Talksmith>"` | Требует указанное право action при публикации и имеет приоритет над dangerous |
+| `permission = "<известное право Talksmith Dialogue>"` | Требует указанное право action при публикации и имеет приоритет над dangerous |
 | `dangerous = true` | Требует `talksmith.actions.dangerous`, если не указано известное permission |
 
 Известные права: `talksmith.actions.economy`, `talksmith.actions.inventory`, `talksmith.actions.progression`, `talksmith.actions.jobs`, `talksmith.actions.events`, `talksmith.actions.dangerous` и `talksmith.wire.manage`. Действие без `safe`, `dangerous` или permission автоматически считается опасным.

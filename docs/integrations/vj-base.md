@@ -139,7 +139,7 @@ Choose your target workflow:
 | Spawn after an answer | Add `vj.spawn_target` to the giver's response | A new target belongs to the player who selected that answer |
 | NPC restored by your map system | Call `Talksmith.VJ.Bind` after your server spawner creates it | Determined by your binding options; not saved by Actor layout |
 
-Place the giver as an ordinary Talksmith Actor. Do not also place `contract_target` as a normal Actor when you intend to talk to a VJ target. A normal Actor is not turned into a combat NPC by selecting a VJ action.
+Place the giver as an ordinary Talksmith Dialogue Actor. Do not also place `contract_target` as a normal Actor when you intend to talk to a VJ target. A normal Actor is not turned into a combat NPC by selecting a VJ action.
 
 ### Add the spawn response
 

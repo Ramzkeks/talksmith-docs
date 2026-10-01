@@ -7,7 +7,7 @@ sidebar_position: 2
 
 ## Рабочий маршрут
 
-1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
+1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith Dialogue → Talksmith Dialogue Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
 2. Нажмите создание диалога и задайте безопасный ID, например <code>city_medic</code>.
 3. Выберите стартовый узел <code>greeting</code>.
 4. Введите реплику Actor.

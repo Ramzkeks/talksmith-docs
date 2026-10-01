@@ -19,7 +19,7 @@ Talksmith Dialogue Studio объединяет библиотеку диалог
 
 ## Открытие Studio
 
-Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
+Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith Dialogue → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
 
 ## Пресеты и импорт
 

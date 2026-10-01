@@ -110,7 +110,7 @@ garrysmod/
 ## Первая проверка
 
 1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
-2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
+2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith Dialogue → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.
@@ -155,7 +155,7 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 ## First verification
 
 1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
-2. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
+2. Open Studio from **Spawnmenu → Utilities → Talksmith Dialogue → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
@@ -182,7 +182,7 @@ Back up <code>data/talksmith</code> before replacing addon files. Replace only t
     content: T(String.raw`
 ## Рабочий маршрут
 
-1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
+1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith Dialogue → Talksmith Dialogue Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
 2. Нажмите создание диалога и задайте безопасный ID, например <code>city_medic</code>.
 3. Выберите стартовый узел <code>greeting</code>.
 4. Введите реплику Actor.
@@ -214,7 +214,7 @@ Studio отправляет документ на сервер. Сервер п�
 `, String.raw`
 ## Working path
 
-1. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
+1. Open Studio from **Spawnmenu → Utilities → Talksmith Dialogue → Talksmith Dialogue Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
 2. Create a dialogue and assign a safe ID such as <code>city_medic</code>.
 3. Select the <code>greeting</code> start node.
 4. Enter the Actor line.
@@ -324,7 +324,7 @@ Talksmith Dialogue Studio объединяет библиотеку диалог
 
 ## Открытие Studio
 
-Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
+Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith Dialogue → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
 
 ## Пресеты и импорт
 
@@ -370,7 +370,7 @@ Talksmith Dialogue Studio combines the dialogue library, graph canvas, inspector
 
 ## Opening Studio
 
-Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith Dialogue → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
 
 ## Presets and import
 
