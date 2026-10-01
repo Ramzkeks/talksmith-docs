@@ -1,10 +1,11 @@
 {
-  "label": "Talksmith Studio",
+  "label": "Talksmith Dialogue Studio",
   "position": 3,
   "collapsed": true,
   "key": "section-studio",
   "link": {
     "type": "generated-index",
-    "description": "Visual editor."
+    "description": "Visual editor.",
+    "slug": "/category/talksmith-studio"
   }
 }

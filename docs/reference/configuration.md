@@ -1,6 +1,6 @@
 ---
 title: "Configuration"
-description: "All primary Talksmith server configuration keys."
+description: "All primary Talksmith Dialogue server configuration keys."
 sidebar_position: 1
 ---
 
@@ -32,7 +32,7 @@ sidebar_position: 1
 
 ## Weapon allowlist
 
-The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
+The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Dialogue Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
 
 Changes apply immediately and persist in <code>data/talksmith/settings.json</code>. The required permission is <code>talksmith.settings.manage</code>. The list accepts up to 256 unique entries; each class is at most 64 characters and may contain lowercase <code>a-z</code>, digits, and <code>_</code>.
 

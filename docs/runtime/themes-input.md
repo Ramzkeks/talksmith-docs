@@ -7,7 +7,7 @@ sidebar_position: 2
 
 ## Themes
 
-Talksmith ships <code>default</code>, <code>retro</code>, <code>panorama</code>, and <code>openframe</code>. The theme is stored in document settings and checked against <code>allowed_themes</code>.
+Talksmith Dialogue ships <code>default</code>, <code>retro</code>, <code>panorama</code>, and <code>openframe</code>. The theme is stored in document settings and checked against <code>allowed_themes</code>.
 
 - <code>default</code> uses a compact modern dialogue surface;
 - <code>retro</code> has a more classic game presentation;

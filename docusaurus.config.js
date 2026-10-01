@@ -1,8 +1,8 @@
 const {themes: prismThemes} = require('prism-react-renderer');
 
 const config = {
-  title: 'Talksmith Docs',
-  tagline: 'Complete documentation for the Talksmith dialogue framework',
+  title: 'Talksmith Dialogue Docs',
+  tagline: 'Complete documentation for Talksmith Dialogue',
   favicon: 'img/favicon.svg',
   url: process.env.SITE_URL || 'https://talksmith.dev',
   baseUrl: process.env.BASE_URL || '/',
@@ -56,7 +56,7 @@ const config = {
     image: 'img/social-card.svg',
     metadata: [
       {name: 'theme-color', content: '#3db8c5'},
-      {name: 'keywords', content: 'Talksmith, Garry\'s Mod, dialogue editor, NPC, Lua, API'},
+      {name: 'keywords', content: 'Talksmith Dialogue, Garry\'s Mod, dialogue editor, NPC, Lua, API'},
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -64,8 +64,8 @@ const config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Talksmith',
-      logo: {alt: 'Talksmith', src: 'img/favicon.svg'},
+      title: 'Talksmith Dialogue',
+      logo: {alt: 'Talksmith Dialogue', src: 'img/favicon.svg'},
       hideOnScroll: false,
       items: [
         {to: '/getting-started/installation', label: 'Start', position: 'left'},
@@ -81,10 +81,10 @@ const config = {
       style: 'dark',
       links: [
         {
-          title: 'Talksmith',
+          title: 'Talksmith Dialogue',
           items: [
             {label: 'Getting started', to: '/getting-started/installation'},
-            {label: 'Talksmith Studio', to: '/studio/overview'},
+            {label: 'Talksmith Dialogue Studio', to: '/studio/overview'},
           ],
         },
         {
@@ -95,7 +95,7 @@ const config = {
           ],
         },
       ],
-      copyright: `Talksmith ${new Date().getFullYear()}.`,
+      copyright: `Talksmith Dialogue ${new Date().getFullYear()}.`,
     },
     prism: {
       theme: prismThemes.github,

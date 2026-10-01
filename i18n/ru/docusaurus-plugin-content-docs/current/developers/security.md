@@ -17,9 +17,9 @@ sidebar_position: 4
 
 ## Allowlists
 
-Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith allowlist.
+Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith Dialogue allowlist.
 
-Списком разрешённого оружия можно управлять через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>. Операция требует права <code>talksmith.settings.manage</code>, проверяется на сервере и сохраняется в <code>data/talksmith/settings.json</code>. Если блок <code>allowed_weapons</code> изменён в Lua-конфиге, он имеет приоритет, а меню переходит в режим просмотра.
+Списком разрешённого оружия можно управлять через <strong>Talksmith Dialogue Studio → Настройки → Сервер → Разрешённое оружие</strong>. Операция требует права <code>talksmith.settings.manage</code>, проверяется на сервере и сохраняется в <code>data/talksmith/settings.json</code>. Если блок <code>allowed_weapons</code> изменён в Lua-конфиге, он имеет приоритет, а меню переходит в режим просмотра.
 
 ## Action sequences
 

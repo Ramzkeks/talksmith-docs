@@ -1,6 +1,6 @@
 ---
 title: "Building an integration"
-description: "Step-by-step construction of a safe Talksmith adapter."
+description: "Step-by-step construction of a safe Talksmith Dialogue adapter."
 sidebar_position: 2
 ---
 
@@ -13,7 +13,7 @@ Keep the adapter beside the addon it integrates:
 my_addon/lua/autorun/server/my_addon_talksmith.lua
 ~~~
 
-Do not modify Talksmith core. Check <code>Talksmith.API.IntegrationVersion == 1</code> and make registration repeatable after Lua refresh.
+Do not modify Talksmith Dialogue core. Check <code>Talksmith.API.IntegrationVersion == 1</code> and make registration repeatable after Lua refresh.
 
 ## Complete minimal adapter
 

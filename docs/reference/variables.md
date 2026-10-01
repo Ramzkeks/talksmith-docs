@@ -1,6 +1,6 @@
 ---
 title: "Variable catalog"
-description: "All bundled Talksmith placeholders."
+description: "All bundled Talksmith Dialogue placeholders."
 sidebar_position: 4
 ---
 

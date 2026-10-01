@@ -13,19 +13,19 @@ import {
 
 const copy = {
   ru: {
-    title: 'Talksmith Docs',
+    title: 'Talksmith Dialogue Docs',
     description: 'Полная документация системы NPC-диалогов для Garry\'s Mod.',
     heading: 'От первой реплики до собственной интеграции',
-    intro: 'Руководства для владельцев серверов, авторов диалогов и Lua-разработчиков. Каждый механизм Talksmith разобран отдельно и связан с точным справочником API.',
+    intro: 'Руководства для владельцев серверов, авторов диалогов и Lua-разработчиков. Каждый механизм Talksmith Dialogue разобран отдельно и связан с точным справочником API.',
     start: 'Начать работу',
     api: 'Открыть API',
     coverage: ['47 функций API', '13 интеграций', '4 runtime-темы'],
-    coverageLabel: 'Возможности Talksmith',
+    coverageLabel: 'Возможности Talksmith Dialogue',
     pathsTitle: 'Найдите свой маршрут',
-    pathsIntro: 'Документация устроена так же, как сам Talksmith: от понятного сценария к точным деталям.',
+    pathsIntro: 'Документация устроена так же, как сам Talksmith Dialogue: от понятного сценария к точным деталям.',
     paths: [
       {icon: BookOpenText, title: 'Установить и настроить', text: 'Подключите аддон, выдайте права и создайте первый рабочий диалог.', href: '/getting-started/installation'},
-      {icon: GitBranch, title: 'Освоить Talksmith Studio', text: 'Узлы, ответы, переходы, Preview, Actor и диагностика графа.', href: '/studio/overview'},
+      {icon: GitBranch, title: 'Освоить Talksmith Dialogue Studio', text: 'Узлы, ответы, переходы, Preview, Actor и диагностика графа.', href: '/studio/overview'},
       {icon: PlugsConnected, title: 'Подключить игровые системы', text: 'Встроенные интеграции, providers, переменные и правила доступности.', href: '/integrations/overview'},
       {icon: BracketsCurly, title: 'Разрабатывать на Lua', text: 'Публичный API, hooks, схема документа, безопасность и полный пример адаптера.', href: '/developers/integration-guide'},
     ],
@@ -36,19 +36,19 @@ const copy = {
     indexText: 'Локальный поиск индексирует руководства и API без внешнего сервиса. Sidebar сохраняет иерархию, breadcrumbs показывают контекст, а оглавление ведёт по длинным страницам.',
   },
   en: {
-    title: 'Talksmith Docs',
+    title: 'Talksmith Dialogue Docs',
     description: 'Complete documentation for the Garry\'s Mod NPC dialogue system.',
     heading: 'From the first line to a custom integration',
-    intro: 'Guides for server owners, dialogue authors, and Lua developers. Every Talksmith mechanism is documented separately and connected to an exact API reference.',
+    intro: 'Guides for server owners, dialogue authors, and Lua developers. Every Talksmith Dialogue mechanism is documented separately and connected to an exact API reference.',
     start: 'Get started',
     api: 'Open API',
     coverage: ['47 API functions', '13 integrations', '4 runtime themes'],
-    coverageLabel: 'Talksmith coverage',
+    coverageLabel: 'Talksmith Dialogue coverage',
     pathsTitle: 'Choose your path',
-    pathsIntro: 'The documentation follows the same logic as Talksmith: start with a clear workflow, then move into exact details.',
+    pathsIntro: 'The documentation follows the same logic as Talksmith Dialogue: start with a clear workflow, then move into exact details.',
     paths: [
       {icon: BookOpenText, title: 'Install and configure', text: 'Load the addon, assign permissions, and create a first working dialogue.', href: '/getting-started/installation'},
-      {icon: GitBranch, title: 'Learn Talksmith Studio', text: 'Nodes, options, transitions, Preview, Actors, and graph diagnostics.', href: '/studio/overview'},
+      {icon: GitBranch, title: 'Learn Talksmith Dialogue Studio', text: 'Nodes, options, transitions, Preview, Actors, and graph diagnostics.', href: '/studio/overview'},
       {icon: PlugsConnected, title: 'Connect game systems', text: 'Bundled integrations, providers, variables, and availability rules.', href: '/integrations/overview'},
       {icon: BracketsCurly, title: 'Develop with Lua', text: 'Public API, hooks, document schema, security, and a complete adapter example.', href: '/developers/integration-guide'},
     ],
@@ -88,7 +88,7 @@ export default function Home() {
               <Link className="button button--secondary" to="/api/overview">{t.api}</Link>
             </div>
           </div>
-          <div className="home-reference" aria-label="Talksmith API reference preview">
+          <div className="home-reference" aria-label="Talksmith Dialogue API reference preview">
             <div className="home-reference__bar">
               <TerminalWindow size={18} />
               <span>Talksmith.Dialogues.Register</span>

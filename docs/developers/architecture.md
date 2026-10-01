@@ -1,6 +1,6 @@
 ---
 title: "Architecture"
-description: "Talksmith modules, load order, and trust boundaries."
+description: "Talksmith Dialogue modules, load order, and trust boundaries."
 sidebar_position: 1
 ---
 

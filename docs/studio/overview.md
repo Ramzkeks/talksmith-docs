@@ -1,11 +1,11 @@
 ---
-title: "Talksmith Studio"
+title: "Talksmith Dialogue Studio"
 description: "Overview of the visual editor."
 sidebar_position: 1
 ---
 
 
-Talksmith Studio combines the dialogue library, graph canvas, inspector, Problems, Preview, Actor tools, and server settings.
+Talksmith Dialogue Studio combines the dialogue library, graph canvas, inspector, Problems, Preview, Actor tools, and server settings.
 
 ## Interface areas
 
@@ -19,7 +19,7 @@ Talksmith Studio combines the dialogue library, graph canvas, inspector, Problem
 
 ## Opening Studio
 
-Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
 
 ## Presets and import
 
@@ -29,7 +29,7 @@ Import errors appear in red at the bottom of the window without an additional po
 
 ## Choosing actions and conditions
 
-The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
+The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith Dialogue core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
 
 ## Class selection and clipboard
 

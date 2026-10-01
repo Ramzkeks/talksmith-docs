@@ -48,8 +48,8 @@ sidebar_position: 2
 
 ## Inventory allowlists
 
-Entity-backed adapters проверяют и native policy аддона, и <code>allowed_inventory_entities</code> Talksmith. Документ не может передать произвольный class прямо в <code>ents.Create</code>.
+Entity-backed adapters проверяют и native policy аддона, и <code>allowed_inventory_entities</code> Talksmith Dialogue. Документ не может передать произвольный class прямо в <code>ents.Create</code>.
 
 ## Permissions systems
 
-ULib, ULX и sAdmin читают access и groups. Они не заменяют серверную проверку Talksmith permissions, а дают условия диалога и дополнительные permission backends там, где это предусмотрено.
+ULib, ULX и sAdmin читают access и groups. Они не заменяют серверную проверку Talksmith Dialogue permissions, а дают условия диалога и дополнительные permission backends там, где это предусмотрено.

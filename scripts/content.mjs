@@ -3,10 +3,10 @@ const T = (ru, en) => ({ru, en});
 export const pages = [
   {
     path: 'intro.md', position: 1,
-    title: T('Talksmith', 'Talksmith'),
-    description: T('Что такое Talksmith и как устроена документация.', 'What Talksmith is and how this documentation is organized.'),
+    title: T('Talksmith Dialogue', 'Talksmith Dialogue'),
+    description: T('Что такое Talksmith Dialogue и как устроена документация.', 'What Talksmith Dialogue is and how this documentation is organized.'),
     content: T(String.raw`
-Talksmith - полноценная система нелинейных NPC-диалогов для серверов Garry's Mod. Диалоги создаются в визуальном редакторе Talksmith Studio, проверяются сервером и проигрываются через Actor в игровом мире.
+Talksmith Dialogue - полноценная система нелинейных NPC-диалогов для серверов Garry's Mod. Диалоги создаются в визуальном редакторе Talksmith Dialogue Studio, проверяются сервером и проигрываются через Actor в игровом мире.
 
 ## Что входит в систему
 
@@ -28,7 +28,7 @@ Talksmith - полноценная система нелинейных NPC-ди�
 | --- | --- |
 | Установить аддон | [Установка](./getting-started/installation.md) |
 | Создать первый разговор | [Первый диалог](./getting-started/first-dialogue.md) |
-| Освоить редактор | [Talksmith Studio](./studio/overview.md) |
+| Освоить редактор | [Talksmith Dialogue Studio](./studio/overview.md) |
 | Понять runtime | [Жизненный цикл разговора](./runtime/conversation.md) |
 | Включить готовую интеграцию | [Интеграции](./integrations/overview.md) |
 | Написать Lua-адаптер | [Создание интеграции](./developers/integration-guide.md) |
@@ -39,10 +39,10 @@ Talksmith - полноценная система нелинейных NPC-ди�
 Клиент отвечает за редактор и отображение. Сервер остаётся авторитетом: он проверяет права, документ, дистанцию, line of sight, доступные ответы, параметры действий и состояние сессии. JSON описывает данные, но не выполняемый Lua-код.
 
 :::tip
-Если вы впервые открыли Talksmith, пройдите установку, быстрый старт и первый диалог по порядку. Для разработки сразу откройте архитектуру и полный developer guide.
+Если вы впервые открыли Talksmith Dialogue, пройдите установку, быстрый старт и первый диалог по порядку. Для разработки сразу откройте архитектуру и полный developer guide.
 :::
 `, String.raw`
-Talksmith is a complete nonlinear NPC dialogue system for Garry's Mod servers. Dialogues are authored in the visual Talksmith Studio editor, validated by the server, and played through Actors in the game world.
+Talksmith Dialogue is a complete nonlinear NPC dialogue system for Garry's Mod servers. Dialogues are authored in the visual Talksmith Dialogue Studio editor, validated by the server, and played through Actors in the game world.
 
 ## What the system includes
 
@@ -64,7 +64,7 @@ Talksmith is a complete nonlinear NPC dialogue system for Garry's Mod servers. D
 | --- | --- |
 | Install the addon | [Installation](./getting-started/installation.md) |
 | Create a first conversation | [First dialogue](./getting-started/first-dialogue.md) |
-| Learn the editor | [Talksmith Studio](./studio/overview.md) |
+| Learn the editor | [Talksmith Dialogue Studio](./studio/overview.md) |
 | Understand runtime | [Conversation lifecycle](./runtime/conversation.md) |
 | Enable a bundled adapter | [Integrations](./integrations/overview.md) |
 | Build a Lua adapter | [Building an integration](./developers/integration-guide.md) |
@@ -75,14 +75,14 @@ Talksmith is a complete nonlinear NPC dialogue system for Garry's Mod servers. D
 The client owns editing and presentation. The server remains authoritative: it validates permissions, documents, distance, line of sight, visible options, action parameters, and session state. JSON describes data but never stores executable Lua.
 
 :::tip
-If Talksmith is new to you, follow Installation, Quick start, and First dialogue in order. Developers can move directly to Architecture and the full developer guide.
+If Talksmith Dialogue is new to you, follow Installation, Quick start, and First dialogue in order. Developers can move directly to Architecture and the full developer guide.
 :::
 `),
   },
   {
     path: 'getting-started/installation.md', position: 1,
     title: T('Установка', 'Installation'),
-    description: T('Установка Talksmith на сервер Garry\'s Mod.', 'Installing Talksmith on a Garry\'s Mod server.'),
+    description: T('Установка Talksmith Dialogue на сервер Garry\'s Mod.', 'Installing Talksmith Dialogue on a Garry\'s Mod server.'),
     content: T(String.raw`
 ## Требования
 
@@ -110,16 +110,16 @@ garrysmod/
 ## Первая проверка
 
 1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
-2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
+2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.
 
-Индивидуальная запись выдаёт все права только внутри Talksmith и не меняет настоящую группу игрока. Подробности и команды удаления, просмотра и очистки приведены на странице [Права](../reference/permissions.md).
+Индивидуальная запись выдаёт все права только внутри Talksmith Dialogue и не меняет настоящую группу игрока. Подробности и команды удаления, просмотра и очистки приведены на странице [Права](../reference/permissions.md).
 
 ## Данные сервера
 
-Talksmith создаёт файлы в <code>garrysmod/data/talksmith</code>. Индивидуальный список и остальные серверные настройки сохраняются в <code>settings.json</code>. Не редактируйте активные JSON во время работы сервера; используйте Settings, серверную консоль или RCON. Для переноса диалогов используйте Import и Export.
+Talksmith Dialogue создаёт файлы в <code>garrysmod/data/talksmith</code>. Индивидуальный список и остальные серверные настройки сохраняются в <code>settings.json</code>. Не редактируйте активные JSON во время работы сервера; используйте Settings, серверную консоль или RCON. Для переноса диалогов используйте Import и Export.
 
 :::warning
 Не выдавайте право публикации недоверенным группам. Документ может содержать действия экономики, inventory, профессий и событий, а сервер проверяет их отдельными permission-категориями.
@@ -155,16 +155,16 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 ## First verification
 
 1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
-2. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
+2. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
 
-An individual entry grants every permission inside Talksmith only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
+An individual entry grants every permission inside Talksmith Dialogue only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
 
 ## Server data
 
-Talksmith creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
+Talksmith Dialogue creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
 
 :::warning
 Do not grant publishing rights to untrusted groups. Documents can contain economy, inventory, job, and event actions, and the server checks them through separate permission categories.
@@ -182,7 +182,7 @@ Back up <code>data/talksmith</code> before replacing addon files. Replace only t
     content: T(String.raw`
 ## Рабочий маршрут
 
-1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
+1. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, введите <code>!talksmith_menu</code> в чат или выполните <code>talksmith_menu</code> в developer console.
 2. Нажмите создание диалога и задайте безопасный ID, например <code>city_medic</code>.
 3. Выберите стартовый узел <code>greeting</code>.
 4. Введите реплику Actor.
@@ -214,7 +214,7 @@ Studio отправляет документ на сервер. Сервер п�
 `, String.raw`
 ## Working path
 
-1. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
+1. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, enter <code>!talksmith_menu</code> in chat, or run <code>talksmith_menu</code> in the developer console.
 2. Create a dialogue and assign a safe ID such as <code>city_medic</code>.
 3. Select the <code>greeting</code> start node.
 4. Enter the Actor line.
@@ -307,10 +307,10 @@ Preview shows branching but does not grant health or write the flag. Use a test 
   },
   {
     path: 'studio/overview.md', position: 1,
-    title: T('Talksmith Studio', 'Talksmith Studio'),
+    title: T('Talksmith Dialogue Studio', 'Talksmith Dialogue Studio'),
     description: T('Обзор интерфейса визуального редактора.', 'Overview of the visual editor.'),
     content: T(String.raw`
-Talksmith Studio объединяет библиотеку диалогов, граф, inspector, Problems, Preview, Actor tools и настройки сервера.
+Talksmith Dialogue Studio объединяет библиотеку диалогов, граф, inspector, Problems, Preview, Actor tools и настройки сервера.
 
 ## Области интерфейса
 
@@ -324,7 +324,7 @@ Talksmith Studio объединяет библиотеку диалогов, г�
 
 ## Открытие Studio
 
-Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
+Пользователь с нужными правами может открыть Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или командой <code>talksmith_menu</code> в клиентской developer console.
 
 ## Пресеты и импорт
 
@@ -334,7 +334,7 @@ Talksmith Studio объединяет библиотеку диалогов, г�
 
 ## Выбор действий и условий
 
-Кнопки **Добавить действие** и **Добавить условие** открывают каталог с поиском и прокруткой вместо длинного выпадающего списка. Записи сгруппированы по встроенным возможностям Talksmith и источникам интеграций; для каждой показаны локализованное название, краткое описание, стабильный ID и источник. Поиск учитывает все эти поля, поэтому каталог остаётся удобным даже при большом количестве интеграций.
+Кнопки **Добавить действие** и **Добавить условие** открывают каталог с поиском и прокруткой вместо длинного выпадающего списка. Записи сгруппированы по встроенным возможностям Talksmith Dialogue и источникам интеграций; для каждой показаны локализованное название, краткое описание, стабильный ID и источник. Поиск учитывает все эти поля, поэтому каталог остаётся удобным даже при большом количестве интеграций.
 
 ## Выбор классов и клипборд
 
@@ -356,7 +356,7 @@ Studio хранит локальную историю undo и redo. Закрыт
 
 Текстовые поля принимают обычный keyboard input. Canvas, Slider и большинство редакторских операций рассчитаны на мышь; числовое значение Slider можно ввести через его поле. В runtime при включённых hotkeys доступны цифры 1-6.
 `, String.raw`
-Talksmith Studio combines the dialogue library, graph canvas, inspector, Problems, Preview, Actor tools, and server settings.
+Talksmith Dialogue Studio combines the dialogue library, graph canvas, inspector, Problems, Preview, Actor tools, and server settings.
 
 ## Interface areas
 
@@ -370,7 +370,7 @@ Talksmith Studio combines the dialogue library, graph canvas, inspector, Problem
 
 ## Opening Studio
 
-Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
+Authorized users can open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, by entering <code>!talksmith_menu</code> in chat, or by running <code>talksmith_menu</code> in the client developer console.
 
 ## Presets and import
 
@@ -380,7 +380,7 @@ Import errors appear in red at the bottom of the window without an additional po
 
 ## Choosing actions and conditions
 
-The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
+The **Add action** and **Add condition** buttons open a searchable, scrollable catalog instead of a long dropdown. Entries are grouped by Talksmith Dialogue core or integration source and show a localized name, short description, stable ID, and source. Search matches these fields, so large integration catalogs remain practical.
 
 ## Class selection and clipboard
 
@@ -650,7 +650,7 @@ Important action sequences receive a journal key tied to player, dialogue, revis
     content: T(String.raw`
 ## Темы
 
-Talksmith поставляет темы <code>default</code>, <code>retro</code>, <code>panorama</code> и <code>openframe</code>. Тема хранится в settings документа и проверяется по <code>allowed_themes</code>.
+Talksmith Dialogue поставляет темы <code>default</code>, <code>retro</code>, <code>panorama</code> и <code>openframe</code>. Тема хранится в settings документа и проверяется по <code>allowed_themes</code>.
 
 - <code>default</code> использует компактный современный диалоговый блок;
 - <code>retro</code> оформляет интерфейс в более игровом классическом стиле;
@@ -672,7 +672,7 @@ Remote audio разрешается только по настройке, с о�
 `, String.raw`
 ## Themes
 
-Talksmith ships <code>default</code>, <code>retro</code>, <code>panorama</code>, and <code>openframe</code>. The theme is stored in document settings and checked against <code>allowed_themes</code>.
+Talksmith Dialogue ships <code>default</code>, <code>retro</code>, <code>panorama</code>, and <code>openframe</code>. The theme is stored in document settings and checked against <code>allowed_themes</code>.
 
 - <code>default</code> uses a compact modern dialogue surface;
 - <code>retro</code> has a more classic game presentation;
@@ -888,7 +888,7 @@ Callbacks commonly receive <code>player</code>, <code>actor</code>, <code>sessio
 
 ## Подтверждение записи
 
-Garry's Mod обычно возвращает boolean из <code>file.Write</code>. Если серверное окружение или другой addon возвращает неоднозначное значение после фактической записи, Talksmith перечитывает целевой файл. Операция считается успешной только при точном совпадении содержимого. Поэтому настройки и реестр диалогов обновляются сразу, но настоящий отказ записи по-прежнему возвращает ошибку.
+Garry's Mod обычно возвращает boolean из <code>file.Write</code>. Если серверное окружение или другой addon возвращает неоднозначное значение после фактической записи, Talksmith Dialogue перечитывает целевой файл. Операция считается успешной только при точном совпадении содержимого. Поэтому настройки и реестр диалогов обновляются сразу, но настоящий отказ записи по-прежнему возвращает ошибку.
 
 ## Revision control
 
@@ -918,7 +918,7 @@ Storage limits size, validates JSON, and does not silently overwrite a corrupt f
 
 ## Write confirmation
 
-Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
+Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith Dialogue reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
 
 ## Revision control
 
@@ -938,7 +938,7 @@ Actor layout restoration and configured autospawns use normalized documents. Mis
     title: T('Интеграции', 'Integrations'),
     description: T('Lifecycle, доступность и editor catalog интеграций.', 'Integration lifecycle, availability, and editor catalog.'),
     content: T(String.raw`
-Интеграция адаптирует доверенный API другого аддона к actions, conditions, variables или provider-контракту Talksmith.
+Интеграция адаптирует доверенный API другого аддона к actions, conditions, variables или provider-контракту Talksmith Dialogue.
 
 ## Lifecycle
 
@@ -969,7 +969,7 @@ Actions и conditions остаются в catalog даже при disabled statu
 
 [Пошаговое руководство по интеграциям](../developers/integration-guide.md) разбирает расположение файла, manifest detect, conditions, actions, variables, permissions, preflight, Lua refresh и проверку результата.
 `, String.raw`
-An integration adapts another addon's trusted API into Talksmith actions, conditions, variables, or a provider contract.
+An integration adapts another addon's trusted API into Talksmith Dialogue actions, conditions, variables, or a provider contract.
 
 ## Lifecycle
 
@@ -1049,11 +1049,11 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 
 ## Inventory allowlists
 
-Entity-backed adapters проверяют и native policy аддона, и <code>allowed_inventory_entities</code> Talksmith. Документ не может передать произвольный class прямо в <code>ents.Create</code>.
+Entity-backed adapters проверяют и native policy аддона, и <code>allowed_inventory_entities</code> Talksmith Dialogue. Документ не может передать произвольный class прямо в <code>ents.Create</code>.
 
 ## Permissions systems
 
-ULib, ULX и sAdmin читают access и groups. Они не заменяют серверную проверку Talksmith permissions, а дают условия диалога и дополнительные permission backends там, где это предусмотрено.
+ULib, ULX и sAdmin читают access и groups. Они не заменяют серверную проверку Talksmith Dialogue permissions, а дают условия диалога и дополнительные permission backends там, где это предусмотрено.
 `, String.raw`
 ## Catalog
 
@@ -1098,11 +1098,11 @@ The active record is identified by name only when there is exactly one match. If
 
 ## Inventory allowlists
 
-Entity-backed adapters enforce both the native addon policy and Talksmith <code>allowed_inventory_entities</code>. A document cannot pass an arbitrary class directly into <code>ents.Create</code>.
+Entity-backed adapters enforce both the native addon policy and Talksmith Dialogue <code>allowed_inventory_entities</code>. A document cannot pass an arbitrary class directly into <code>ents.Create</code>.
 
 ## Permission systems
 
-ULib, ULX, and sAdmin read access and groups. They do not replace Talksmith server permission checks, but provide dialogue conditions and supported permission backends.
+ULib, ULX, and sAdmin read access and groups. They do not replace Talksmith Dialogue server permission checks, but provide dialogue conditions and supported permission backends.
 `),
   },
   {
@@ -1188,7 +1188,7 @@ A typical backend implements <code>get_amount</code>, <code>add</code>, and <cod
   {
     path: 'developers/architecture.md', position: 1,
     title: T('Архитектура', 'Architecture'),
-    description: T('Модули, загрузка и границы доверия Talksmith.', 'Talksmith modules, load order, and trust boundaries.'),
+    description: T('Модули, загрузка и границы доверия Talksmith Dialogue.', 'Talksmith Dialogue modules, load order, and trust boundaries.'),
     content: T(String.raw`
 ## Слои
 
@@ -1240,7 +1240,7 @@ Supported extension points live under <code>Talksmith.API</code>, <code>Talksmit
   {
     path: 'developers/integration-guide.md', position: 2,
     title: T('Создание интеграции', 'Building an integration'),
-    description: T('Пошаговое создание безопасного Talksmith adapter.', 'Step-by-step construction of a safe Talksmith adapter.'),
+    description: T('Пошаговое создание безопасного Talksmith Dialogue adapter.', 'Step-by-step construction of a safe Talksmith Dialogue adapter.'),
     content: T(String.raw`
 ## Расположение
 
@@ -1250,7 +1250,7 @@ Supported extension points live under <code>Talksmith.API</code>, <code>Talksmit
 my_addon/lua/autorun/server/my_addon_talksmith.lua
 ~~~
 
-Не изменяйте Talksmith core. Проверяйте <code>Talksmith.API.IntegrationVersion == 1</code> и делайте регистрацию повторяемой после Lua refresh.
+Не изменяйте Talksmith Dialogue core. Проверяйте <code>Talksmith.API.IntegrationVersion == 1</code> и делайте регистрацию повторяемой после Lua refresh.
 
 ## Полный минимальный adapter
 
@@ -1352,7 +1352,7 @@ Keep the adapter beside the addon it integrates:
 my_addon/lua/autorun/server/my_addon_talksmith.lua
 ~~~
 
-Do not modify Talksmith core. Check <code>Talksmith.API.IntegrationVersion == 1</code> and make registration repeatable after Lua refresh.
+Do not modify Talksmith Dialogue core. Check <code>Talksmith.API.IntegrationVersion == 1</code> and make registration repeatable after Lua refresh.
 
 ## Complete minimal adapter
 
@@ -1450,7 +1450,7 @@ The expected status after enabling and successful detection is <code>available</
   {
     path: 'developers/hooks.md', position: 3,
     title: T('Hooks', 'Hooks'),
-    description: T('Серверные и клиентские события Talksmith.', 'Talksmith server and client events.'),
+    description: T('Серверные и клиентские события Talksmith Dialogue.', 'Talksmith Dialogue server and client events.'),
     content: T(String.raw`
 ## Сервер
 
@@ -1550,9 +1550,9 @@ Client hooks are presentation signals. Never grant rewards or mutate server stat
 
 ## Allowlists
 
-Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith allowlist.
+Модели, weapons, teams, DarkRP jobs, sounds, remote audio hosts и inventory entities ограничены Config. Native addon policy не отменяет Talksmith Dialogue allowlist.
 
-Списком разрешённого оружия можно управлять через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>. Операция требует права <code>talksmith.settings.manage</code>, проверяется на сервере и сохраняется в <code>data/talksmith/settings.json</code>. Если блок <code>allowed_weapons</code> изменён в Lua-конфиге, он имеет приоритет, а меню переходит в режим просмотра.
+Списком разрешённого оружия можно управлять через <strong>Talksmith Dialogue Studio → Настройки → Сервер → Разрешённое оружие</strong>. Операция требует права <code>talksmith.settings.manage</code>, проверяется на сервере и сохраняется в <code>data/talksmith/settings.json</code>. Если блок <code>allowed_weapons</code> изменён в Lua-конфиге, он имеет приоритет, а меню переходит в режим просмотра.
 
 ## Action sequences
 
@@ -1581,9 +1581,9 @@ A rule may provide <code>default</code> for an absent parameter. The fallback is
 
 ## Allowlists
 
-Models, weapons, teams, DarkRP jobs, sounds, remote audio hosts, and inventory entities are constrained by Config. Native addon policy does not replace the Talksmith allowlist.
+Models, weapons, teams, DarkRP jobs, sounds, remote audio hosts, and inventory entities are constrained by Config. Native addon policy does not replace the Talksmith Dialogue allowlist.
 
-The weapon allowlist can be managed under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>. Changes require <code>talksmith.settings.manage</code>, are validated server-side, and persist in <code>data/talksmith/settings.json</code>. If the Lua <code>allowed_weapons</code> block differs from stock, it takes priority and the menu becomes read-only.
+The weapon allowlist can be managed under <strong>Talksmith Dialogue Studio → Settings → Server → Allowed weapons</strong>. Changes require <code>talksmith.settings.manage</code>, are validated server-side, and persist in <code>data/talksmith/settings.json</code>. If the Lua <code>allowed_weapons</code> block differs from stock, it takes priority and the menu becomes read-only.
 
 ## Action sequences
 
@@ -1658,7 +1658,7 @@ The current build restores keyboard and mouse input when focus returns. If it re
   {
     path: 'reference/configuration.md', position: 1,
     title: T('Конфигурация', 'Configuration'),
-    description: T('Все основные server config keys Talksmith.', 'All primary Talksmith server configuration keys.'),
+    description: T('Все основные server config keys Talksmith Dialogue.', 'All primary Talksmith Dialogue server configuration keys.'),
     content: T(String.raw`
 ## Editor и runtime
 
@@ -1687,7 +1687,7 @@ The current build restores keyboard and mouse input when focus returns. If it re
 
 ## Разрешённое оружие
 
-Действия <code>core.give_weapon</code>, <code>core.take_weapon</code> и условия, связанные с оружием, используют активный серверный список разрешений. По умолчанию суперадминистратор управляет им через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>: можно просматривать список, добавлять классы и удалять их без правки файлов.
+Действия <code>core.give_weapon</code>, <code>core.take_weapon</code> и условия, связанные с оружием, используют активный серверный список разрешений. По умолчанию суперадминистратор управляет им через <strong>Talksmith Dialogue Studio → Настройки → Сервер → Разрешённое оружие</strong>: можно просматривать список, добавлять классы и удалять их без правки файлов.
 
 Изменения применяются сразу и сохраняются в <code>data/talksmith/settings.json</code>. Нужное право — <code>talksmith.settings.manage</code>. Список ограничен 256 уникальными записями; класс содержит не более 64 символов и может использовать строчные <code>a-z</code>, цифры и <code>_</code>.
 
@@ -1724,7 +1724,7 @@ The current build restores keyboard and mouse input when focus returns. If it re
 
 ## Weapon allowlist
 
-The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
+The <code>core.give_weapon</code> and <code>core.take_weapon</code> actions, together with weapon conditions, use the active server allowlist. By default, a superadmin manages it under <strong>Talksmith Dialogue Studio → Settings → Server → Allowed weapons</strong>, where classes can be viewed, added, and removed without editing files.
 
 Changes apply immediately and persist in <code>data/talksmith/settings.json</code>. The required permission is <code>talksmith.settings.manage</code>. The list accepts up to 256 unique entries; each class is at most 64 characters and may contain lowercase <code>a-z</code>, digits, and <code>_</code>.
 
@@ -1868,7 +1868,7 @@ Multiple conditions on one option use AND logic. Build separate options or route
   {
     path: 'reference/variables.md', position: 4,
     title: T('Каталог переменных', 'Variable catalog'),
-    description: T('Все поставляемые placeholders Talksmith.', 'All bundled Talksmith placeholders.'),
+    description: T('Все поставляемые placeholders Talksmith Dialogue.', 'All bundled Talksmith Dialogue placeholders.'),
     content: T(String.raw`
 ## Синтаксис
 
@@ -1946,15 +1946,15 @@ An unknown or disabled variable remains visible as a placeholder. Resolver error
 По умолчанию минимальная группа для каждого права — <code>superadmin</code>. Доступ выдаётся, если выполняется хотя бы одно условие:
 
 - Garry's Mod считает игрока native <code>superadmin</code>;
-- SteamID64 игрока находится в индивидуальном списке Talksmith;
+- SteamID64 игрока находится в индивидуальном списке Talksmith Dialogue;
 - группа игрока достигает настроенного минимума для конкретного permission.
 
-Групповые права читаются из sAdmin, ULX/ULib или CAMI-совместимого админ-мода. Если доступно несколько backend, Talksmith использует их в порядке sAdmin, ULX/ULib, CAMI. Группы продолжают действовать параллельно с индивидуальным списком.
+Групповые права читаются из sAdmin, ULX/ULib или CAMI-совместимого админ-мода. Если доступно несколько backend, Talksmith Dialogue использует их в порядке sAdmin, ULX/ULib, CAMI. Группы продолжают действовать параллельно с индивидуальным списком.
 
-Участник группы получает только разрешённые для его уровня операции. Индивидуальная запись выдаёт все permissions Talksmith, но не меняет настоящую группу игрока и ничего не разрешает за пределами аддона. После удаления записи игрок всё ещё может сохранить отдельные права через свою группу.
+Участник группы получает только разрешённые для его уровня операции. Индивидуальная запись выдаёт все permissions Talksmith Dialogue, но не меняет настоящую группу игрока и ничего не разрешает за пределами аддона. После удаления записи игрок всё ещё может сохранить отдельные права через свою группу.
 
 :::warning
-Пользователь с <code>talksmith.settings.manage</code> может изменять индивидуальный список и тем самым делегировать все права Talksmith. Считайте это permission правом полного управления доступом.
+Пользователь с <code>talksmith.settings.manage</code> может изменять индивидуальный список и тем самым делегировать все права Talksmith Dialogue. Считайте это permission правом полного управления доступом.
 :::
 
 ## Индивидуальные superadmin
@@ -1980,7 +1980,7 @@ talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
 
 SteamID разделяются запятыми, а пустое значение очищает список. В отличие от <code>talksmith_superadmin_add</code>, convar не добавляет записи к текущим, а полностью их заменяет.
 
-Talksmith нормализует значения в SteamID64 и сохраняет поле <code>superadmins</code> в <code>data/talksmith/settings.json</code>. Список активируется только после успешной записи JSON; при ошибке остаётся предыдущая версия. Некорректные, повторяющиеся и превышающие лимит значения отклоняются.
+Talksmith Dialogue нормализует значения в SteamID64 и сохраняет поле <code>superadmins</code> в <code>data/talksmith/settings.json</code>. Список активируется только после успешной записи JSON; при ошибке остаётся предыдущая версия. Некорректные, повторяющиеся и превышающие лимит значения отклоняются.
 
 Право публикации не заменяет action permission: документ с экономической операцией требует обе категории.
 `, String.raw`
@@ -2010,15 +2010,15 @@ Talksmith нормализует значения в SteamID64 и сохраня
 Every permission has a default minimum group of <code>superadmin</code>. Access is granted when at least one condition succeeds:
 
 - Garry's Mod reports the player as a native <code>superadmin</code>;
-- the player's SteamID64 is in Talksmith's individual list;
+- the player's SteamID64 is in Talksmith Dialogue's individual list;
 - the player's group meets the configured minimum for that specific permission.
 
-Group permissions are read from sAdmin, ULX/ULib, or a CAMI-compatible admin mod. If several backends are available, Talksmith uses them in this order: sAdmin, ULX/ULib, CAMI. Groups continue to work alongside the individual list.
+Group permissions are read from sAdmin, ULX/ULib, or a CAMI-compatible admin mod. If several backends are available, Talksmith Dialogue uses them in this order: sAdmin, ULX/ULib, CAMI. Groups continue to work alongside the individual list.
 
-A group member receives only the operations allowed for that level. An individual entry grants every Talksmith permission, but does not change the player's real group or grant anything outside the addon. After an entry is removed, the player may still retain separate rights through their group.
+A group member receives only the operations allowed for that level. An individual entry grants every Talksmith Dialogue permission, but does not change the player's real group or grant anything outside the addon. After an entry is removed, the player may still retain separate rights through their group.
 
 :::warning
-A user with <code>talksmith.settings.manage</code> can change the individual list and therefore delegate every Talksmith permission. Treat this permission as full access management.
+A user with <code>talksmith.settings.manage</code> can change the individual list and therefore delegate every Talksmith Dialogue permission. Treat this permission as full access management.
 :::
 
 ## Individual superadmins
@@ -2044,7 +2044,7 @@ talksmith_superadmin "STEAM_0:1:12345678,76561198000000000"
 
 SteamIDs are comma-separated, and an empty value clears the list. Unlike <code>talksmith_superadmin_add</code>, the convar does not append entries; it replaces all of them.
 
-Talksmith normalizes values to SteamID64 and stores the <code>superadmins</code> field in <code>data/talksmith/settings.json</code>. The list becomes active only after the JSON write succeeds; the previous version remains active if saving fails. Invalid, duplicate, or over-limit values are rejected.
+Talksmith Dialogue normalizes values to SteamID64 and stores the <code>superadmins</code> field in <code>data/talksmith/settings.json</code>. The list becomes active only after the JSON write succeeds; the previous version remains active if saving fails. Invalid, duplicate, or over-limit values are rejected.
 
 Publishing permission does not replace action permission: a document with an economy operation requires both categories.
 `),
@@ -2098,7 +2098,7 @@ User-facing text is bounded by Unicode characters. IDs, URLs, hashes, and JSON s
   {
     path: 'api/overview.md', position: 1,
     title: T('API', 'API'),
-    description: T('Публичный Lua API Talksmith 2.0.0.', 'Talksmith 2.0.0 public Lua API.'),
+    description: T('Публичный Lua API Talksmith Dialogue 2.0.0.', 'Talksmith Dialogue 2.0.0 public Lua API.'),
     content: T(String.raw`
 API организован по namespaces. Каждая функция ниже имеет отдельную страницу с realm, сигнатурой, params, returns, failure reasons, notes и примером.
 
@@ -2171,7 +2171,7 @@ pages.push({
   content: T(String.raw`
 ## Открыть флаги игрока
 
-Нажмите **Флаги игроков** в верхней панели Talksmith Studio. Выберите игрока в списке слева: справа появятся его сохранённые флаги, типы и значения. В одиночной игре выберите себя. Отображаются игроки онлайн; боты и офлайн-аккаунты не включены.
+Нажмите **Флаги игроков** в верхней панели Talksmith Dialogue Studio. Выберите игрока в списке слева: справа появятся его сохранённые флаги, типы и значения. В одиночной игре выберите себя. Отображаются игроки онлайн; боты и офлайн-аккаунты не включены.
 
 Поиск слева фильтрует игроков по имени или SteamID64. Поиск справа фильтрует имена флагов: введите текст и нажмите Enter. Переключатель **Только boolean true** скрывает остальные значения. Стрелки переключают страницы по 24 флага. Нажмите **Обновить**, чтобы получить актуальные значения из игры; список не обновляется непрерывно.
 
@@ -2181,7 +2181,7 @@ pages.push({
 - **Изменить**: выберите строку и измените значение или тип. Имя существующего флага не переименовывается.
 - **Удалить**: выберите строку и подтвердите удаление.
 
-Типы: boolean — true или false; number — конечное число; string — текст без внешних кавычек, до 256 символов. Имя должно соответствовать обычным правилам ключей Talksmith. Удалённый флаг отсутствует; это не то же самое, что сохранённое false. Строки active, success и failed не являются boolean-значениями.
+Типы: boolean — true или false; number — конечное число; string — текст без внешних кавычек, до 256 символов. Имя должно соответствовать обычным правилам ключей Talksmith Dialogue. Удалённый флаг отсутствует; это не то же самое, что сохранённое false. Строки active, success и failed не являются boolean-значениями.
 
 После успешного сохранения появляется подтверждение сервера. При ошибке записи предыдущее значение сохраняется. Если флаг изменился после загрузки списка, операция отклоняется: обновите данные перед повтором. Если ответ не пришёл, сначала обновите список и проверьте результат, прежде чем повторять изменение.
 
@@ -2206,7 +2206,7 @@ pages.push({
 `, String.raw`
 ## Open a player's flags
 
-Click **Player flags** in the Talksmith Studio toolbar. Select an online player on the left to see their saved flags, types, and values on the right. In single-player, select yourself. Bots and offline accounts are not listed.
+Click **Player flags** in the Talksmith Dialogue Studio toolbar. Select an online player on the left to see their saved flags, types, and values on the right. In single-player, select yourself. Bots and offline accounts are not listed.
 
 The left search filters names or SteamID64. The right search filters flag names: enter text and press Enter. **Only boolean true** hides other values. Use the arrows to navigate pages of 24 flags. Click **Refresh** to fetch current game state; the list does not update continuously.
 
@@ -2216,7 +2216,7 @@ The left search filters names or SteamID64. The right search filters flag names:
 - **Edit**: select a row and change its value or type. Existing keys are not renamed.
 - **Delete**: select a row and confirm removal.
 
-Supported types: boolean — true or false; number — a finite number; string — literal text without surrounding quotes, up to 256 characters. Names follow the normal Talksmith flag-key rules. A deleted flag is absent, which differs from a stored false value. The strings active, success, and failed are not booleans.
+Supported types: boolean — true or false; number — a finite number; string — literal text without surrounding quotes, up to 256 characters. Names follow the normal Talksmith Dialogue flag-key rules. A deleted flag is absent, which differs from a stored false value. The strings active, success, and failed are not booleans.
 
 A server confirmation appears after a successful save. Failed writes preserve the old value. If a flag changed since the list was loaded, the edit is rejected: refresh before retrying. If a reply times out, refresh and inspect the server state before repeating an edit.
 

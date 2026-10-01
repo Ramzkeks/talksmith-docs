@@ -21,7 +21,7 @@ Storage limits size, validates JSON, and does not silently overwrite a corrupt f
 
 ## Write confirmation
 
-Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
+Garry's Mod normally returns a boolean from <code>file.Write</code>. If the server environment or another addon returns an ambiguous value after the data was actually written, Talksmith Dialogue reads the target file back. The operation succeeds only when the contents match exactly. Live settings and the dialogue registry therefore update immediately, while a genuine write failure still returns an error.
 
 ## Revision control
 

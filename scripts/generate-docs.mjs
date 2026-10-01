@@ -46,7 +46,7 @@ for (const page of [...pages, vjPage]) {
 
 const categories = [
   ['getting-started', 2, 'Начало работы', 'Getting started', 'Установка и первый диалог.', 'Installation and the first dialogue.'],
-  ['studio', 3, 'Talksmith Studio', 'Talksmith Studio', 'Визуальный редактор.', 'Visual editor.'],
+  ['studio', 3, 'Talksmith Dialogue Studio', 'Talksmith Dialogue Studio', 'Визуальный редактор.', 'Visual editor.'],
   ['runtime', 4, 'Runtime', 'Runtime', 'Разговор в игровом мире.', 'Conversation in the game world.'],
   ['concepts', 5, 'Концепции', 'Concepts', 'Схема, логика и хранение.', 'Schema, logic, and persistence.'],
   ['integrations', 6, 'Интеграции', 'Integrations', 'Адаптеры игровых систем.', 'Game system adapters.'],
@@ -56,7 +56,7 @@ const categories = [
 ];
 
 function categoryData(label, position, description, collapsed = true, key) {
-  return JSON.stringify({label, position, collapsed, key, link: {type: 'generated-index', description}}, null, 2);
+  return JSON.stringify({label, position, collapsed, key, link: {type: 'generated-index', description, ...(key === 'section-studio' ? {slug: '/category/talksmith-studio'} : {})}}, null, 2);
 }
 
 for (const [directory, position, ruLabel, enLabel, ruDescription, enDescription] of categories) {
@@ -130,7 +130,7 @@ write(join(enRoot, 'developers', 'complete-guide.md'), fullGuide('en'));
 write(join(ruRoot, 'developers', 'complete-guide.md'), fullGuide('ru'));
 
 const navbarRu = {
-  title: {message: 'Talksmith', description: 'The title in the navbar'},
+  title: {message: 'Talksmith Dialogue', description: 'The title in the navbar'},
   'item.label.Start': {message: 'Начало', description: 'Navbar item with label Start'},
   'item.label.Studio': {message: 'Studio', description: 'Navbar item with label Studio'},
   'item.label.Integrations': {message: 'Интеграции', description: 'Navbar item with label Integrations'},
@@ -139,13 +139,13 @@ const navbarRu = {
 };
 
 const footerRu = {
-  'link.title.Talksmith': {message: 'Talksmith', description: 'Footer link column title'},
+  'link.title.Talksmith Dialogue': {message: 'Talksmith Dialogue', description: 'Footer link column title'},
   'link.title.Development': {message: 'Разработка', description: 'Footer link column title'},
   'link.item.label.Getting started': {message: 'Начало работы', description: 'Footer link item'},
-  'link.item.label.Talksmith Studio': {message: 'Talksmith Studio', description: 'Footer link item'},
+  'link.item.label.Talksmith Dialogue Studio': {message: 'Talksmith Dialogue Studio', description: 'Footer link item'},
   'link.item.label.API': {message: 'API', description: 'Footer link item'},
   'link.item.label.Integration guide': {message: 'Создание интеграции', description: 'Footer link item'},
-  copyright: {message: `Talksmith ${new Date().getFullYear()}.`, description: 'Footer copyright'},
+  copyright: {message: `Talksmith Dialogue ${new Date().getFullYear()}.`, description: 'Footer copyright'},
 };
 
 write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'navbar.json'), JSON.stringify(navbarRu, null, 2));

@@ -1,6 +1,6 @@
 ---
 title: "Каталог переменных"
-description: "Все поставляемые placeholders Talksmith."
+description: "Все поставляемые placeholders Talksmith Dialogue."
 sidebar_position: 4
 ---
 

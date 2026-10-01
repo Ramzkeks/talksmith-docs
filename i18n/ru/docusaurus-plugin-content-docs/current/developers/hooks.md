@@ -1,6 +1,6 @@
 ---
 title: "Hooks"
-description: "Серверные и клиентские события Talksmith."
+description: "Серверные и клиентские события Talksmith Dialogue."
 sidebar_position: 3
 ---
 

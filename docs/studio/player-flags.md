@@ -7,7 +7,7 @@ sidebar_position: 5
 
 ## Open a player's flags
 
-Click **Player flags** in the Talksmith Studio toolbar. Select an online player on the left to see their saved flags, types, and values on the right. In single-player, select yourself. Bots and offline accounts are not listed.
+Click **Player flags** in the Talksmith Dialogue Studio toolbar. Select an online player on the left to see their saved flags, types, and values on the right. In single-player, select yourself. Bots and offline accounts are not listed.
 
 The left search filters names or SteamID64. The right search filters flag names: enter text and press Enter. **Only boolean true** hides other values. Use the arrows to navigate pages of 24 flags. Click **Refresh** to fetch current game state; the list does not update continuously.
 
@@ -17,7 +17,7 @@ The left search filters names or SteamID64. The right search filters flag names:
 - **Edit**: select a row and change its value or type. Existing keys are not renamed.
 - **Delete**: select a row and confirm removal.
 
-Supported types: boolean — true or false; number — a finite number; string — literal text without surrounding quotes, up to 256 characters. Names follow the normal Talksmith flag-key rules. A deleted flag is absent, which differs from a stored false value. The strings active, success, and failed are not booleans.
+Supported types: boolean — true or false; number — a finite number; string — literal text without surrounding quotes, up to 256 characters. Names follow the normal Talksmith Dialogue flag-key rules. A deleted flag is absent, which differs from a stored false value. The strings active, success, and failed are not booleans.
 
 A server confirmation appears after a successful save. Failed writes preserve the old value. If a flag changed since the list was loaded, the edit is rejected: refresh before retrying. If a reply times out, refresh and inspect the server state before repeating an edit.
 

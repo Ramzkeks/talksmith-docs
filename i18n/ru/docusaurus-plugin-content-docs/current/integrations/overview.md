@@ -5,7 +5,7 @@ sidebar_position: 1
 ---
 
 
-Интеграция адаптирует доверенный API другого аддона к actions, conditions, variables или provider-контракту Talksmith.
+Интеграция адаптирует доверенный API другого аддона к actions, conditions, variables или provider-контракту Talksmith Dialogue.
 
 ## Lifecycle
 

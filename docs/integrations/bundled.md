@@ -48,8 +48,8 @@ The active record is identified by name only when there is exactly one match. If
 
 ## Inventory allowlists
 
-Entity-backed adapters enforce both the native addon policy and Talksmith <code>allowed_inventory_entities</code>. A document cannot pass an arbitrary class directly into <code>ents.Create</code>.
+Entity-backed adapters enforce both the native addon policy and Talksmith Dialogue <code>allowed_inventory_entities</code>. A document cannot pass an arbitrary class directly into <code>ents.Create</code>.
 
 ## Permission systems
 
-ULib, ULX, and sAdmin read access and groups. They do not replace Talksmith server permission checks, but provide dialogue conditions and supported permission backends.
+ULib, ULX, and sAdmin read access and groups. They do not replace Talksmith Dialogue server permission checks, but provide dialogue conditions and supported permission backends.

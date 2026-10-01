@@ -1,6 +1,6 @@
 ---
 title: "Установка"
-description: "Установка Talksmith на сервер Garry's Mod."
+description: "Установка Talksmith Dialogue на сервер Garry's Mod."
 sidebar_position: 1
 ---
 
@@ -31,16 +31,16 @@ garrysmod/
 ## Первая проверка
 
 1. Зайдите под native <code>superadmin</code>. Если это невозможно, выполните <code>talksmith_superadmin_add "SteamID"</code> в серверной консоли или RCON.
-2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
+2. Откройте Studio через **Spawnmenu → Утилиты → Talksmith → Talksmith Dialogue Studio**, командой <code>!talksmith_menu</code> в чате или <code>talksmith_menu</code> в клиентской developer console.
 3. Убедитесь, что библиотека диалогов и Settings открываются без Lua errors.
 4. Создайте временный диалог, запустите Preview и удалите его.
 5. Разместите Actor и проверьте взаимодействие клавишей <code>E</code>.
 
-Индивидуальная запись выдаёт все права только внутри Talksmith и не меняет настоящую группу игрока. Подробности и команды удаления, просмотра и очистки приведены на странице [Права](../reference/permissions.md).
+Индивидуальная запись выдаёт все права только внутри Talksmith Dialogue и не меняет настоящую группу игрока. Подробности и команды удаления, просмотра и очистки приведены на странице [Права](../reference/permissions.md).
 
 ## Данные сервера
 
-Talksmith создаёт файлы в <code>garrysmod/data/talksmith</code>. Индивидуальный список и остальные серверные настройки сохраняются в <code>settings.json</code>. Не редактируйте активные JSON во время работы сервера; используйте Settings, серверную консоль или RCON. Для переноса диалогов используйте Import и Export.
+Talksmith Dialogue создаёт файлы в <code>garrysmod/data/talksmith</code>. Индивидуальный список и остальные серверные настройки сохраняются в <code>settings.json</code>. Не редактируйте активные JSON во время работы сервера; используйте Settings, серверную консоль или RCON. Для переноса диалогов используйте Import и Export.
 
 :::warning
 Не выдавайте право публикации недоверенным группам. Документ может содержать действия экономики, inventory, профессий и событий, а сервер проверяет их отдельными permission-категориями.

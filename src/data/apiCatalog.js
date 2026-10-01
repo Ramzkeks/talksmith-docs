@@ -13,7 +13,7 @@ export const apiCatalog = [
   {
     id: 'api.get-version', group: 'api', slug: 'get-version', name: 'Talksmith.API.GetVersion', realm: ['Shared'],
     signature: 'string Talksmith.API.GetVersion()',
-    description: [T('Возвращает текущую версию публичного API Talksmith.', 'Returns the current Talksmith public API version.')],
+    description: [T('Возвращает текущую версию публичного API Talksmith Dialogue.', 'Returns the current Talksmith Dialogue public API version.')],
     params: [], returns: [R('string', 'Версия аддона в формате semver. Текущая версия: 2.0.0.', 'Addon version in semver form. The current version is 2.0.0.')],
     notes: [T('Для проверки совместимости интеграций используйте Talksmith.API.IntegrationVersion. Сейчас контракт интеграций имеет версию 1.', 'Use Talksmith.API.IntegrationVersion for integration compatibility checks. The integration contract is currently version 1.')],
     example: `if Talksmith.API.GetVersion() ~= "2.0.0" then
@@ -222,7 +222,7 @@ end`, source: utilSource,
     params: [P('data', 'table', true, 'Поля: dialogue, pos, необязательные ang, map, model, name, subtitle и code_key.', 'Fields: dialogue, pos, and optional ang, map, model, name, subtitle, and code_key.')],
     returns: [R('Entity?', 'Созданный Actor или nil.', 'Created Actor or nil.'), R('string?', 'wrong_map, invalid_spawn или actor_limit.', 'wrong_map, invalid_spawn, or actor_limit.')],
     failures: [T('wrong_map: текущая карта не соответствует data.map.', 'wrong_map: current map does not match data.map.'), T('invalid_spawn: диалог, позиция или модель недопустимы.', 'invalid_spawn: dialogue, position, or model is invalid.'), T('actor_limit: достигнут max_actors.', 'actor_limit: max_actors has been reached.')],
-    notes: [T('Talksmith поддерживает один Actor на один dialogue ID. Новый Actor заменяет предыдущий.', 'Talksmith keeps one Actor per dialogue ID. A new Actor replaces the previous one.'), T('Перегрузка Create(Player player, table data) используется permission-checked путём Studio: требует talksmith.actors.manage, может взять позицию из eye trace и возвращает Actor или nil без reason.', 'The Create(Player player, table data) overload is used by the permission-checked Studio path: it requires talksmith.actors.manage, may use the eye-trace position, and returns an Actor or nil without a reason.')],
+    notes: [T('Talksmith Dialogue поддерживает один Actor на один dialogue ID. Новый Actor заменяет предыдущий.', 'Talksmith Dialogue keeps one Actor per dialogue ID. A new Actor replaces the previous one.'), T('Перегрузка Create(Player player, table data) используется permission-checked путём Studio: требует talksmith.actors.manage, может взять позицию из eye trace и возвращает Actor или nil без reason.', 'The Create(Player player, table data) overload is used by the permission-checked Studio path: it requires talksmith.actors.manage, may use the eye-trace position, and returns an Actor or nil without a reason.')],
     example: `local actor, reason = Talksmith.Actors.Create({
     code_key = "city_medic",
     dialogue = "medic_intro",

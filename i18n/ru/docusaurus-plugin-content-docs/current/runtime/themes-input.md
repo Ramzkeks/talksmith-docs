@@ -7,7 +7,7 @@ sidebar_position: 2
 
 ## Темы
 
-Talksmith поставляет темы <code>default</code>, <code>retro</code>, <code>panorama</code> и <code>openframe</code>. Тема хранится в settings документа и проверяется по <code>allowed_themes</code>.
+Talksmith Dialogue поставляет темы <code>default</code>, <code>retro</code>, <code>panorama</code> и <code>openframe</code>. Тема хранится в settings документа и проверяется по <code>allowed_themes</code>.
 
 - <code>default</code> использует компактный современный диалоговый блок;
 - <code>retro</code> оформляет интерфейс в более игровом классическом стиле;

@@ -1,6 +1,6 @@
 ---
 title: "API"
-description: "Публичный Lua API Talksmith 2.0.0."
+description: "Публичный Lua API Talksmith Dialogue 2.0.0."
 sidebar_position: 1
 ---
 

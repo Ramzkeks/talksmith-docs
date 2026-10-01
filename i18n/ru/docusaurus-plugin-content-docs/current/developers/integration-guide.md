@@ -1,6 +1,6 @@
 ---
 title: "Создание интеграции"
-description: "Пошаговое создание безопасного Talksmith adapter."
+description: "Пошаговое создание безопасного Talksmith Dialogue adapter."
 sidebar_position: 2
 ---
 
@@ -13,7 +13,7 @@ sidebar_position: 2
 my_addon/lua/autorun/server/my_addon_talksmith.lua
 ~~~
 
-Не изменяйте Talksmith core. Проверяйте <code>Talksmith.API.IntegrationVersion == 1</code> и делайте регистрацию повторяемой после Lua refresh.
+Не изменяйте Talksmith Dialogue core. Проверяйте <code>Talksmith.API.IntegrationVersion == 1</code> и делайте регистрацию повторяемой после Lua refresh.
 
 ## Полный минимальный adapter
 

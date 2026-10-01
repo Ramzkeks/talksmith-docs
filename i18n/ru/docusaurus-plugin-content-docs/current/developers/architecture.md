@@ -1,6 +1,6 @@
 ---
 title: "Архитектура"
-description: "Модули, загрузка и границы доверия Talksmith."
+description: "Модули, загрузка и границы доверия Talksmith Dialogue."
 sidebar_position: 1
 ---
 

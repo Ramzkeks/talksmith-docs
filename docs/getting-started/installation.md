@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Installing Talksmith on a Garry's Mod server."
+description: "Installing Talksmith Dialogue on a Garry's Mod server."
 sidebar_position: 1
 ---
 
@@ -31,16 +31,16 @@ Restart the server. The autorun file loads shared modules and server handlers, t
 ## First verification
 
 1. Join as a native <code>superadmin</code>. If that is not possible, run <code>talksmith_superadmin_add "SteamID"</code> from the server console or RCON.
-2. Open Studio from **Spawnmenu → Utilities → Talksmith → Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
+2. Open Studio from **Spawnmenu → Utilities → Talksmith → Talksmith Dialogue Studio**, with <code>!talksmith_menu</code> in chat, or with <code>talksmith_menu</code> in the client developer console.
 3. Confirm that the dialogue library and Settings open without Lua errors.
 4. Create a temporary dialogue, run Preview, and delete it.
 5. Place an Actor and test interaction with <code>E</code>.
 
-An individual entry grants every permission inside Talksmith only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
+An individual entry grants every permission inside Talksmith Dialogue only and does not change the player's real group. See [Permissions](../reference/permissions.md) for removal, status, and clear commands.
 
 ## Server data
 
-Talksmith creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
+Talksmith Dialogue creates files under <code>garrysmod/data/talksmith</code>. The individual list and other server settings are stored in <code>settings.json</code>. Do not edit active JSON while the server is running; use Settings, the server console, or RCON. Use Import and Export to move dialogues.
 
 :::warning
 Do not grant publishing rights to untrusted groups. Documents can contain economy, inventory, job, and event actions, and the server checks them through separate permission categories.

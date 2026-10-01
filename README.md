@@ -1,6 +1,6 @@
-# Talksmith documentation website
+# Talksmith Dialogue documentation website
 
-The site uses Docusaurus 3.x with a custom Talksmith theme and local search. The project is pinned to Docusaurus 3.10.2 for compatibility with the current Webpack toolchain.
+The site uses Docusaurus 3.x with a custom Talksmith Dialogue theme and local search. The project is pinned to Docusaurus 3.10.2 for compatibility with the current Webpack toolchain.
 
 ## Local development
 

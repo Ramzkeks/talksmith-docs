@@ -4,13 +4,13 @@ description: "Complete architecture, API, integrations, providers, hooks, and ch
 sidebar_position: 6
 ---
 
-> Architecture, runtime flow, extension points, and integration development for Talksmith 2.0.0.
+> Architecture, runtime flow, extension points, and integration development for Talksmith Dialogue 2.0.0.
 
 
 
-## 1. What Talksmith is
+## 1. What Talksmith Dialogue is
 
-Talksmith is a server-authoritative NPC dialogue framework for Garry's Mod. Authors build dialogue graphs in Talksmith Studio, attach one graph to a `talksmith_actor`, and extend dialogue logic through registered conditions, actions, variables, and providers.
+Talksmith Dialogue is a server-authoritative NPC dialogue framework for Garry's Mod. Authors build dialogue graphs in Talksmith Dialogue Studio, attach one graph to a `talksmith_actor`, and extend dialogue logic through registered conditions, actions, variables, and providers.
 
 The central design rule is simple:
 
@@ -22,7 +22,7 @@ This separation gives the editor a friendly data model while keeping rewards, in
 
 ```text
 flowchart LR
-    Studio["Talksmith Studio"] -->|validated document| Network["Editor network layer"]
+    Studio["Talksmith Dialogue Studio"] -->|validated document| Network["Editor network layer"]
     Network --> Validation["Server validation + permissions"]
     Validation --> Storage["DATA storage + revision"]
     Storage --> Actor["talksmith_actor"]
@@ -183,7 +183,7 @@ Treat these values as configuration, not permanent protocol constants.
 
 ## 6. Persistence
 
-Talksmith uses Garry's Mod `DATA`, not SQL.
+Talksmith Dialogue uses Garry's Mod `DATA`, not SQL.
 
 | Data | Path under `garrysmod/data` |
 | --- | --- |
@@ -230,7 +230,7 @@ local actor, reason = Talksmith.Actors.Create({
 })
 ```
 
-`map` accepts a map name, a list, or `"*"`. A code-configured Actor is not written to the map Actor layout. Talksmith keeps one Actor per dialogue; creating another for the same dialogue replaces the previous one.
+`map` accepts a map name, a list, or `"*"`. A code-configured Actor is not written to the map Actor layout. Talksmith Dialogue keeps one Actor per dialogue; creating another for the same dialogue replaces the previous one.
 
 Other Actor helpers include:
 
@@ -269,7 +269,7 @@ stateDiagram-v2
     Available --> Detecting: Lua refresh / setting change
 ```
 
-Manual integrations are disabled by default. A server administrator enables them in **Talksmith Studio → Settings → Integrations**. The choice is stored in `data/talksmith/settings.json` and requires `talksmith.integrations.manage`.
+Manual integrations are disabled by default. A server administrator enables them in **Talksmith Dialogue Studio → Settings → Integrations**. The choice is stored in `data/talksmith/settings.json` and requires `talksmith.integrations.manage`.
 
 The server immediately broadcasts the refreshed status and editor catalog, so open Studio windows update without reconnecting.
 
@@ -312,11 +312,11 @@ Keep the adapter with the addon it integrates. A conventional path is:
 my_addon/lua/autorun/server/my_addon_talksmith.lua
 ```
 
-Do not modify Talksmith core files. A separate file makes updates and ownership clear.
+Do not modify Talksmith Dialogue core files. A separate file makes updates and ownership clear.
 
 ### 10.2 Complete example
 
-The example below adapts a fictional `MyReputation` server API. It is safe to load before or after Talksmith and re-registers on Lua refresh.
+The example below adapts a fictional `MyReputation` server API. It is safe to load before or after Talksmith Dialogue and re-registers on Lua refresh.
 
 ```lua
 if not SERVER then return end
@@ -594,7 +594,7 @@ currency.take
 
 ### Provider selection rule
 
-`provider = "auto"` or an empty provider selects a backend only when exactly one available provider supports the requested method. If two or more match, Talksmith returns no provider and Studio requires an explicit selection.
+`provider = "auto"` or an empty provider selects a backend only when exactly one available provider supports the requested method. If two or more match, Talksmith Dialogue returns no provider and Studio requires an explicit selection.
 
 ```json
 {
@@ -609,7 +609,7 @@ currency.take
 
 `priority` is stored as metadata but does not choose a winner. This avoids silently routing rewards to a different inventory after the server installs another addon.
 
-Entity-backed inventory adapters must apply both the native addon's item policy and Talksmith's allowlist. Never pass untrusted document text directly to `ents.Create`.
+Entity-backed inventory adapters must apply both the native addon's item policy and Talksmith Dialogue's allowlist. Never pass untrusted document text directly to `ents.Create`.
 
 ## 13. Useful hooks
 
@@ -666,7 +666,7 @@ Before shipping an integration, verify all of the following:
 - [ ] All actions return an explicit success/failure result.
 - [ ] `preflight` checks capacity, balance, ownership, and entity validity before mutation.
 - [ ] Multi-step mutations compensate locally on partial failure.
-- [ ] Inventory entity IDs pass native policy and Talksmith allowlists.
+- [ ] Inventory entity IDs pass native policy and Talksmith Dialogue allowlists.
 - [ ] Conditions and variables never mutate state.
 - [ ] No client-provided value bypasses the registered parameter schema.
 - [ ] Duplicate registration IDs are not owned by another source file.
@@ -700,7 +700,7 @@ Treat these identifiers as persistent data contracts:
 
 Changing a display name is safe. Renaming an ID breaks stored dialogue references unless you keep a compatibility registration for the old ID. Add optional parameters compatibly; do not silently change the meaning or unit of an existing parameter.
 
-When Talksmith's `IntegrationVersion` changes, review the adapter against the new contract before registering it.
+When Talksmith Dialogue's `IntegrationVersion` changes, review the adapter against the new contract before registering it.
 
 ---
 

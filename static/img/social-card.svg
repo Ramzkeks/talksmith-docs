@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Talksmith documentation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Talksmith Dialogue documentation">
   <rect width="1200" height="630" fill="#0b1013"/>
   <path d="M0 510C210 430 370 560 590 480s390-20 610-100v250H0Z" fill="#101b20"/>
   <path d="M118 142h240v156H230l-72 62v-62h-40V142Z" fill="none" stroke="#3db8c5" stroke-width="22" stroke-linejoin="round"/>
   <path d="M180 208h116M180 256h78" stroke="#e6f3f4" stroke-width="18" stroke-linecap="round"/>
-  <text x="430" y="250" fill="#f4f8f8" font-family="Arial, sans-serif" font-size="82" font-weight="700">Talksmith Docs</text>
+  <text x="430" y="250" fill="#f4f8f8" font-family="Arial, sans-serif" font-size="56" font-weight="700">Talksmith Dialogue Docs</text>
   <text x="435" y="322" fill="#99acb3" font-family="Arial, sans-serif" font-size="34">Dialogue framework documentation</text>
   <rect x="435" y="375" width="202" height="54" rx="8" fill="#17383e"/>
   <text x="465" y="412" fill="#67d4de" font-family="Arial, sans-serif" font-size="25" font-weight="700">VERSION 2.0.0</text>

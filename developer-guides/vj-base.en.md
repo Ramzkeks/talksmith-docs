@@ -1,15 +1,15 @@
 # VJ Base: dialogue on combat NPCs
 
-The integration is **disabled by default**, even when VJ Base is installed. Enable **VJ Base → Enabled** under Talksmith Studio integration settings. The choice is saved in server settings and requires `talksmith.integrations.manage`.
+The integration is **disabled by default**, even when VJ Base is installed. Enable **VJ Base → Enabled** under Talksmith Dialogue Studio integration settings. The choice is saved in server settings and requires `talksmith.integrations.manage`.
 
 Supported ground NPCs use VJ human/creature bases with modern `SetState`, `ForceSetEnemy`, and `SetRelationshipMemory` APIs. Unsupported movement types and player-controlled NPCs are rejected when binding. Passive behavior is rejected when starting combat. Flying NPCs, vehicles, and custom AI may need a dedicated adapter. Compatibility is checked through actual APIs and behavior, not a class name or a “Hostile” label.
 
-Disabling the integration closes VJ conversations, fails active fights, removes bindings, and restores normal AI control to existing NPCs. Only personal targets spawned by Talksmith are removed. Re-enabling allows new bindings; it does not resume old scenes. Ordinary Actor dialogues continue working. Disabled integration actions and new bindings are rejected; saved VJ dialogue documents are retained.
+Disabling the integration closes VJ conversations, fails active fights, removes bindings, and restores normal AI control to existing NPCs. Only personal targets spawned by Talksmith Dialogue are removed. Re-enabling allows new bindings; it does not resume old scenes. Ordinary Actor dialogues continue working. Disabled integration actions and new bindings are rejected; saved VJ dialogue documents are retained.
 
 ## Bind an existing NPC
 
 1. Spawn a real VJ NPC normally.
-2. Save a dialogue in Talksmith Studio.
+2. Save a dialogue in Talksmith Dialogue Studio.
 3. Aim at the NPC from less than 256 units away and choose the VJ dialogue binding with peaceful staging in **Actor and scene**.
 4. Press `E` on the NPC. The same entity becomes the dialogue speaker and combat target.
 
@@ -75,7 +75,7 @@ If accepting the assignment requires a flag, put `core.set_flag` in the next nod
 
 ## Server API
 
-Call from trusted server code after VJ NPC and Talksmith initialization:
+Call from trusted server code after VJ NPC and Talksmith Dialogue initialization:
 
 ```lua
 local ok, reason = Talksmith.VJ.Bind(npc, "dialogue_id", { mode = "native" })
@@ -121,7 +121,7 @@ For example, Sentry's Classic Mafia provides `npc_vj_senirishmobthug` and `npc_v
 
 ### Before you start
 
-Install Talksmith, VJ Base, and the addon that supplies your chosen NPC on the server; clients need the corresponding models and materials. VJ Base alone does not supply every third-party NPC class. Open Studio with `talksmith_menu`, go to **Settings → Integrations**, enable VJ Base, and confirm its status is active. You also need permission to edit/publish dialogues, manage Actors, and publish event actions. DarkRP is required only for the optional money reward below.
+Install Talksmith Dialogue, VJ Base, and the addon that supplies your chosen NPC on the server; clients need the corresponding models and materials. VJ Base alone does not supply every third-party NPC class. Open Studio with `talksmith_menu`, go to **Settings → Integrations**, enable VJ Base, and confirm its status is active. You also need permission to edit/publish dialogues, manage Actors, and publish event actions. DarkRP is required only for the optional money reward below.
 
 Create and save two documents, for example `contract_giver` and `contract_target`. These are arbitrary document IDs, not NPC class names. Keep them unique. Importing a document only opens a draft: save it before referring to its ID from another dialogue.
 

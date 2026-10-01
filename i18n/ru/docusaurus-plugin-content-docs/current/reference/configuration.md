@@ -1,6 +1,6 @@
 ---
 title: "Конфигурация"
-description: "Все основные server config keys Talksmith."
+description: "Все основные server config keys Talksmith Dialogue."
 sidebar_position: 1
 ---
 
@@ -32,7 +32,7 @@ sidebar_position: 1
 
 ## Разрешённое оружие
 
-Действия <code>core.give_weapon</code>, <code>core.take_weapon</code> и условия, связанные с оружием, используют активный серверный список разрешений. По умолчанию суперадминистратор управляет им через <strong>Talksmith Studio → Настройки → Сервер → Разрешённое оружие</strong>: можно просматривать список, добавлять классы и удалять их без правки файлов.
+Действия <code>core.give_weapon</code>, <code>core.take_weapon</code> и условия, связанные с оружием, используют активный серверный список разрешений. По умолчанию суперадминистратор управляет им через <strong>Talksmith Dialogue Studio → Настройки → Сервер → Разрешённое оружие</strong>: можно просматривать список, добавлять классы и удалять их без правки файлов.
 
 Изменения применяются сразу и сохраняются в <code>data/talksmith/settings.json</code>. Нужное право — <code>talksmith.settings.manage</code>. Список ограничен 256 уникальными записями; класс содержит не более 64 символов и может использовать строчные <code>a-z</code>, цифры и <code>_</code>.
 

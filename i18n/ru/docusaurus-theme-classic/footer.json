@@ -1,6 +1,6 @@
 {
-  "link.title.Talksmith": {
-    "message": "Talksmith",
+  "link.title.Talksmith Dialogue": {
+    "message": "Talksmith Dialogue",
     "description": "Footer link column title"
   },
   "link.title.Development": {
@@ -11,8 +11,8 @@
     "message": "Начало работы",
     "description": "Footer link item"
   },
-  "link.item.label.Talksmith Studio": {
-    "message": "Talksmith Studio",
+  "link.item.label.Talksmith Dialogue Studio": {
+    "message": "Talksmith Dialogue Studio",
     "description": "Footer link item"
   },
   "link.item.label.API": {
@@ -24,7 +24,7 @@
     "description": "Footer link item"
   },
   "copyright": {
-    "message": "Talksmith 2026.",
+    "message": "Talksmith Dialogue 2026.",
     "description": "Footer copyright"
   }
 }

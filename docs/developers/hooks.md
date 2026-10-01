@@ -1,6 +1,6 @@
 ---
 title: "Hooks"
-description: "Talksmith server and client events."
+description: "Talksmith Dialogue server and client events."
 sidebar_position: 3
 ---
 

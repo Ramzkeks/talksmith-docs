@@ -5,7 +5,7 @@ sidebar_position: 1
 ---
 
 
-An integration adapts another addon's trusted API into Talksmith actions, conditions, variables, or a provider contract.
+An integration adapts another addon's trusted API into Talksmith Dialogue actions, conditions, variables, or a provider contract.
 
 ## Lifecycle
 
