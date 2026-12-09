@@ -636,6 +636,33 @@ Entity-backed inventory adapters must apply both the native addon's item policy 
 | `Talksmith.PermissionSettingChanged` | `right, groups, actor` | Permission groups saved |
 | `Talksmith.AdminGroupsChanged` | `backend` | Admin group list changed |
 
+#### Talksmith Event example
+
+Use the **Emit event** action on a dialogue response to run server-side Lua. This example posts a message to every player’s chat or toggles a siren, depending on the response the player chooses.
+
+Save this file as `garrysmod/lua/autorun/server/talksmith_events.lua` on the server and restart the server to load it.
+
+```lua
+hook.Add("Talksmith.Event", "MyTalksmithEvents", function(event, ply, actor, data)
+    if event == "chat_notice" and isstring(data) and data ~= "" then
+        PrintMessage(HUD_PRINTTALK, data)
+    elseif event == "siren_toggle" then
+        RunConsoleCommand("togglesiren")
+    end
+end)
+```
+
+In Talksmith Studio, add **Emit event** to each response you want to test.
+
+| Response | **Event** | **Data** |
+|---|---|---|
+| Post a chat message | `chat_notice` | `Hello from the NPC!` |
+| Toggle the siren | `siren_toggle` | Leave blank |
+
+The siren example requires a `togglesiren` command provided by your server setup. Confirm that it works in the server console first. If your addon uses a different command, replace `"togglesiren"` in the Lua file with that command. [Garry’s Mod console command reference](https://wiki.facepunch.com/gmod/Global.RunConsoleCommand)
+
+Publish the dialogue with an account that has `talksmith.actions.events`. Talk to the NPC in-game and select each response. Studio Preview skips server-side actions.
+
 ### Client
 
 | Hook | Arguments | Purpose |

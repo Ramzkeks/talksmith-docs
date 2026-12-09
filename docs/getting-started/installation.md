@@ -14,13 +14,15 @@ sidebar_position: 1
 
 ## Placement
 
-Place <code>talksmith_dialogue_addon_dev_name</code> under <code>garrysmod/addons</code>. It must contain <code>addon.json</code>, <code>lua</code>, <code>materials</code>, and <code>resource</code>.
+Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3768684499) or download the [source from GitHub](https://github.com/Ramzkeks/talksmith_dialogue). The code is available under the [MIT License](https://github.com/Ramzkeks/talksmith_dialogue/blob/main/LICENSE).
+
+For manual installation, place the source folder at <code>garrysmod/addons/talksmith_dialogue</code>.
 
 ~~~text
 garrysmod/
 └─ addons/
-   └─ talksmith_dialogue_addon_dev_name/
-      ├─ addon.json
+   └─ talksmith_dialogue/
+      ├─ data_static/
       ├─ lua/
       ├─ materials/
       └─ resource/

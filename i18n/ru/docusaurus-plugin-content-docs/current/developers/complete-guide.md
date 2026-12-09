@@ -636,6 +636,33 @@ currency.take
 | `Talksmith.PermissionSettingChanged` | `right, groups, actor` | Группы permission сохранены |
 | `Talksmith.AdminGroupsChanged` | `backend` | Список admin groups изменился |
 
+#### Пример Talksmith Event
+
+Добавьте действие **Вызвать событие** к варианту ответа, чтобы выполнить Lua-код на сервере. В этом примере выбранный ответ отправляет сообщение в чат всем игрокам или переключает сирену.
+
+Сохраните файл на сервере по пути `garrysmod/lua/autorun/server/talksmith_events.lua` и перезапустите сервер, чтобы его загрузить.
+
+```lua
+hook.Add("Talksmith.Event", "MyTalksmithEvents", function(event, ply, actor, data)
+    if event == "chat_notice" and isstring(data) and data ~= "" then
+        PrintMessage(HUD_PRINTTALK, data)
+    elseif event == "siren_toggle" then
+        RunConsoleCommand("togglesiren")
+    end
+end)
+```
+
+В Talksmith Studio добавьте действие **Вызвать событие** к каждому ответу, который хотите проверить.
+
+| Ответ | **Событие** | **Данные** |
+|---|---|---|
+| Отправить сообщение в чат | `chat_notice` | `Hello from the NPC!` |
+| Переключить сирену | `siren_toggle` | Оставьте пустым |
+
+Для примера с сиреной на сервере должна быть доступна команда `togglesiren`. Сначала проверьте её в серверной консоли. Если ваш аддон использует другую команду, замените `"togglesiren"` в Lua-файле на её имя. [Справка по консольным командам Garry’s Mod](https://wiki.facepunch.com/gmod/Global.RunConsoleCommand)
+
+Опубликуйте диалог с учётной записи с правом `talksmith.actions.events`. Поговорите с NPC в игре и выберите каждый ответ. Предпросмотр в Studio пропускает серверные действия.
+
 ### Клиент
 
 | Hook | Аргументы | Назначение |

@@ -93,13 +93,15 @@ If Talksmith Dialogue is new to you, follow Installation, Quick start, and First
 
 ## Размещение
 
-Поместите каталог <code>talksmith_dialogue_addon_dev_name</code> в <code>garrysmod/addons</code>. Внутри него должны находиться <code>addon.json</code>, <code>lua</code>, <code>materials</code> и <code>resource</code>.
+Подпишитесь на аддон в [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3768684499) или скачайте [исходники на GitHub](https://github.com/Ramzkeks/talksmith_dialogue). Код распространяется по [лицензии MIT](https://github.com/Ramzkeks/talksmith_dialogue/blob/main/LICENSE).
+
+Для ручной установки поместите папку с исходниками в <code>garrysmod/addons/talksmith_dialogue</code>.
 
 ~~~text
 garrysmod/
 └─ addons/
-   └─ talksmith_dialogue_addon_dev_name/
-      ├─ addon.json
+   └─ talksmith_dialogue/
+      ├─ data_static/
       ├─ lua/
       ├─ materials/
       └─ resource/
@@ -138,13 +140,15 @@ Talksmith Dialogue создаёт файлы в <code>garrysmod/data/talksmith</
 
 ## Placement
 
-Place <code>talksmith_dialogue_addon_dev_name</code> under <code>garrysmod/addons</code>. It must contain <code>addon.json</code>, <code>lua</code>, <code>materials</code>, and <code>resource</code>.
+Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3768684499) or download the [source from GitHub](https://github.com/Ramzkeks/talksmith_dialogue). The code is available under the [MIT License](https://github.com/Ramzkeks/talksmith_dialogue/blob/main/LICENSE).
+
+For manual installation, place the source folder at <code>garrysmod/addons/talksmith_dialogue</code>.
 
 ~~~text
 garrysmod/
 └─ addons/
-   └─ talksmith_dialogue_addon_dev_name/
-      ├─ addon.json
+   └─ talksmith_dialogue/
+      ├─ data_static/
       ├─ lua/
       ├─ materials/
       └─ resource/
@@ -416,6 +420,10 @@ Text fields accept normal keyboard input. The canvas, Slider, and most editor op
 
 Ответ хранит текст, переход, необязательные random targets, gesture, условия и действия. Пустой <code>next</code> завершает разговор. Random targets выбираются только из валидных ссылок.
 
+## Автопереход
+
+Удалите все ответы у узла и выберите цель во вкладке «Ответы» или соедините порт «Автопереход» с нужным узлом на холсте. Studio сохраняет цель в поле <code>auto_next</code>. После показа реплики и ожидания озвучки разговор перейдёт к цели либо завершится, если цель не задана. Preview поддерживает тот же маршрут.
+
 ## Связи
 
 Прямая линия соответствует <code>option.next</code>. Случайные маршруты хранятся отдельно; сервер равновероятно выбирает одну существующую цель из списка. Валидатор отклоняет ссылки на отсутствующие узлы и предупреждает о недостижимых участках.
@@ -441,6 +449,10 @@ Each node contains an Actor line, optional sound and gesture, entry actions, and
 ## Option
 
 An option stores text, a transition, optional random targets, gesture, conditions, and actions. An empty <code>next</code> ends the conversation. Random targets are chosen only from valid references.
+
+## Automatic transitions
+
+Remove all responses from a node and choose a destination in the Responses tab or connect the Automatic transition port to a node on the canvas. Studio stores the destination in <code>auto_next</code>. After showing the line and waiting for its audio, the dialogue moves to that destination or ends if there is none. Preview follows the same route.
 
 ## Links
 
@@ -610,6 +622,8 @@ Preview cannot prove third-party addon API availability, permissions, inventory 
 
 Сервер выполняет actions узла, разрешает variables, вычисляет видимые options и отправляет клиенту подготовленный payload. Клиент не получает скрытые ответы и не выбирает переход самостоятельно.
 
+Узел без авторских ответов автоматически переходит к <code>auto_next</code> после реплики и ожидания озвучки. Если цель не задана, разговор завершается. Если у узла есть ответы, но все скрыты условиями, сервер завершает разговор с причиной <code>no_options</code>.
+
 ## Выбор
 
 Клиент отправляет видимый индекс. Сервер сопоставляет его с исходным option, повторяет проверки, выполняет action sequence и выбирает direct или random target. Затем открывает следующий узел или завершает сессию.
@@ -629,6 +643,8 @@ Pressing <code>E</code> invokes the Actor's server-side <code>ENT:Use</code>. Th
 ## Entering a node
 
 The server executes node actions, resolves variables, evaluates visible options, and sends a prepared payload to the client. The client never receives hidden options and does not choose transitions by itself.
+
+A node authored without responses follows <code>auto_next</code> after displaying the line and waiting for its audio. If no destination is set, the session ends. If a node has responses and conditions hide all of them, the server ends the conversation with <code>no_options</code>.
 
 ## Selection
 
@@ -1043,6 +1059,10 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 | <code>wiremod</code> | <code>wiremod.input_equals</code>, <code>wiremod.input_greater</code>, <code>wiremod.input_active</code>, <code>wiremod.input_inactive</code> | <code>wiremod.set_output</code>, <code>wiremod.pulse_output</code>, <code>wiremod.send_string</code>, <code>wiremod.pass_selected_answer</code> | none | none |
 Точные params и их bounds Studio получает из server catalog. Включайте adapter только при совместимой версии целевого addon.
 
+## Выходы Wiremod
+
+<code>CustomOutput1–8</code> передают числа на входы <code>NORMAL</code>. Эти порты используются для значений, импульсов и номера выбранного ответа. Действие <code>wiremod.send_string</code> отправляет текст через <code>CustomStringOutput1–8</code> на входы <code>STRING</code>. После обновления переподключите старые строковые провода к новым портам.
+
 ## DarkRP Multi Character
 
 Активная запись определяется по имени только при одном точном совпадении. Если две записи имеют одинаковое имя, index становится 0 и <code>index_is</code> безопасно возвращает false. Имя и текущая профессия берутся из live player state. Интеграция не угадывает запись по модели или профессии.
@@ -1091,6 +1111,10 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 | <code>sadmin</code> | <code>sadmin.has_access</code>, <code>sadmin.usergroup_is</code>, <code>sadmin.can_edit_dialogues</code> | none | <code>sadmin.usergroup</code> | permissions: <code>sadmin</code> |
 | <code>wiremod</code> | <code>wiremod.input_equals</code>, <code>wiremod.input_greater</code>, <code>wiremod.input_active</code>, <code>wiremod.input_inactive</code> | <code>wiremod.set_output</code>, <code>wiremod.pulse_output</code>, <code>wiremod.send_string</code>, <code>wiremod.pass_selected_answer</code> | none | none |
 Studio receives exact parameters and their bounds from the server catalog. Enable an adapter only for a compatible version of the target addon.
+
+## Wiremod outputs
+
+<code>CustomOutput1–8</code> connect to <code>NORMAL</code> inputs and carry numeric values, pulses, and selected response indices. <code>wiremod.send_string</code> sends text through <code>CustomStringOutput1–8</code> to <code>STRING</code> inputs. After upgrading, reconnect existing string wires to the new ports.
 
 ## DarkRP Multi Character
 
@@ -1476,6 +1500,8 @@ The expected status after enabling and successful detection is <code>available</
 | <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Индивидуальный доступ изменён |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Список admin groups изменился |
 
+[Пример Talksmith.Event с сообщением в чат и переключением сирены](./complete-guide.md#пример-talksmith-event)
+
 ## Клиент
 
 | Hook | Arguments | Назначение |
@@ -1515,6 +1541,8 @@ The expected status after enabling and successful detection is <code>available</
 | <code>Talksmith.PermissionSettingChanged</code> | right, groups, actor | Permission groups saved |
 | <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Individual access changed |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Admin group list changed |
+
+[Talksmith.Event example for chat messages and siren toggles](./complete-guide.md#talksmith-event-example)
 
 ## Client
 

@@ -13,6 +13,10 @@ Each node contains an Actor line, optional sound and gesture, entry actions, and
 
 An option stores text, a transition, optional random targets, gesture, conditions, and actions. An empty <code>next</code> ends the conversation. Random targets are chosen only from valid references.
 
+## Automatic transitions
+
+Remove all responses from a node and choose a destination in the Responses tab or connect the Automatic transition port to a node on the canvas. Studio stores the destination in <code>auto_next</code>. After showing the line and waiting for its audio, the dialogue moves to that destination or ends if there is none. Preview follows the same route.
+
 ## Links
 
 A direct line represents <code>option.next</code>. Random routes are stored separately, and the server chooses one existing target from the list uniformly. The validator rejects missing targets and warns about unreachable sections.

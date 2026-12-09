@@ -42,6 +42,10 @@ sidebar_position: 2
 | <code>wiremod</code> | <code>wiremod.input_equals</code>, <code>wiremod.input_greater</code>, <code>wiremod.input_active</code>, <code>wiremod.input_inactive</code> | <code>wiremod.set_output</code>, <code>wiremod.pulse_output</code>, <code>wiremod.send_string</code>, <code>wiremod.pass_selected_answer</code> | none | none |
 Studio receives exact parameters and their bounds from the server catalog. Enable an adapter only for a compatible version of the target addon.
 
+## Wiremod outputs
+
+<code>CustomOutput1–8</code> connect to <code>NORMAL</code> inputs and carry numeric values, pulses, and selected response indices. <code>wiremod.send_string</code> sends text through <code>CustomStringOutput1–8</code> to <code>STRING</code> inputs. After upgrading, reconnect existing string wires to the new ports.
+
 ## DarkRP Multi Character
 
 The active record is identified by name only when there is exactly one match. If two records share a name, index becomes 0 and <code>index_is</code> safely returns false. Name and current job come from live player state. The adapter does not guess by model or job.

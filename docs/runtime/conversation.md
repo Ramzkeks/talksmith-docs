@@ -13,6 +13,8 @@ Pressing <code>E</code> invokes the Actor's server-side <code>ENT:Use</code>. Th
 
 The server executes node actions, resolves variables, evaluates visible options, and sends a prepared payload to the client. The client never receives hidden options and does not choose transitions by itself.
 
+A node authored without responses follows <code>auto_next</code> after displaying the line and waiting for its audio. If no destination is set, the session ends. If a node has responses and conditions hide all of them, the server ends the conversation with <code>no_options</code>.
+
 ## Selection
 
 The client sends a visible index. The server maps it back to the source option, repeats validation, executes the action sequence, and chooses a direct or random target. It then enters the next node or ends the session.

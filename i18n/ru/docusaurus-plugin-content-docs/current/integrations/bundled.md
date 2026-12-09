@@ -42,6 +42,10 @@ sidebar_position: 2
 | <code>wiremod</code> | <code>wiremod.input_equals</code>, <code>wiremod.input_greater</code>, <code>wiremod.input_active</code>, <code>wiremod.input_inactive</code> | <code>wiremod.set_output</code>, <code>wiremod.pulse_output</code>, <code>wiremod.send_string</code>, <code>wiremod.pass_selected_answer</code> | none | none |
 Точные params и их bounds Studio получает из server catalog. Включайте adapter только при совместимой версии целевого addon.
 
+## Выходы Wiremod
+
+<code>CustomOutput1–8</code> передают числа на входы <code>NORMAL</code>. Эти порты используются для значений, импульсов и номера выбранного ответа. Действие <code>wiremod.send_string</code> отправляет текст через <code>CustomStringOutput1–8</code> на входы <code>STRING</code>. После обновления переподключите старые строковые провода к новым портам.
+
 ## DarkRP Multi Character
 
 Активная запись определяется по имени только при одном точном совпадении. Если две записи имеют одинаковое имя, index становится 0 и <code>index_is</code> безопасно возвращает false. Имя и текущая профессия берутся из live player state. Интеграция не угадывает запись по модели или профессии.

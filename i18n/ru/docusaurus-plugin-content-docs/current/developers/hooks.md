@@ -29,6 +29,8 @@ sidebar_position: 3
 | <code>Talksmith.SuperAdminChanged</code> | steamID64, allowed, actor or nil | Индивидуальный доступ изменён |
 | <code>Talksmith.AdminGroupsChanged</code> | backend | Список admin groups изменился |
 
+[Пример Talksmith.Event с сообщением в чат и переключением сирены](./complete-guide.md#пример-talksmith-event)
+
 ## Клиент
 
 | Hook | Arguments | Назначение |
