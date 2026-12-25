@@ -129,8 +129,10 @@ const config = {
           ],
         },
         {
-          title: 'Source code',
+          title: 'Download',
           items: [
+            {label: 'Dialogue on Steam Workshop', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3768684499'},
+            {label: 'Quests on Steam Workshop', href: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3863252702'},
             {label: 'Dialogue on GitHub', href: 'https://github.com/Ramzkeks/talksmith_dialogue'},
             {label: 'Quests on GitHub', href: 'https://github.com/Ramzkeks/talksmith_quests'},
           ],

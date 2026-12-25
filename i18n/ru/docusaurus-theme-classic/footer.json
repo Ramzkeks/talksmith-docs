@@ -7,8 +7,8 @@
     "message": "Talksmith Quests",
     "description": "Footer link column title"
   },
-  "link.title.Source code": {
-    "message": "Исходный код",
+  "link.title.Download": {
+    "message": "Скачать",
     "description": "Footer link column title"
   },
   "link.item.label.Install Dialogue": {
@@ -33,6 +33,14 @@
   },
   "link.item.label.Actions": {
     "message": "Действия",
+    "description": "Footer link item"
+  },
+  "link.item.label.Dialogue on Steam Workshop": {
+    "message": "Dialogue в Steam Workshop",
+    "description": "Footer link item"
+  },
+  "link.item.label.Quests on Steam Workshop": {
+    "message": "Quests в Steam Workshop",
     "description": "Footer link item"
   },
   "link.item.label.Dialogue on GitHub": {

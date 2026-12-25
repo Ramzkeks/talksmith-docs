@@ -8,7 +8,7 @@ English and Russian documentation for two Garry’s Mod addons: Talksmith Dialog
 | Addon | Documentation | Source |
 | --- | --- | --- |
 | Talksmith Dialogue | [/dialogue](https://ramzkeks.github.io/talksmith-docs/dialogue) | [GitHub](https://github.com/Ramzkeks/talksmith_dialogue), [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3768684499) |
-| Talksmith Quests | [/quests](https://ramzkeks.github.io/talksmith-docs/quests) | [GitHub](https://github.com/Ramzkeks/talksmith_quests) |
+| Talksmith Quests | [/quests](https://ramzkeks.github.io/talksmith-docs/quests) | [GitHub](https://github.com/Ramzkeks/talksmith_quests), [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863252702) |
 
 ## Run locally
 
