@@ -20,7 +20,7 @@ Talksmith Dialogue - полноценная система нелинейных 
 - безопасный Preview без выдачи наград;
 - импорт, экспорт, presets и revision-контроль;
 - права для редактора, публикации, Actor, настроек и опасных действий;
-- 13 встроенных интеграций и универсальные providers.
+- 14 встроенных интеграций, включая [Helix](integrations/helix.md), и универсальные providers.
 
 ## Кому предназначены разделы
 
@@ -56,7 +56,7 @@ Talksmith Dialogue is a complete nonlinear NPC dialogue system for Garry's Mod s
 - safe Preview without reward execution;
 - import, export, presets, and revision control;
 - separate rights for Studio, publishing, Actors, settings, and sensitive actions;
-- 13 bundled integrations and generic providers.
+- 14 bundled integrations, including [Helix](integrations/helix.md), and generic providers.
 
 ## Where to begin
 
@@ -966,7 +966,7 @@ Actor layout restoration and configured autospawns use normalized documents. Mis
 | <code>unavailable</code> | Точный API не обнаружен |
 | <code>error</code> | detect завершился Lua error |
 
-Все 13 поставляемых интеграций имеют строгий detect и выключены по умолчанию, если не объявлены automatic. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
+Все 14 поставляемых интеграций имеют строгий detect. [Helix](./helix.md) подключается автоматически, когда сервер работает на Helix, и выключить её нельзя. Остальные 13 выключены по умолчанию. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
 
 ## Почему определения не исчезают
 
@@ -997,7 +997,7 @@ An integration adapts another addon's trusted API into Talksmith Dialogue action
 | <code>unavailable</code> | The exact API was not found |
 | <code>error</code> | Detection raised a Lua error |
 
-All 13 bundled integrations use strict detection and are off by default unless marked automatic. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
+All 14 bundled integrations use strict detection. [Helix](./helix.md) connects automatically when the server runs Helix and cannot be switched off. The other 13 are off by default. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
 
 ## Why definitions remain visible
 
@@ -1020,12 +1020,13 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
   {
     path: 'integrations/bundled.md', position: 2,
     title: T('Встроенные интеграции', 'Bundled integrations'),
-    description: T('Все 13 встроенных адаптеров и их возможности.', 'All 13 bundled adapters and their capabilities.'),
+    description: T('Все 14 встроенных адаптеров и их возможности.', 'All 14 bundled adapters and their capabilities.'),
     content: T(String.raw`
 ## Каталог
 
 | ID | Поддерживаемый addon | Conditions | Actions | Variables / provider |
 | --- | --- | --- | --- | --- |
+| <code>helix</code> | [Helix](./helix.md), автоматически | character, faction, class, flags, money, items, attributes, memory | money, items, faction, class, flags, attributes, notification, memory | character data, item_count, attribute, memory, character, inventory, currency |
 | <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
@@ -1044,6 +1045,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 
 | Integration | Conditions | Actions | Variables | Providers |
 | --- | --- | --- | --- | --- |
+| <code>helix</code> | <code>helix.ready</code>, <code>helix.name_is</code>, <code>helix.id_is</code>, <code>helix.faction_is</code>, <code>helix.faction_is_not</code>, <code>helix.class_is</code>, <code>helix.can_join_class</code>, <code>helix.has_whitelist</code>, <code>helix.has_flags</code>, <code>helix.does_not_have_flags</code>, <code>helix.has_money</code>, <code>helix.has_item</code>, <code>helix.does_not_have_item</code>, <code>helix.has_space</code>, <code>helix.attribute_at_least</code>, <code>helix.memory_is_set</code>, <code>helix.memory_is_not_set</code>, <code>helix.memory_equals</code> | <code>helix.give_money</code>, <code>helix.take_money</code>, <code>helix.give_item</code>, <code>helix.take_item</code>, <code>helix.set_faction</code>, <code>helix.set_class</code>, <code>helix.give_flags</code>, <code>helix.take_flags</code>, <code>helix.add_attribute</code>, <code>helix.notify</code>, <code>helix.set_memory</code>, <code>helix.clear_memory</code> | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count</code>, <code>helix.attribute</code>, <code>helix.memory</code> | character: <code>helix</code>, inventory: <code>helix</code>, currency: <code>helix</code> |
 | <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
@@ -1063,6 +1065,12 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 
 <code>CustomOutput1–8</code> передают числа на входы <code>NORMAL</code>. Эти порты используются для значений, импульсов и номера выбранного ответа. Действие <code>wiremod.send_string</code> отправляет текст через <code>CustomStringOutput1–8</code> на входы <code>STRING</code>. После обновления переподключите старые строковые провода к новым портам.
 
+## StormFox 2
+
+Поддерживается только StormFox 2. Первый StormFox нужно выключить: рядом с ним StormFox 2 не запускается, и интеграция остаётся недоступной.
+
+Время в <code>&#123;stormfox2.time&#125;</code> показывается как <code>12:05</code>. Температура указана в градусах Цельсия, сила погоды от 0 до 1. Снег в StormFox 2 это погода <code>Rain</code> при температуре -2 и ниже, для него есть условие <code>stormfox2.is_snowing</code>.
+
 ## DarkRP Multi Character
 
 Активная запись определяется по имени только при одном точном совпадении. Если две записи имеют одинаковое имя, index становится 0 и <code>index_is</code> безопасно возвращает false. Имя и текущая профессия берутся из live player state. Интеграция не угадывает запись по модели или профессии.
@@ -1079,6 +1087,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 
 | ID | Supported addon | Conditions | Actions | Variables / provider |
 | --- | --- | --- | --- | --- |
+| <code>helix</code> | [Helix](./helix.md), automatic | character, faction, class, flags, money, items, attributes, memory | money, items, faction, class, flags, attributes, notification, memory | character data, item_count, attribute, memory, character, inventory, currency |
 | <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
@@ -1097,6 +1106,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 
 | Integration | Conditions | Actions | Variables | Providers |
 | --- | --- | --- | --- | --- |
+| <code>helix</code> | <code>helix.ready</code>, <code>helix.name_is</code>, <code>helix.id_is</code>, <code>helix.faction_is</code>, <code>helix.faction_is_not</code>, <code>helix.class_is</code>, <code>helix.can_join_class</code>, <code>helix.has_whitelist</code>, <code>helix.has_flags</code>, <code>helix.does_not_have_flags</code>, <code>helix.has_money</code>, <code>helix.has_item</code>, <code>helix.does_not_have_item</code>, <code>helix.has_space</code>, <code>helix.attribute_at_least</code>, <code>helix.memory_is_set</code>, <code>helix.memory_is_not_set</code>, <code>helix.memory_equals</code> | <code>helix.give_money</code>, <code>helix.take_money</code>, <code>helix.give_item</code>, <code>helix.take_item</code>, <code>helix.set_faction</code>, <code>helix.set_class</code>, <code>helix.give_flags</code>, <code>helix.take_flags</code>, <code>helix.add_attribute</code>, <code>helix.notify</code>, <code>helix.set_memory</code>, <code>helix.clear_memory</code> | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count</code>, <code>helix.attribute</code>, <code>helix.memory</code> | character: <code>helix</code>, inventory: <code>helix</code>, currency: <code>helix</code> |
 | <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
@@ -1116,6 +1126,12 @@ Studio receives exact parameters and their bounds from the server catalog. Enabl
 
 <code>CustomOutput1–8</code> connect to <code>NORMAL</code> inputs and carry numeric values, pulses, and selected response indices. <code>wiremod.send_string</code> sends text through <code>CustomStringOutput1–8</code> to <code>STRING</code> inputs. After upgrading, reconnect existing string wires to the new ports.
 
+## StormFox 2
+
+Only StormFox 2 is supported. Disable the original StormFox: StormFox 2 does not start next to it, and the integration stays unavailable.
+
+<code>&#123;stormfox2.time&#125;</code> shows time as <code>12:05</code>. Temperature is in degrees Celsius, and weather strength ranges from 0 to 1. Snow in StormFox 2 is <code>Rain</code> weather at -2 or below. Use <code>stormfox2.is_snowing</code> to check for it.
+
 ## DarkRP Multi Character
 
 The active record is identified by name only when there is exactly one match. If two records share a name, index becomes 0 and <code>index_is</code> safely returns false. Name and current job come from live player state. The adapter does not guess by model or job.
@@ -1127,6 +1143,204 @@ Entity-backed adapters enforce both the native addon policy and Talksmith Dialog
 ## Permission systems
 
 ULib, ULX, and sAdmin read access and groups. They do not replace Talksmith Dialogue server permission checks, but provide dialogue conditions and supported permission backends.
+`),
+  },
+  {
+    path: 'integrations/helix.md', position: 5,
+    title: T('Helix', 'Helix'),
+    description: T('Диалоги на серверах Helix: персонажи, фракции, предметы, деньги и память.', 'Dialogues on Helix servers: characters, factions, items, money, and memory.'),
+    content: T(String.raw`
+Talksmith Dialogue работает на любой схеме Helix. Интеграция <code>helix</code> подключается сама, когда сервер запущен на Helix. Включать её не нужно, выключить нельзя.
+
+## Быстрый старт
+
+1. Установите Talksmith Dialogue на сервер Helix и выберите персонажа.
+2. Откройте Studio и создайте диалог.
+3. В условиях и действиях выберите пункты с названием **Helix**.
+4. Предмет, фракцию, класс и атрибут выбирайте из списка: Studio показывает записи вашей схемы.
+5. Опубликуйте диалог и поставьте Actor.
+
+В Studio есть готовый пример <code>integration_helix_test</code>. Предмет <code>water</code> и фракция <code>citizen</code> в нём взяты для образца, замените их на записи своей схемы.
+
+## Персонаж и разговор
+
+Условия, действия и переменные относятся к текущему персонажу, а не к игроку. Разговор не начнётся, если персонаж не выбран, связан или лежит без сознания.
+
+Открытый разговор закрывается с одной из причин:
+
+| Причина | Когда |
+| --- | --- |
+| <code>character_changed</code> | Игрок выбрал другого персонажа |
+| <code>character_removed</code> | Персонажа удалили |
+| <code>restricted</code> | Персонажа связали |
+| <code>fallover</code> | Персонаж упал без сознания |
+| <code>respawned</code> | Игрок возродился |
+
+## Условия
+
+Полный список с параметрами есть в [каталоге условий](../reference/conditions.md#helix). Фракцию и класс можно указать через uniqueID или название, регистр не важен.
+
+- <code>helix.can_join_class</code> проверяет правила схемы и свободные места.
+- <code>helix.has_whitelist</code> проверяет whitelist игрока.
+- <code>helix.has_flags</code> требует все указанные флаги, например <code>pet</code>.
+- <code>helix.has_space</code> учитывает размер предмета и сумки.
+
+## Действия
+
+Полный список с правами есть в [каталоге действий](../reference/actions.md#helix).
+
+- Количество денег: от 1 до 1 000 000. Количество предметов: от 1 до 64.
+- Все действия одного ответа проверяются до выполнения. Если не хватает денег, предметов или места, ничего не спишется и не выдастся.
+- Надетые предметы и непустые сумки забираются в последнюю очередь.
+- <code>helix.set_faction</code> требует whitelist. С <code>whitelist = true</code> действие само выдаст его игроку.
+- Класс, выданный диалогом, сохраняется и возвращается после перезахода и перезапуска сервера. Он сбрасывается при смене фракции или класса. Если мест в классе нет, он вернётся при одном из следующих заходов, когда место будет свободно.
+- <code>helix.notify</code> показывает уведомление. В тексте работают переменные.
+
+### Пример: купить воду
+
+~~~json
+"conditions": [
+  { "id": "helix.has_money", "params": { "amount": 10 } }
+],
+"actions": [
+  { "id": "helix.take_money", "params": { "amount": 10 } },
+  { "id": "helix.give_item", "params": { "item": "water", "amount": 1 } },
+  { "id": "helix.notify", "params": { "message": "{helix.name}, осталось {helix.money_text}" } }
+]
+~~~
+
+## Память персонажа
+
+Обычные флаги <code>core.set_flag</code> общие для всех персонажей игрока. Память хранится отдельно у каждого персонажа. Используйте её для знакомств и одноразовых наград.
+
+~~~json
+"conditions": [
+  { "id": "helix.memory_is_not_set", "params": { "key": "met_boris" } }
+],
+"actions": [
+  { "id": "helix.give_money", "params": { "amount": 100 } },
+  { "id": "helix.set_memory", "params": { "key": "met_boris", "value": true } }
+]
+~~~
+
+Значение может быть числом, true или false, либо строкой до 512 байт. Память удаляется вместе с персонажем.
+
+## Переменные
+
+| Переменная | Значение |
+| --- | --- |
+| <code>&#123;helix.name&#125;</code>, <code>&#123;helix.description&#125;</code>, <code>&#123;helix.id&#125;</code> | Имя, описание и ID персонажа |
+| <code>&#123;helix.faction&#125;</code>, <code>&#123;helix.faction_id&#125;</code> | Название и uniqueID фракции |
+| <code>&#123;helix.class&#125;</code>, <code>&#123;helix.class_id&#125;</code> | Название и uniqueID класса |
+| <code>&#123;helix.money&#125;</code>, <code>&#123;helix.money_text&#125;</code> | Число и сумма с валютой схемы |
+| <code>&#123;helix.flags&#125;</code> | Флаги персонажа |
+| <code>&#123;helix.item_count:water&#125;</code> | Количество предмета |
+| <code>&#123;helix.attribute:str&#125;</code> | Значение атрибута |
+| <code>&#123;helix.memory:met_boris&#125;</code> | Значение из памяти персонажа |
+
+## Общие действия инвентаря и валюты
+
+Helix регистрирует [providers](./providers.md) <code>character</code>, <code>inventory</code> и <code>currency</code>. Поэтому <code>inventory.give_item</code>, <code>inventory.take_item</code>, <code>currency.add</code> и <code>currency.take</code> тоже работают с персонажем. <code>inventory.open</code> на Helix не поддерживается. Если рядом включена ещё одна интеграция с инвентарём или валютой, например PointShop, выберите в действии provider <code>helix</code>. Без выбора Studio не сохранит такой диалог.
+
+## Права
+
+Действия Helix используют обычные [права Talksmith Dialogue](../reference/permissions.md). Флаги Helix не дают доступа к Studio.
+`, String.raw`
+Talksmith Dialogue works with any Helix schema. The <code>helix</code> integration connects on its own when the server runs Helix. You do not need to enable it, and it cannot be switched off.
+
+## Quick start
+
+1. Install Talksmith Dialogue on a Helix server and choose a character.
+2. Open Studio and create a dialogue.
+3. In conditions and actions, choose entries named **Helix**.
+4. Pick items, factions, classes, and attributes from the list. Studio shows the entries of your schema.
+5. Publish the dialogue and place an Actor.
+
+Studio includes a ready example, <code>integration_helix_test</code>. Its <code>water</code> item and <code>citizen</code> faction are samples. Replace them with entries from your schema.
+
+## Character and conversation
+
+Conditions, actions, and variables belong to the current character, not to the player. A conversation cannot start without a character, while tied, or while unconscious.
+
+An open conversation closes for one of these reasons:
+
+| Reason | When |
+| --- | --- |
+| <code>character_changed</code> | The player chose another character |
+| <code>character_removed</code> | The character was deleted |
+| <code>restricted</code> | The character was tied |
+| <code>fallover</code> | The character fell unconscious |
+| <code>respawned</code> | The player respawned |
+
+## Conditions
+
+The [condition catalog](../reference/conditions.md#helix) has the full list with parameters. A faction or class can be given by uniqueID or display name, in any letter case.
+
+- <code>helix.can_join_class</code> checks the schema rules and free slots.
+- <code>helix.has_whitelist</code> checks the player's whitelist.
+- <code>helix.has_flags</code> requires every listed flag, for example <code>pet</code>.
+- <code>helix.has_space</code> takes item size and bags into account.
+
+## Actions
+
+The [action catalog](../reference/actions.md#helix) has the full list with permissions.
+
+- Money amounts range from 1 to 1,000,000. Item amounts range from 1 to 64.
+- All actions of one response are checked before anything runs. If money, items, or space are missing, nothing is taken or given.
+- Equipped items and bags that are not empty are taken last.
+- <code>helix.set_faction</code> requires a whitelist. With <code>whitelist = true</code> the action grants it to the player.
+- A class given by a dialogue is saved and returns after a relog or a server restart. It resets when the faction or class changes. If the class is full, it returns on a later join when a slot is free.
+- <code>helix.notify</code> shows a notification. Variables work in its text.
+
+### Example: buy water
+
+~~~json
+"conditions": [
+  { "id": "helix.has_money", "params": { "amount": 10 } }
+],
+"actions": [
+  { "id": "helix.take_money", "params": { "amount": 10 } },
+  { "id": "helix.give_item", "params": { "item": "water", "amount": 1 } },
+  { "id": "helix.notify", "params": { "message": "{helix.name}, you have {helix.money_text} left" } }
+]
+~~~
+
+## Character memory
+
+Regular <code>core.set_flag</code> flags are shared by all of a player's characters. Memory is stored separately for each character. Use it for introductions and one-time rewards.
+
+~~~json
+"conditions": [
+  { "id": "helix.memory_is_not_set", "params": { "key": "met_boris" } }
+],
+"actions": [
+  { "id": "helix.give_money", "params": { "amount": 100 } },
+  { "id": "helix.set_memory", "params": { "key": "met_boris", "value": true } }
+]
+~~~
+
+A value can be a number, true or false, or a string of up to 512 bytes. Memory is deleted together with the character.
+
+## Variables
+
+| Variable | Value |
+| --- | --- |
+| <code>&#123;helix.name&#125;</code>, <code>&#123;helix.description&#125;</code>, <code>&#123;helix.id&#125;</code> | Character name, description, and ID |
+| <code>&#123;helix.faction&#125;</code>, <code>&#123;helix.faction_id&#125;</code> | Faction name and uniqueID |
+| <code>&#123;helix.class&#125;</code>, <code>&#123;helix.class_id&#125;</code> | Class name and uniqueID |
+| <code>&#123;helix.money&#125;</code>, <code>&#123;helix.money_text&#125;</code> | The number and the amount in the schema currency |
+| <code>&#123;helix.flags&#125;</code> | Character flags |
+| <code>&#123;helix.item_count:water&#125;</code> | Item count |
+| <code>&#123;helix.attribute:str&#125;</code> | Attribute value |
+| <code>&#123;helix.memory:met_boris&#125;</code> | A value from character memory |
+
+## Generic inventory and currency actions
+
+Helix registers the <code>character</code>, <code>inventory</code>, and <code>currency</code> [providers](./providers.md). This means <code>inventory.give_item</code>, <code>inventory.take_item</code>, <code>currency.add</code>, and <code>currency.take</code> also work with the character. <code>inventory.open</code> is not supported on Helix. When another inventory or currency integration is enabled, such as PointShop, choose the <code>helix</code> provider in the action. Studio does not save the dialogue until a provider is selected.
+
+## Permissions
+
+Helix actions use the regular [Talksmith Dialogue permissions](../reference/permissions.md). Helix flags do not grant access to Studio.
 `),
   },
   {
@@ -1221,7 +1435,7 @@ A typical backend implements <code>get_amount</code>, <code>add</code>, and <cod
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | стабильные wrappers диалогов и версии |
 | <code>server</code> | permissions, storage, sessions, actions, Actor, network |
-| <code>integrations</code> | lifecycle, providers и 13 adapters |
+| <code>integrations</code> | lifecycle, providers и 14 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | игровые темы, typing, audio, input и camera |
 
@@ -1244,7 +1458,7 @@ Autorun сначала создаёт namespaces и версии. Затем sha
 | <code>core</code> | config, UTF-8 utilities, registries, schema, validation, i18n, examples |
 | <code>api</code> | stable dialogue and version wrappers |
 | <code>server</code> | permissions, storage, sessions, actions, Actors, network |
-| <code>integrations</code> | lifecycle, providers, and 13 adapters |
+| <code>integrations</code> | lifecycle, providers, and 14 adapters |
 | <code>client/editor</code> | Studio, canvas, inspector, Problems, Preview, settings |
 | <code>client/runtime</code> | game themes, typing, audio, input, and camera |
 
@@ -1766,7 +1980,7 @@ If a server owner manually changes the Lua <code>allowed_weapons</code> block fr
   {
     path: 'reference/actions.md', position: 2,
     title: T('Каталог действий', 'Action catalog'),
-    description: T('Встроенные core, DarkRP, inventory и currency actions.', 'Built-in core, DarkRP, inventory, and currency actions.'),
+    description: T('Встроенные core, DarkRP, Helix, inventory и currency actions.', 'Built-in core, DarkRP, Helix, inventory, and currency actions.'),
     content: T(String.raw`
 ## Core
 
@@ -1795,6 +2009,25 @@ If a server owner manually changes the Lua <code>allowed_weapons</code> block fr
 | <code>darkrp.change_job</code> | job command | talksmith.actions.jobs, dangerous |
 | <code>darkrp.give_money</code> | amount | talksmith.actions.economy |
 | <code>darkrp.take_money</code> | amount | talksmith.actions.economy, dangerous |
+
+## Helix
+
+Работают только на сервере с Helix. Подробности на [странице Helix](../integrations/helix.md).
+
+| ID | Params | Permission / classification |
+| --- | --- | --- |
+| <code>helix.give_money</code> | amount | talksmith.actions.economy |
+| <code>helix.take_money</code> | amount | talksmith.actions.economy, dangerous |
+| <code>helix.give_item</code> | item, amount | talksmith.actions.inventory |
+| <code>helix.take_item</code> | item, amount | talksmith.actions.inventory, dangerous |
+| <code>helix.set_faction</code> | faction, whitelist | talksmith.actions.jobs, dangerous |
+| <code>helix.set_class</code> | class | talksmith.actions.jobs, dangerous |
+| <code>helix.give_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.take_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.add_attribute</code> | attribute, amount | talksmith.actions.progression |
+| <code>helix.notify</code> | message | safe |
+| <code>helix.set_memory</code> | key, value | safe |
+| <code>helix.clear_memory</code> | key | safe |
 
 ## Generic providers
 
@@ -1830,6 +2063,25 @@ These register only after DarkRP loads.
 | <code>darkrp.give_money</code> | amount | talksmith.actions.economy |
 | <code>darkrp.take_money</code> | amount | talksmith.actions.economy, dangerous |
 
+## Helix
+
+These run only on a Helix server. See the [Helix page](../integrations/helix.md) for details.
+
+| ID | Params | Permission / classification |
+| --- | --- | --- |
+| <code>helix.give_money</code> | amount | talksmith.actions.economy |
+| <code>helix.take_money</code> | amount | talksmith.actions.economy, dangerous |
+| <code>helix.give_item</code> | item, amount | talksmith.actions.inventory |
+| <code>helix.take_item</code> | item, amount | talksmith.actions.inventory, dangerous |
+| <code>helix.set_faction</code> | faction, whitelist | talksmith.actions.jobs, dangerous |
+| <code>helix.set_class</code> | class | talksmith.actions.jobs, dangerous |
+| <code>helix.give_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.take_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.add_attribute</code> | attribute, amount | talksmith.actions.progression |
+| <code>helix.notify</code> | message | safe |
+| <code>helix.set_memory</code> | key, value | safe |
+| <code>helix.clear_memory</code> | key | safe |
+
 ## Generic providers
 
 <code>inventory.give_item</code>, <code>inventory.take_item</code>, <code>inventory.open</code>, <code>currency.add</code>, and <code>currency.take</code> route through the selected provider.
@@ -1840,7 +2092,7 @@ Integration-specific IDs are listed in the [integration catalog](../integrations
   {
     path: 'reference/conditions.md', position: 3,
     title: T('Каталог условий', 'Condition catalog'),
-    description: T('Встроенные core, DarkRP, inventory и currency conditions.', 'Built-in core, DarkRP, inventory, and currency conditions.'),
+    description: T('Встроенные core, DarkRP, Helix, inventory и currency conditions.', 'Built-in core, DarkRP, Helix, inventory, and currency conditions.'),
     content: T(String.raw`
 ## Core
 
@@ -1860,6 +2112,31 @@ Integration-specific IDs are listed in the [integration catalog](../integrations
 ## DarkRP
 
 <code>darkrp.is_job</code>, <code>darkrp.has_money</code> и <code>darkrp.is_cp</code> появляются при доступном DarkRP.
+
+## Helix
+
+Работают только на сервере с Helix. Подробности на [странице Helix](../integrations/helix.md).
+
+| ID | Params | Проверка |
+| --- | --- | --- |
+| <code>helix.ready</code> | none | Персонаж выбран |
+| <code>helix.name_is</code> | name | Имя персонажа совпадает полностью |
+| <code>helix.id_is</code> | id | ID персонажа |
+| <code>helix.faction_is</code> | faction | Персонаж во фракции |
+| <code>helix.faction_is_not</code> | faction | Персонаж в другой фракции |
+| <code>helix.class_is</code> | class | Текущий класс |
+| <code>helix.can_join_class</code> | class | Класс доступен и ещё не выбран |
+| <code>helix.has_whitelist</code> | faction | У игрока есть whitelist фракции |
+| <code>helix.has_flags</code> | flags | Есть все указанные флаги Helix |
+| <code>helix.does_not_have_flags</code> | flags | Нет хотя бы одного из указанных флагов |
+| <code>helix.has_money</code> | amount | Денег не меньше amount |
+| <code>helix.has_item</code> | item, amount | Предметов не меньше amount |
+| <code>helix.does_not_have_item</code> | item | Предмета нет |
+| <code>helix.has_space</code> | item, amount | Предметы поместятся, сумки учитываются |
+| <code>helix.attribute_at_least</code> | attribute, amount | Атрибут не меньше amount |
+| <code>helix.memory_is_set</code> | key | Память персонажа содержит truthy-значение |
+| <code>helix.memory_is_not_set</code> | key | Значения в памяти нет или оно false |
+| <code>helix.memory_equals</code> | key, value | Значение в памяти равно value |
 
 ## Generic providers
 
@@ -1886,6 +2163,31 @@ Integration-specific IDs are listed in the [integration catalog](../integrations
 
 <code>darkrp.is_job</code>, <code>darkrp.has_money</code>, and <code>darkrp.is_cp</code> appear when DarkRP is available.
 
+## Helix
+
+These run only on a Helix server. See the [Helix page](../integrations/helix.md) for details.
+
+| ID | Params | Check |
+| --- | --- | --- |
+| <code>helix.ready</code> | none | A character is selected |
+| <code>helix.name_is</code> | name | The character name matches exactly |
+| <code>helix.id_is</code> | id | The character ID |
+| <code>helix.faction_is</code> | faction | The character is in the faction |
+| <code>helix.faction_is_not</code> | faction | The character is in another faction |
+| <code>helix.class_is</code> | class | The current class |
+| <code>helix.can_join_class</code> | class | The class is open and not current |
+| <code>helix.has_whitelist</code> | faction | The player has the faction whitelist |
+| <code>helix.has_flags</code> | flags | Has every listed Helix flag |
+| <code>helix.does_not_have_flags</code> | flags | At least one listed flag is missing |
+| <code>helix.has_money</code> | amount | Has at least amount money |
+| <code>helix.has_item</code> | item, amount | Has at least amount of the item |
+| <code>helix.does_not_have_item</code> | item | Does not have the item |
+| <code>helix.has_space</code> | item, amount | The items fit, bags included |
+| <code>helix.attribute_at_least</code> | attribute, amount | The attribute is at least amount |
+| <code>helix.memory_is_set</code> | key | Character memory holds a truthy value |
+| <code>helix.memory_is_not_set</code> | key | The memory value is absent or false |
+| <code>helix.memory_equals</code> | key, value | The memory value equals value |
+
 ## Generic providers
 
 <code>inventory.has_item</code>, <code>inventory.has_space</code>, and <code>currency.has_amount</code> use an explicit provider or an unambiguous auto provider.
@@ -1907,6 +2209,7 @@ Multiple conditions on one option use AND logic. Build separate options or route
 | Integration | IDs |
 | --- | --- |
 | Generic inventory | <code>inventory.item_count:itemID</code> |
+| Helix | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count:itemID</code>, <code>helix.attribute:attributeID</code>, <code>helix.memory:key</code> |
 | PointShop 1 | <code>pointshop.points</code> |
 | Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
 | GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |
@@ -1929,6 +2232,7 @@ Multiple conditions on one option use AND logic. Build separate options or route
 | Integration | IDs |
 | --- | --- |
 | Generic inventory | <code>inventory.item_count:itemID</code> |
+| Helix | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count:itemID</code>, <code>helix.attribute:attributeID</code>, <code>helix.memory:key</code> |
 | PointShop 1 | <code>pointshop.points</code> |
 | Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
 | GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |

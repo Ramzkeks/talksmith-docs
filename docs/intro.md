@@ -19,7 +19,7 @@ Talksmith Dialogue is a complete nonlinear NPC dialogue system for Garry's Mod s
 - safe Preview without reward execution;
 - import, export, presets, and revision control;
 - separate rights for Studio, publishing, Actors, settings, and sensitive actions;
-- 13 bundled integrations and generic providers.
+- 14 bundled integrations, including [Helix](integrations/helix.md), and generic providers.
 
 ## Where to begin
 

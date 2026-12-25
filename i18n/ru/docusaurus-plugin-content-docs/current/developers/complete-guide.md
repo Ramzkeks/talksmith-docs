@@ -287,6 +287,8 @@ hook.Add("Talksmith.IntegrationsReady", "Example", function(registry) end)
 
 | Внутренний ID | Отображаемый аддон | Основные возможности |
 | --- | --- | --- |
+| `helix` | Helix | персонажи, фракции, классы, предметы, деньги, атрибуты (автоматически) |
+| `vj` | VJ Base | диалоги NPC, спавн, персональные бои |
 | `pointshop` | PointShop 1 | очки, предметы, экипировка, магазин |
 | `finventory` | Finventory | инвентарь, вместимость, правила запрещённых предметов |
 | `gws` | GWS Inventory System | инвентарь, оружие, патроны, whitelist |

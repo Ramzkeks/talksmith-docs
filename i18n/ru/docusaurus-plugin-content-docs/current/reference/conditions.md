@@ -1,6 +1,6 @@
 ---
 title: "Каталог условий"
-description: "Встроенные core, DarkRP, inventory и currency conditions."
+description: "Встроенные core, DarkRP, Helix, inventory и currency conditions."
 sidebar_position: 3
 ---
 
@@ -23,6 +23,31 @@ sidebar_position: 3
 ## DarkRP
 
 <code>darkrp.is_job</code>, <code>darkrp.has_money</code> и <code>darkrp.is_cp</code> появляются при доступном DarkRP.
+
+## Helix
+
+Работают только на сервере с Helix. Подробности на [странице Helix](../integrations/helix.md).
+
+| ID | Params | Проверка |
+| --- | --- | --- |
+| <code>helix.ready</code> | none | Персонаж выбран |
+| <code>helix.name_is</code> | name | Имя персонажа совпадает полностью |
+| <code>helix.id_is</code> | id | ID персонажа |
+| <code>helix.faction_is</code> | faction | Персонаж во фракции |
+| <code>helix.faction_is_not</code> | faction | Персонаж в другой фракции |
+| <code>helix.class_is</code> | class | Текущий класс |
+| <code>helix.can_join_class</code> | class | Класс доступен и ещё не выбран |
+| <code>helix.has_whitelist</code> | faction | У игрока есть whitelist фракции |
+| <code>helix.has_flags</code> | flags | Есть все указанные флаги Helix |
+| <code>helix.does_not_have_flags</code> | flags | Нет хотя бы одного из указанных флагов |
+| <code>helix.has_money</code> | amount | Денег не меньше amount |
+| <code>helix.has_item</code> | item, amount | Предметов не меньше amount |
+| <code>helix.does_not_have_item</code> | item | Предмета нет |
+| <code>helix.has_space</code> | item, amount | Предметы поместятся, сумки учитываются |
+| <code>helix.attribute_at_least</code> | attribute, amount | Атрибут не меньше amount |
+| <code>helix.memory_is_set</code> | key | Память персонажа содержит truthy-значение |
+| <code>helix.memory_is_not_set</code> | key | Значения в памяти нет или оно false |
+| <code>helix.memory_equals</code> | key, value | Значение в памяти равно value |
 
 ## Generic providers
 

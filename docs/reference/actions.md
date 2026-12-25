@@ -1,6 +1,6 @@
 ---
 title: "Action catalog"
-description: "Built-in core, DarkRP, inventory, and currency actions."
+description: "Built-in core, DarkRP, Helix, inventory, and currency actions."
 sidebar_position: 2
 ---
 
@@ -32,6 +32,25 @@ These register only after DarkRP loads.
 | <code>darkrp.change_job</code> | job command | talksmith.actions.jobs, dangerous |
 | <code>darkrp.give_money</code> | amount | talksmith.actions.economy |
 | <code>darkrp.take_money</code> | amount | talksmith.actions.economy, dangerous |
+
+## Helix
+
+These run only on a Helix server. See the [Helix page](../integrations/helix.md) for details.
+
+| ID | Params | Permission / classification |
+| --- | --- | --- |
+| <code>helix.give_money</code> | amount | talksmith.actions.economy |
+| <code>helix.take_money</code> | amount | talksmith.actions.economy, dangerous |
+| <code>helix.give_item</code> | item, amount | talksmith.actions.inventory |
+| <code>helix.take_item</code> | item, amount | talksmith.actions.inventory, dangerous |
+| <code>helix.set_faction</code> | faction, whitelist | talksmith.actions.jobs, dangerous |
+| <code>helix.set_class</code> | class | talksmith.actions.jobs, dangerous |
+| <code>helix.give_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.take_flags</code> | flags | talksmith.actions.jobs, dangerous |
+| <code>helix.add_attribute</code> | attribute, amount | talksmith.actions.progression |
+| <code>helix.notify</code> | message | safe |
+| <code>helix.set_memory</code> | key, value | safe |
+| <code>helix.clear_memory</code> | key | safe |
 
 ## Generic providers
 

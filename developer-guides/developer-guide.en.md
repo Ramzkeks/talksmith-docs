@@ -283,6 +283,8 @@ hook.Add("Talksmith.IntegrationsReady", "Example", function(registry) end)
 
 | Internal ID | Displayed addon | Main capabilities |
 | --- | --- | --- |
+| `helix` | Helix | characters, factions, classes, items, money, attributes (automatic) |
+| `vj` | VJ Base | NPC dialogue, spawning, personal combat |
 | `pointshop` | PointShop 1 | points, items, equipment, shop |
 | `finventory` | Finventory | inventory, capacity, illegal-item policy |
 | `gws` | GWS Inventory System | inventory, weapons, ammo, whitelist |
