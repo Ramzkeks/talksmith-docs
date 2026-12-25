@@ -286,6 +286,7 @@ hook.Add("Talksmith.IntegrationsReady", "Example", function(registry) end)
 | `helix` | Helix | characters, factions, classes, items, money, attributes (automatic) |
 | `vj` | VJ Base | NPC dialogue, spawning, personal combat |
 | `pointshop` | PointShop 1 | points, items, equipment, shop |
+| `nmoney2` | nMoney2 | wallet and bank money |
 | `finventory` | Finventory | inventory, capacity, illegal-item policy |
 | `gws` | GWS Inventory System | inventory, weapons, ammo, whitelist |
 | `barney` | Barney Inventory 2.0 | inventory, weight, ammo |

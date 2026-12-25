@@ -493,6 +493,7 @@ Actor - серверная сущность <code>talksmith_actor</code>, свя
 | <code>name_offset</code> | Высота overhead-текста |
 | <code>idle_sequence</code> | Одна idle-анимация |
 | <code>idle_sequences</code> | Список idle-анимаций |
+| <code>idle_layers</code> | Необязательно: до 4 постоянных слоёв <code>&#123; sequence, weight &#125;</code>, weight от 0.05 до 1 |
 | <code>theme</code> | Runtime-тема |
 | <code>use_limit</code> | Блокировка Actor на одну сессию |
 
@@ -503,6 +504,14 @@ Actor - серверная сущность <code>talksmith_actor</code>, свя
 Жесты из реплик и ответов проигрываются до конца, затем Actor возвращается к idle. Жест последнего ответа продолжает проигрываться после закрытия разговора, если модель Actor не изменилась. Новый жест заменяет текущий; пустое или неизвестное имя не прерывает анимацию.
 
 В списке idle следующая последовательность выбирается случайно по окончании текущей. Длительность зависит от модели, а одна и та же последовательность может выпасть повторно. При недоступном idle используется запасной вариант, если модель его предоставляет. Для визуальной проверки используйте пресеты во вкладке **Тесты**.
+
+### Слои
+
+Часть анимаций двигает только часть тела, например <code>gesture_wave</code> у моделей игроков или <code>g_wave</code> у граждан. В списке анимаций Studio они помечены словом «слой». Такой жест проигрывается поверх текущей позы, а выбранный как idle накладывается на обычный idle модели. Остальные анимации, как и раньше, занимают всё тело.
+
+**Слои поверх анимации покоя** в настройках Actor добавляют до четырёх постоянных движений с собственной силой. На время жеста, который занимает всё тело, они скрываются и затем возвращаются. Анимация, которой нет у модели, пропускается. Предпросмотр Studio слои не показывает: они появляются на Actor после сохранения. На [NPC VJ Base](../integrations/vj-base.md) слои не применяются.
+
+Actor с мимикой держит глаза открытыми и моргает. Лицо, настроенное игровым инструментом, сохраняется до смены модели.
 
 Эти изменения не требуют миграции или пересохранения диалогов schema 3. Форматы сохранённых Actor и автоспавна не изменены.
 
@@ -529,6 +538,7 @@ An Actor is a server <code>talksmith_actor</code> entity linked to a published d
 | <code>name_offset</code> | Overhead text height |
 | <code>idle_sequence</code> | Single idle animation |
 | <code>idle_sequences</code> | Idle animation list |
+| <code>idle_layers</code> | Optional: up to 4 permanent layers <code>&#123; sequence, weight &#125;</code>, weight from 0.05 to 1 |
 | <code>theme</code> | Runtime theme |
 | <code>use_limit</code> | Lock Actor to one active session |
 
@@ -539,6 +549,14 @@ Server settings separately control the overhead name, description, and interacti
 Node and response gestures play to completion, then the Actor returns to idle. A final response gesture continues after the conversation closes if the Actor model stays the same. A new gesture replaces the current one; an empty or unknown name does not interrupt it.
 
 An idle list randomly selects its next sequence when the current one ends. Duration depends on the model, and the same sequence can be selected again. An unavailable idle uses a fallback if the model provides one. Use the **Test** presets for visual checks.
+
+### Layers
+
+Some animations move only a part of the body, such as <code>gesture_wave</code> on player models or <code>g_wave</code> on citizens. The Studio animation list marks them "layer". Such a gesture plays over the current pose, and one chosen as an idle is laid over the model's normal idle. Other animations take the whole body as before.
+
+**Layers over the idle animation** in Actor settings add up to four permanent motions, each with its own strength. They are hidden while a full-body gesture plays and return afterwards. An animation the model does not have is skipped. The Studio preview cannot show layers: they appear on the Actor after saving. Layers are not applied to [VJ Base NPCs](../integrations/vj-base.md).
+
+An Actor with facial animation keeps its eyes open and blinks. A face posed with an in-game tool is kept until the model changes.
 
 These changes require no migration or resaving of schema 3 dialogues. Saved Actor and automatic spawning formats remain unchanged.
 
@@ -966,7 +984,7 @@ Actor layout restoration and configured autospawns use normalized documents. Mis
 | <code>unavailable</code> | Точный API не обнаружен |
 | <code>error</code> | detect завершился Lua error |
 
-Все 14 поставляемых интеграций имеют строгий detect. [Helix](./helix.md) подключается автоматически, когда сервер работает на Helix, и выключить её нельзя. Остальные 13 выключены по умолчанию. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
+Все 15 поставляемых интеграций имеют строгий detect. [Helix](./helix.md) подключается автоматически, когда сервер работает на Helix, и выключить её нельзя. Остальные 14 выключены по умолчанию. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
 
 ## Почему определения не исчезают
 
@@ -997,7 +1015,7 @@ An integration adapts another addon's trusted API into Talksmith Dialogue action
 | <code>unavailable</code> | The exact API was not found |
 | <code>error</code> | Detection raised a Lua error |
 
-All 14 bundled integrations use strict detection. [Helix](./helix.md) connects automatically when the server runs Helix and cannot be switched off. The other 13 are off by default. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
+All 15 bundled integrations use strict detection. [Helix](./helix.md) connects automatically when the server runs Helix and cannot be switched off. The other 14 are off by default. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
 
 ## Why definitions remain visible
 
@@ -1020,7 +1038,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
   {
     path: 'integrations/bundled.md', position: 2,
     title: T('Встроенные интеграции', 'Bundled integrations'),
-    description: T('Все 14 встроенных адаптеров и их возможности.', 'All 14 bundled adapters and their capabilities.'),
+    description: T('Все 15 встроенных адаптеров и их возможности.', 'All 15 bundled adapters and their capabilities.'),
     content: T(String.raw`
 ## Каталог
 
@@ -1029,6 +1047,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 | <code>helix</code> | [Helix](./helix.md), автоматически | character, faction, class, flags, money, items, attributes, memory | money, items, faction, class, flags, attributes, notification, memory | character data, item_count, attribute, memory, character, inventory, currency |
 | <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
+| <code>nmoney2</code> | nMoney2 (Sandbox Currency) | money | give, take | money, wallet, bank, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
 | <code>barney</code> | Barney Inventory 2.0 | item, weight, policy, ammo | items, ammo, open | item_count, free_weight, inventory |
@@ -1048,6 +1067,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 | <code>helix</code> | <code>helix.ready</code>, <code>helix.name_is</code>, <code>helix.id_is</code>, <code>helix.faction_is</code>, <code>helix.faction_is_not</code>, <code>helix.class_is</code>, <code>helix.can_join_class</code>, <code>helix.has_whitelist</code>, <code>helix.has_flags</code>, <code>helix.does_not_have_flags</code>, <code>helix.has_money</code>, <code>helix.has_item</code>, <code>helix.does_not_have_item</code>, <code>helix.has_space</code>, <code>helix.attribute_at_least</code>, <code>helix.memory_is_set</code>, <code>helix.memory_is_not_set</code>, <code>helix.memory_equals</code> | <code>helix.give_money</code>, <code>helix.take_money</code>, <code>helix.give_item</code>, <code>helix.take_item</code>, <code>helix.set_faction</code>, <code>helix.set_class</code>, <code>helix.give_flags</code>, <code>helix.take_flags</code>, <code>helix.add_attribute</code>, <code>helix.notify</code>, <code>helix.set_memory</code>, <code>helix.clear_memory</code> | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count</code>, <code>helix.attribute</code>, <code>helix.memory</code> | character: <code>helix</code>, inventory: <code>helix</code>, currency: <code>helix</code> |
 | <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
+| <code>nmoney2</code> | <code>nmoney2.has_money</code> | <code>nmoney2.give_money</code>, <code>nmoney2.take_money</code> | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> | currency: <code>nmoney2</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |
 | <code>barney</code> | <code>barney.has_item</code>, <code>barney.has_free_weight</code>, <code>barney.item_allowed</code>, <code>barney.has_ammo</code> | <code>barney.give_item</code>, <code>barney.take_item</code>, <code>barney.give_ammo</code>, <code>barney.take_ammo</code>, <code>barney.open_inventory</code> | <code>barney.item_count</code>, <code>barney.free_weight</code> | inventory: <code>barney</code> |
@@ -1064,6 +1084,10 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 ## Выходы Wiremod
 
 <code>CustomOutput1–8</code> передают числа на входы <code>NORMAL</code>. Эти порты используются для значений, импульсов и номера выбранного ответа. Действие <code>wiremod.send_string</code> отправляет текст через <code>CustomStringOutput1–8</code> на входы <code>STRING</code>. После обновления переподключите старые строковые провода к новым портам.
+
+## nMoney2
+
+Баланс складывается из кошелька и банка. <code>nmoney2.take_money</code> списывает сначала из кошелька, затем со счёта в банке и отклоняется, если денег не хватает. <code>nmoney2.give_money</code> заполняет кошелёк до лимита сервера, а остаток кладёт на счёт в банке. Если действие стоит в узле и отклоняется, разговор закрывается, поэтому ставьте на ответ условие <code>nmoney2.has_money</code> с той же суммой.
 
 ## StormFox 2
 
@@ -1090,6 +1114,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 | <code>helix</code> | [Helix](./helix.md), automatic | character, faction, class, flags, money, items, attributes, memory | money, items, faction, class, flags, attributes, notification, memory | character data, item_count, attribute, memory, character, inventory, currency |
 | <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
+| <code>nmoney2</code> | nMoney2 (Sandbox Currency) | money | give, take | money, wallet, bank, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
 | <code>barney</code> | Barney Inventory 2.0 | item, weight, policy, ammo | items, ammo, open | item_count, free_weight, inventory |
@@ -1109,6 +1134,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 | <code>helix</code> | <code>helix.ready</code>, <code>helix.name_is</code>, <code>helix.id_is</code>, <code>helix.faction_is</code>, <code>helix.faction_is_not</code>, <code>helix.class_is</code>, <code>helix.can_join_class</code>, <code>helix.has_whitelist</code>, <code>helix.has_flags</code>, <code>helix.does_not_have_flags</code>, <code>helix.has_money</code>, <code>helix.has_item</code>, <code>helix.does_not_have_item</code>, <code>helix.has_space</code>, <code>helix.attribute_at_least</code>, <code>helix.memory_is_set</code>, <code>helix.memory_is_not_set</code>, <code>helix.memory_equals</code> | <code>helix.give_money</code>, <code>helix.take_money</code>, <code>helix.give_item</code>, <code>helix.take_item</code>, <code>helix.set_faction</code>, <code>helix.set_class</code>, <code>helix.give_flags</code>, <code>helix.take_flags</code>, <code>helix.add_attribute</code>, <code>helix.notify</code>, <code>helix.set_memory</code>, <code>helix.clear_memory</code> | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count</code>, <code>helix.attribute</code>, <code>helix.memory</code> | character: <code>helix</code>, inventory: <code>helix</code>, currency: <code>helix</code> |
 | <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
+| <code>nmoney2</code> | <code>nmoney2.has_money</code> | <code>nmoney2.give_money</code>, <code>nmoney2.take_money</code> | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> | currency: <code>nmoney2</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |
 | <code>barney</code> | <code>barney.has_item</code>, <code>barney.has_free_weight</code>, <code>barney.item_allowed</code>, <code>barney.has_ammo</code> | <code>barney.give_item</code>, <code>barney.take_item</code>, <code>barney.give_ammo</code>, <code>barney.take_ammo</code>, <code>barney.open_inventory</code> | <code>barney.item_count</code>, <code>barney.free_weight</code> | inventory: <code>barney</code> |
@@ -1125,6 +1151,10 @@ Studio receives exact parameters and their bounds from the server catalog. Enabl
 ## Wiremod outputs
 
 <code>CustomOutput1–8</code> connect to <code>NORMAL</code> inputs and carry numeric values, pulses, and selected response indices. <code>wiremod.send_string</code> sends text through <code>CustomStringOutput1–8</code> to <code>STRING</code> inputs. After upgrading, reconnect existing string wires to the new ports.
+
+## nMoney2
+
+The balance is the wallet and the bank together. <code>nmoney2.take_money</code> takes from the wallet first, then from the bank account, and is rejected when the player cannot afford it. <code>nmoney2.give_money</code> fills the wallet up to the server limit and pays the rest into the bank account. A rejected action in a node closes the conversation, so put the <code>nmoney2.has_money</code> condition with the same amount on the response.
 
 ## StormFox 2
 
@@ -2211,6 +2241,7 @@ Multiple conditions on one option use AND logic. Build separate options or route
 | Generic inventory | <code>inventory.item_count:itemID</code> |
 | Helix | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count:itemID</code>, <code>helix.attribute:attributeID</code>, <code>helix.memory:key</code> |
 | PointShop 1 | <code>pointshop.points</code> |
+| nMoney2 | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> |
 | Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
 | GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |
 | Barney | <code>barney.item_count:itemID</code>, <code>barney.free_weight</code> |
@@ -2234,6 +2265,7 @@ Multiple conditions on one option use AND logic. Build separate options or route
 | Generic inventory | <code>inventory.item_count:itemID</code> |
 | Helix | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count:itemID</code>, <code>helix.attribute:attributeID</code>, <code>helix.memory:key</code> |
 | PointShop 1 | <code>pointshop.points</code> |
+| nMoney2 | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> |
 | Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
 | GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |
 | Barney | <code>barney.item_count:itemID</code>, <code>barney.free_weight</code> |

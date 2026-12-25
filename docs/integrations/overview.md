@@ -17,7 +17,7 @@ An integration adapts another addon's trusted API into Talksmith Dialogue action
 | <code>unavailable</code> | The exact API was not found |
 | <code>error</code> | Detection raised a Lua error |
 
-All 14 bundled integrations use strict detection. [Helix](./helix.md) connects automatically when the server runs Helix and cannot be switched off. The other 13 are off by default. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
+All 15 bundled integrations use strict detection. [Helix](./helix.md) connects automatically when the server runs Helix and cannot be switched off. The other 14 are off by default. Enable them in Settings - Integrations with <code>talksmith.integrations.manage</code>.
 
 ## Why definitions remain visible
 

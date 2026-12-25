@@ -17,7 +17,7 @@ sidebar_position: 1
 | <code>unavailable</code> | Точный API не обнаружен |
 | <code>error</code> | detect завершился Lua error |
 
-Все 14 поставляемых интеграций имеют строгий detect. [Helix](./helix.md) подключается автоматически, когда сервер работает на Helix, и выключить её нельзя. Остальные 13 выключены по умолчанию. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
+Все 15 поставляемых интеграций имеют строгий detect. [Helix](./helix.md) подключается автоматически, когда сервер работает на Helix, и выключить её нельзя. Остальные 14 выключены по умолчанию. Включение находится в Settings - Integrations и требует <code>talksmith.integrations.manage</code>.
 
 ## Почему определения не исчезают
 

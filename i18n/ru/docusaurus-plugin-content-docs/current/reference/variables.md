@@ -16,6 +16,7 @@ sidebar_position: 4
 | Generic inventory | <code>inventory.item_count:itemID</code> |
 | Helix | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count:itemID</code>, <code>helix.attribute:attributeID</code>, <code>helix.memory:key</code> |
 | PointShop 1 | <code>pointshop.points</code> |
+| nMoney2 | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> |
 | Finventory | <code>finventory.item_count:itemID</code>, <code>finventory.free_slots</code> |
 | GWS | <code>gws.item_count:itemID</code>, <code>gws.free_slots</code> |
 | Barney | <code>barney.item_count:itemID</code>, <code>barney.free_weight</code> |

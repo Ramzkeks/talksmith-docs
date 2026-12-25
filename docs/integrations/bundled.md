@@ -1,6 +1,6 @@
 ---
 title: "Bundled integrations"
-description: "All 14 bundled adapters and their capabilities."
+description: "All 15 bundled adapters and their capabilities."
 sidebar_position: 2
 ---
 
@@ -12,6 +12,7 @@ sidebar_position: 2
 | <code>helix</code> | [Helix](./helix.md), automatic | character, faction, class, flags, money, items, attributes, memory | money, items, faction, class, flags, attributes, notification, memory | character data, item_count, attribute, memory, character, inventory, currency |
 | <code>vj</code> | [VJ Base](./vj-base.md) | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — |
 | <code>pointshop</code> | PointShop 1 | points, items, equipped | points, items, shop | <code>pointshop.points</code>, inventory, currency |
+| <code>nmoney2</code> | nMoney2 (Sandbox Currency) | money | give, take | money, wallet, bank, currency |
 | <code>finventory</code> | Finventory | item, space, allowlist, full | give, take, open | item_count, free_slots, inventory |
 | <code>gws</code> | GWS Inventory System | item, space, policy, weapon, ammo | items, weapons, ammo, open | item_count, free_slots, inventory |
 | <code>barney</code> | Barney Inventory 2.0 | item, weight, policy, ammo | items, ammo, open | item_count, free_weight, inventory |
@@ -31,6 +32,7 @@ sidebar_position: 2
 | <code>helix</code> | <code>helix.ready</code>, <code>helix.name_is</code>, <code>helix.id_is</code>, <code>helix.faction_is</code>, <code>helix.faction_is_not</code>, <code>helix.class_is</code>, <code>helix.can_join_class</code>, <code>helix.has_whitelist</code>, <code>helix.has_flags</code>, <code>helix.does_not_have_flags</code>, <code>helix.has_money</code>, <code>helix.has_item</code>, <code>helix.does_not_have_item</code>, <code>helix.has_space</code>, <code>helix.attribute_at_least</code>, <code>helix.memory_is_set</code>, <code>helix.memory_is_not_set</code>, <code>helix.memory_equals</code> | <code>helix.give_money</code>, <code>helix.take_money</code>, <code>helix.give_item</code>, <code>helix.take_item</code>, <code>helix.set_faction</code>, <code>helix.set_class</code>, <code>helix.give_flags</code>, <code>helix.take_flags</code>, <code>helix.add_attribute</code>, <code>helix.notify</code>, <code>helix.set_memory</code>, <code>helix.clear_memory</code> | <code>helix.name</code>, <code>helix.description</code>, <code>helix.id</code>, <code>helix.faction</code>, <code>helix.faction_id</code>, <code>helix.class</code>, <code>helix.class_id</code>, <code>helix.money</code>, <code>helix.money_text</code>, <code>helix.flags</code>, <code>helix.item_count</code>, <code>helix.attribute</code>, <code>helix.memory</code> | character: <code>helix</code>, inventory: <code>helix</code>, currency: <code>helix</code> |
 | <code>vj</code> | <code>vj.result_is</code>, <code>vj.has_target</code> | <code>vj.start_combat</code>, <code>vj.spawn_target</code> | — | — |
 | <code>pointshop</code> | <code>pointshop.points_at_least</code>, <code>pointshop.has_item</code>, <code>pointshop.item_equipped</code> | <code>pointshop.add_points</code>, <code>pointshop.take_points</code>, <code>pointshop.give_item</code>, <code>pointshop.take_item</code>, <code>pointshop.open_shop</code> | <code>pointshop.points</code> | inventory: <code>pointshop</code>, currency: <code>pointshop</code> |
+| <code>nmoney2</code> | <code>nmoney2.has_money</code> | <code>nmoney2.give_money</code>, <code>nmoney2.take_money</code> | <code>nmoney2.money</code>, <code>nmoney2.wallet</code>, <code>nmoney2.bank</code> | currency: <code>nmoney2</code> |
 | <code>finventory</code> | <code>finventory.has_item</code>, <code>finventory.has_space</code>, <code>finventory.item_allowed</code>, <code>finventory.is_full</code> | <code>finventory.give_item</code>, <code>finventory.take_item</code>, <code>finventory.open_inventory</code> | <code>finventory.item_count</code>, <code>finventory.free_slots</code> | inventory: <code>finventory</code> |
 | <code>gws</code> | <code>gws.has_item</code>, <code>gws.has_space</code>, <code>gws.item_allowed</code>, <code>gws.has_weapon</code>, <code>gws.has_ammo</code> | <code>gws.give_item</code>, <code>gws.take_item</code>, <code>gws.give_weapon</code>, <code>gws.strip_weapon</code>, <code>gws.give_ammo</code>, <code>gws.take_ammo</code>, <code>gws.open_inventory</code> | <code>gws.item_count</code>, <code>gws.free_slots</code> | inventory: <code>gws</code> |
 | <code>barney</code> | <code>barney.has_item</code>, <code>barney.has_free_weight</code>, <code>barney.item_allowed</code>, <code>barney.has_ammo</code> | <code>barney.give_item</code>, <code>barney.take_item</code>, <code>barney.give_ammo</code>, <code>barney.take_ammo</code>, <code>barney.open_inventory</code> | <code>barney.item_count</code>, <code>barney.free_weight</code> | inventory: <code>barney</code> |
@@ -47,6 +49,10 @@ Studio receives exact parameters and their bounds from the server catalog. Enabl
 ## Wiremod outputs
 
 <code>CustomOutput1–8</code> connect to <code>NORMAL</code> inputs and carry numeric values, pulses, and selected response indices. <code>wiremod.send_string</code> sends text through <code>CustomStringOutput1–8</code> to <code>STRING</code> inputs. After upgrading, reconnect existing string wires to the new ports.
+
+## nMoney2
+
+The balance is the wallet and the bank together. <code>nmoney2.take_money</code> takes from the wallet first, then from the bank account, and is rejected when the player cannot afford it. <code>nmoney2.give_money</code> fills the wallet up to the server limit and pays the rest into the bank account. A rejected action in a node closes the conversation, so put the <code>nmoney2.has_money</code> condition with the same amount on the response.
 
 ## StormFox 2
 

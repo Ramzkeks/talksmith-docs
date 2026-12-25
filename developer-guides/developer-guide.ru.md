@@ -286,6 +286,7 @@ hook.Add("Talksmith.IntegrationsReady", "Example", function(registry) end)
 | `helix` | Helix | персонажи, фракции, классы, предметы, деньги, атрибуты (автоматически) |
 | `vj` | VJ Base | диалоги NPC, спавн, персональные бои |
 | `pointshop` | PointShop 1 | очки, предметы, экипировка, магазин |
+| `nmoney2` | nMoney2 | деньги в кошельке и банке |
 | `finventory` | Finventory | инвентарь, вместимость, правила запрещённых предметов |
 | `gws` | GWS Inventory System | инвентарь, оружие, патроны, whitelist |
 | `barney` | Barney Inventory 2.0 | инвентарь, вес, патроны |
