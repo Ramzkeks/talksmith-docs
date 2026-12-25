@@ -1,0 +1,11 @@
+{
+  "label": "Начало работы",
+  "position": 2,
+  "collapsed": false,
+  "key": "quests-getting-started",
+  "link": {
+    "type": "generated-index",
+    "description": "Установка и первый квест.",
+    "slug": "/quests/category/getting-started"
+  }
+}

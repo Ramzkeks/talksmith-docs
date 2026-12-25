@@ -1,4 +1,4 @@
-import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
+import {existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {pages} from './content.mjs';
@@ -6,8 +6,8 @@ import {pages} from './content.mjs';
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const siteDir = resolve(scriptDir, '..');
 const guideRoot = join(siteDir, 'developer-guides');
-const enRoot = join(siteDir, 'docs');
-const ruRoot = join(siteDir, 'i18n', 'ru', 'docusaurus-plugin-content-docs', 'current');
+const enRoot = join(siteDir, 'docs', 'dialogue');
+const ruRoot = join(siteDir, 'i18n', 'ru', 'docusaurus-plugin-content-docs', 'current', 'dialogue');
 const utf8 = 'utf8';
 
 function ensureDirectory(path) {
@@ -26,7 +26,7 @@ function yamlText(value) {
 function frontmatter(page, locale) {
   const title = page.title[locale] || page.title.en;
   const description = page.description[locale] || page.description.en;
-  return `---\ntitle: ${yamlText(title)}\ndescription: ${yamlText(description)}\nsidebar_position: ${page.position}\n---\n\n`;
+  return `---\ntitle: ${yamlText(title)}\ndescription: ${yamlText(description)}\nsidebar_position: ${page.position}\n${page.label ? `sidebar_label: ${yamlText(page.label[locale])}\n` : ''}${page.slug ? `slug: ${page.slug}\n` : ''}---\n\n`;
 }
 
 const vjPage = {
@@ -56,7 +56,7 @@ const categories = [
 ];
 
 function categoryData(label, position, description, collapsed = true, key) {
-  return JSON.stringify({label, position, collapsed, key, link: {type: 'generated-index', description, ...(key === 'section-studio' ? {slug: '/category/talksmith-studio'} : {})}}, null, 2);
+  return JSON.stringify({label, position, collapsed, key, link: {type: 'generated-index', description, slug: `/dialogue/category/${key.replace(/^section-/, '')}`}}, null, 2);
 }
 
 for (const [directory, position, ruLabel, enLabel, ruDescription, enDescription] of categories) {
@@ -130,25 +130,42 @@ write(join(enRoot, 'developers', 'complete-guide.md'), fullGuide('en'));
 write(join(ruRoot, 'developers', 'complete-guide.md'), fullGuide('ru'));
 
 const navbarRu = {
-  title: {message: 'Talksmith Dialogue', description: 'The title in the navbar'},
-  'item.label.Start': {message: 'Начало', description: 'Navbar item with label Start'},
-  'item.label.Studio': {message: 'Studio', description: 'Navbar item with label Studio'},
-  'item.label.Integrations': {message: 'Интеграции', description: 'Navbar item with label Integrations'},
-  'item.label.Developers': {message: 'Разработчикам', description: 'Navbar item with label Developers'},
-  'item.label.API': {message: 'API', description: 'Navbar item with label API'},
+  title: {message: 'Talksmith Docs', description: 'The title in the navbar'},
+  'logo.alt': {message: 'Talksmith', description: 'The alt text of navbar logo'},
+  'item.label.Dialogue': {message: 'Диалоги', description: 'Navbar item with label Dialogue'},
+  'item.label.Quests': {message: 'Квесты', description: 'Navbar item with label Quests'},
 };
 
 const footerRu = {
   'link.title.Talksmith Dialogue': {message: 'Talksmith Dialogue', description: 'Footer link column title'},
-  'link.title.Development': {message: 'Разработка', description: 'Footer link column title'},
-  'link.item.label.Getting started': {message: 'Начало работы', description: 'Footer link item'},
-  'link.item.label.Talksmith Dialogue Studio': {message: 'Talksmith Dialogue Studio', description: 'Footer link item'},
-  'link.item.label.API': {message: 'API', description: 'Footer link item'},
-  'link.item.label.Integration guide': {message: 'Создание интеграции', description: 'Footer link item'},
-  copyright: {message: `Talksmith Dialogue ${new Date().getFullYear()}.`, description: 'Footer copyright'},
+  'link.title.Talksmith Quests': {message: 'Talksmith Quests', description: 'Footer link column title'},
+  'link.title.Source code': {message: 'Исходный код', description: 'Footer link column title'},
+  'link.item.label.Install Dialogue': {message: 'Установка', description: 'Footer link item'},
+  'link.item.label.Dialogue Studio': {message: 'Редактор', description: 'Footer link item'},
+  'link.item.label.Lua API': {message: 'Lua API', description: 'Footer link item'},
+  'link.item.label.Install Quests': {message: 'Установка', description: 'Footer link item'},
+  'link.item.label.Goals': {message: 'Цели', description: 'Footer link item'},
+  'link.item.label.Actions': {message: 'Действия', description: 'Footer link item'},
+  'link.item.label.Dialogue on GitHub': {message: 'Dialogue на GitHub', description: 'Footer link item'},
+  'link.item.label.Quests on GitHub': {message: 'Quests на GitHub', description: 'Footer link item'},
+  copyright: {message: `Talksmith ${new Date().getFullYear()}.`, description: 'Footer copyright'},
 };
 
 write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'navbar.json'), JSON.stringify(navbarRu, null, 2));
 write(join(siteDir, 'i18n', 'ru', 'docusaurus-theme-classic', 'footer.json'), JSON.stringify(footerRu, null, 2));
 
-console.log(`Generated ${pages.length + apiEntries.length + 2} documentation pages in Russian and English.`);
+const sidebarRu = {};
+for (const product of ['dialogue', 'quests']) {
+  const root = join(ruRoot, '..', product);
+  for (const entry of readdirSync(root, {recursive: true, withFileTypes: true}).sort((a, b) => join(a.parentPath, a.name) < join(b.parentPath, b.name) ? -1 : 1)) {
+    const path = join(entry.parentPath, entry.name, '_category_.json');
+    if (!entry.isDirectory() || !existsSync(path)) continue;
+    const category = JSON.parse(readFileSync(path, utf8));
+    const id = `sidebar.${product}.category.${category.key}`;
+    sidebarRu[id] = {message: category.label};
+    sidebarRu[`${id}.link.generated-index.description`] = {message: category.link.description};
+  }
+}
+write(join(ruRoot, '..', '..', 'current.json'), JSON.stringify(sidebarRu, null, 2));
+
+console.log(`Generated ${pages.length + apiEntries.length + 2} Talksmith Dialogue pages in Russian and English.`);

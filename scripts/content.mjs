@@ -2,7 +2,7 @@ const T = (ru, en) => ({ru, en});
 
 export const pages = [
   {
-    path: 'intro.md', position: 1,
+    path: 'intro.md', position: 1, slug: '/dialogue',
     title: T('Talksmith Dialogue', 'Talksmith Dialogue'),
     description: T('Что такое Talksmith Dialogue и как устроена документация.', 'What Talksmith Dialogue is and how this documentation is organized.'),
     content: T(String.raw`
@@ -20,7 +20,7 @@ Talksmith Dialogue - полноценная система нелинейных 
 - безопасный Preview без выдачи наград;
 - импорт, экспорт, presets и revision-контроль;
 - права для редактора, публикации, Actor, настроек и опасных действий;
-- 14 встроенных интеграций, включая [Helix](integrations/helix.md), и универсальные providers.
+- 15 встроенных интеграций, включая [Helix](integrations/helix.md), и универсальные providers.
 
 ## Кому предназначены разделы
 
@@ -56,7 +56,7 @@ Talksmith Dialogue is a complete nonlinear NPC dialogue system for Garry's Mod s
 - safe Preview without reward execution;
 - import, export, presets, and revision control;
 - separate rights for Studio, publishing, Actors, settings, and sensitive actions;
-- 14 bundled integrations, including [Helix](integrations/helix.md), and generic providers.
+- 15 bundled integrations, including [Helix](integrations/helix.md), and generic providers.
 
 ## Where to begin
 
@@ -81,7 +81,8 @@ If Talksmith Dialogue is new to you, follow Installation, Quick start, and First
   },
   {
     path: 'getting-started/installation.md', position: 1,
-    title: T('Установка', 'Installation'),
+    title: T('Установка Talksmith Dialogue', 'Installing Talksmith Dialogue'),
+    label: T('Установка', 'Installation'),
     description: T('Установка Talksmith Dialogue на сервер Garry\'s Mod.', 'Installing Talksmith Dialogue on a Garry\'s Mod server.'),
     content: T(String.raw`
 ## Требования
@@ -181,7 +182,8 @@ Back up <code>data/talksmith</code> before replacing addon files. Replace only t
   },
   {
     path: 'getting-started/quick-start.md', position: 2,
-    title: T('Быстрый старт', 'Quick start'),
+    title: T('Быстрый старт Talksmith Dialogue', 'Talksmith Dialogue quick start'),
+    label: T('Быстрый старт', 'Quick start'),
     description: T('Короткий путь от пустого сервера до работающего Actor.', 'The short path from an empty server to a working Actor.'),
     content: T(String.raw`
 ## Рабочий маршрут
@@ -999,6 +1001,10 @@ Actions и conditions остаются в catalog даже при disabled statu
 
 Не включайте интеграцию, если установлен другой addon с похожим именем, но несовместимым API. Status unavailable в таком случае является безопасным результатом.
 
+## Квесты
+
+[Talksmith Quests](../../quests/intro.md) - отдельный аддон с редактором квестов. Если он установлен, связка включается сама: ответ в диалоге может выдать, засчитать или сдать квест. Все действия, условия и переменные описаны на странице [связки с диалогами](../../quests/integrations/dialogue.md).
+
 ## Создание своего adapter
 
 [Пошаговое руководство по интеграциям](../developers/integration-guide.md) разбирает расположение файла, manifest detect, conditions, actions, variables, permissions, preflight, Lua refresh и проверку результата.
@@ -1029,6 +1035,10 @@ Actions and conditions remain catalogued even while status is disabled. Existing
 - a provider implements a common backend contract.
 
 Do not enable an integration for a different addon with a similar name but incompatible API. An unavailable status is the safe outcome.
+
+## Quests
+
+[Talksmith Quests](../../quests/intro.md) is a separate addon with a quest editor. When it is installed, the link turns on by itself: a dialogue response can give a quest, count a goal, or hand the quest in. All actions, conditions, and variables are listed on the [Talksmith Dialogue page of the quest documentation](../../quests/integrations/dialogue.md).
 
 ## Building an adapter
 
@@ -1717,7 +1727,8 @@ The expected status after enabling and successful detection is <code>available</
   },
   {
     path: 'developers/hooks.md', position: 3,
-    title: T('Hooks', 'Hooks'),
+    title: T('Хуки Talksmith Dialogue', 'Talksmith Dialogue hooks'),
+    label: T('Hooks', 'Hooks'),
     description: T('Серверные и клиентские события Talksmith Dialogue.', 'Talksmith Dialogue server and client events.'),
     content: T(String.raw`
 ## Сервер

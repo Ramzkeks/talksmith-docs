@@ -1,0 +1,11 @@
+{
+  "label": "Runtime",
+  "position": 4,
+  "collapsed": true,
+  "key": "section-runtime",
+  "link": {
+    "type": "generated-index",
+    "description": "Conversation in the game world.",
+    "slug": "/dialogue/category/runtime"
+  }
+}

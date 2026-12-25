@@ -1,0 +1,11 @@
+{
+  "label": "Utilities",
+  "position": 11,
+  "collapsed": true,
+  "key": "api-utils",
+  "link": {
+    "type": "generated-index",
+    "description": "Utilities functions.",
+    "slug": "/dialogue/category/api-utils"
+  }
+}

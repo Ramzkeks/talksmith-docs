@@ -1,0 +1,11 @@
+{
+  "label": "Валидация",
+  "position": 8,
+  "collapsed": true,
+  "key": "api-validation",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Валидация.",
+    "slug": "/dialogue/category/api-validation"
+  }
+}

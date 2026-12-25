@@ -1,0 +1,140 @@
+{
+  "sidebar.dialogue.category.section-api": {
+    "message": "API"
+  },
+  "sidebar.dialogue.category.section-api.link.generated-index.description": {
+    "message": "Публичный Lua API."
+  },
+  "sidebar.dialogue.category.api-actions": {
+    "message": "Действия"
+  },
+  "sidebar.dialogue.category.api-actions.link.generated-index.description": {
+    "message": "Функции Действия."
+  },
+  "sidebar.dialogue.category.api-actors": {
+    "message": "Actor"
+  },
+  "sidebar.dialogue.category.api-actors.link.generated-index.description": {
+    "message": "Функции Actor."
+  },
+  "sidebar.dialogue.category.api-api": {
+    "message": "Версия"
+  },
+  "sidebar.dialogue.category.api-api.link.generated-index.description": {
+    "message": "Функции Версия."
+  },
+  "sidebar.dialogue.category.api-conditions": {
+    "message": "Условия"
+  },
+  "sidebar.dialogue.category.api-conditions.link.generated-index.description": {
+    "message": "Функции Условия."
+  },
+  "sidebar.dialogue.category.api-config": {
+    "message": "Конфигурация"
+  },
+  "sidebar.dialogue.category.api-config.link.generated-index.description": {
+    "message": "Функции Конфигурация."
+  },
+  "sidebar.dialogue.category.api-dialogues": {
+    "message": "Диалоги"
+  },
+  "sidebar.dialogue.category.api-dialogues.link.generated-index.description": {
+    "message": "Функции Диалоги."
+  },
+  "sidebar.dialogue.category.api-integrations": {
+    "message": "Интеграции"
+  },
+  "sidebar.dialogue.category.api-integrations.link.generated-index.description": {
+    "message": "Функции Интеграции."
+  },
+  "sidebar.dialogue.category.api-providers": {
+    "message": "Providers"
+  },
+  "sidebar.dialogue.category.api-providers.link.generated-index.description": {
+    "message": "Функции Providers."
+  },
+  "sidebar.dialogue.category.api-utils": {
+    "message": "Утилиты"
+  },
+  "sidebar.dialogue.category.api-utils.link.generated-index.description": {
+    "message": "Функции Утилиты."
+  },
+  "sidebar.dialogue.category.api-validation": {
+    "message": "Валидация"
+  },
+  "sidebar.dialogue.category.api-validation.link.generated-index.description": {
+    "message": "Функции Валидация."
+  },
+  "sidebar.dialogue.category.section-concepts": {
+    "message": "Концепции"
+  },
+  "sidebar.dialogue.category.section-concepts.link.generated-index.description": {
+    "message": "Схема, логика и хранение."
+  },
+  "sidebar.dialogue.category.section-developers": {
+    "message": "Разработчикам"
+  },
+  "sidebar.dialogue.category.section-developers.link.generated-index.description": {
+    "message": "Архитектура и расширение."
+  },
+  "sidebar.dialogue.category.section-getting-started": {
+    "message": "Начало работы"
+  },
+  "sidebar.dialogue.category.section-getting-started.link.generated-index.description": {
+    "message": "Установка и первый диалог."
+  },
+  "sidebar.dialogue.category.section-integrations": {
+    "message": "Интеграции"
+  },
+  "sidebar.dialogue.category.section-integrations.link.generated-index.description": {
+    "message": "Адаптеры игровых систем."
+  },
+  "sidebar.dialogue.category.section-reference": {
+    "message": "Справочник"
+  },
+  "sidebar.dialogue.category.section-reference.link.generated-index.description": {
+    "message": "Каталоги и лимиты."
+  },
+  "sidebar.dialogue.category.section-runtime": {
+    "message": "Runtime"
+  },
+  "sidebar.dialogue.category.section-runtime.link.generated-index.description": {
+    "message": "Разговор в игровом мире."
+  },
+  "sidebar.dialogue.category.section-studio": {
+    "message": "Talksmith Dialogue Studio"
+  },
+  "sidebar.dialogue.category.section-studio.link.generated-index.description": {
+    "message": "Визуальный редактор."
+  },
+  "sidebar.quests.category.quests-building": {
+    "message": "Сборка квеста"
+  },
+  "sidebar.quests.category.quests-building.link.generated-index.description": {
+    "message": "Цели, действия, награды и ветвления."
+  },
+  "sidebar.quests.category.quests-developers": {
+    "message": "Разработчикам"
+  },
+  "sidebar.quests.category.quests-developers.link.generated-index.description": {
+    "message": "Как подключить свой код на Lua."
+  },
+  "sidebar.quests.category.quests-getting-started": {
+    "message": "Начало работы"
+  },
+  "sidebar.quests.category.quests-getting-started.link.generated-index.description": {
+    "message": "Установка и первый квест."
+  },
+  "sidebar.quests.category.quests-integrations": {
+    "message": "Интеграции"
+  },
+  "sidebar.quests.category.quests-integrations.link.generated-index.description": {
+    "message": "Режимы игры и Talksmith Dialogue."
+  },
+  "sidebar.quests.category.quests-reference": {
+    "message": "Справочник"
+  },
+  "sidebar.quests.category.quests-reference.link.generated-index.description": {
+    "message": "Команды, права, файлы и ограничения."
+  }
+}

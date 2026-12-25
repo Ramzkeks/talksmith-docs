@@ -1,8 +1,25 @@
 const {themes: prismThemes} = require('prism-react-renderer');
 
+const oldCategories = {
+  'talksmith-studio': 'studio',
+  'integrations-1': 'api-integrations',
+  version: 'api-api',
+  configuration: 'api-config',
+  dialogues: 'api-dialogues',
+  actors: 'api-actors',
+  actions: 'api-actions',
+  conditions: 'api-conditions',
+  validation: 'api-validation',
+  providers: 'api-providers',
+  utilities: 'api-utils',
+};
+for (const name of ['getting-started', 'runtime', 'concepts', 'integrations', 'developers', 'reference', 'api']) {
+  oldCategories[name] = name;
+}
+
 const config = {
-  title: 'Talksmith Dialogue Docs',
-  tagline: 'Complete documentation for Talksmith Dialogue',
+  title: 'Talksmith Docs',
+  tagline: 'Documentation for Talksmith Dialogue and Talksmith Quests',
   favicon: 'img/favicon.svg',
   url: process.env.SITE_URL || 'https://talksmith.dev',
   baseUrl: process.env.BASE_URL || '/',
@@ -38,6 +55,24 @@ const config = {
       },
     ],
   ],
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          {from: '/intro', to: '/dialogue'},
+          ...Object.entries(oldCategories).map(([from, to]) => ({
+            from: `/category/${from}`,
+            to: `/dialogue/category/${to}`,
+          })),
+        ],
+        createRedirects(path) {
+          if (!path.startsWith('/dialogue/') || path.startsWith('/dialogue/category/')) return undefined;
+          return path.slice('/dialogue'.length);
+        },
+      },
+    ],
+  ],
   themes: [
     [
       require.resolve('@cmfcmf/docusaurus-search-local'),
@@ -56,7 +91,7 @@ const config = {
     image: 'img/social-card.svg',
     metadata: [
       {name: 'theme-color', content: '#3db8c5'},
-      {name: 'keywords', content: 'Talksmith Dialogue, Garry\'s Mod, dialogue editor, NPC, Lua, API'},
+      {name: 'keywords', content: 'Talksmith Dialogue, Talksmith Quests, Garry\'s Mod, dialogue editor, quest editor, NPC, Lua, API'},
     ],
     colorMode: {
       defaultMode: 'dark',
@@ -64,15 +99,12 @@ const config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Talksmith Dialogue',
-      logo: {alt: 'Talksmith Dialogue', src: 'img/favicon.svg'},
+      title: 'Talksmith Docs',
+      logo: {alt: 'Talksmith', src: 'img/favicon.svg'},
       hideOnScroll: false,
       items: [
-        {to: '/getting-started/installation', label: 'Start', position: 'left'},
-        {to: '/studio/overview', label: 'Studio', position: 'left'},
-        {to: '/integrations/overview', label: 'Integrations', position: 'left'},
-        {to: '/developers/integration-guide', label: 'Developers', position: 'left'},
-        {to: '/api/overview', label: 'API', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'dialogue', label: 'Dialogue', position: 'left'},
+        {type: 'docSidebar', sidebarId: 'quests', label: 'Quests', position: 'left'},
         {type: 'localeDropdown', position: 'right'},
         {type: 'search', position: 'right'},
       ],
@@ -83,19 +115,28 @@ const config = {
         {
           title: 'Talksmith Dialogue',
           items: [
-            {label: 'Getting started', to: '/getting-started/installation'},
-            {label: 'Talksmith Dialogue Studio', to: '/studio/overview'},
+            {label: 'Install Dialogue', to: '/dialogue/getting-started/installation'},
+            {label: 'Dialogue Studio', to: '/dialogue/studio/overview'},
+            {label: 'Lua API', to: '/dialogue/api/overview'},
           ],
         },
         {
-          title: 'Development',
+          title: 'Talksmith Quests',
           items: [
-            {label: 'API', to: '/api/overview'},
-            {label: 'Integration guide', to: '/developers/integration-guide'},
+            {label: 'Install Quests', to: '/quests/getting-started/installation'},
+            {label: 'Goals', to: '/quests/building/goals'},
+            {label: 'Actions', to: '/quests/building/actions'},
+          ],
+        },
+        {
+          title: 'Source code',
+          items: [
+            {label: 'Dialogue on GitHub', href: 'https://github.com/Ramzkeks/talksmith_dialogue'},
+            {label: 'Quests on GitHub', href: 'https://github.com/Ramzkeks/talksmith_quests'},
           ],
         },
       ],
-      copyright: `Talksmith Dialogue ${new Date().getFullYear()}.`,
+      copyright: `Talksmith ${new Date().getFullYear()}.`,
     },
     prism: {
       theme: prismThemes.github,

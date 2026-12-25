@@ -1,0 +1,11 @@
+{
+  "label": "Сборка квеста",
+  "position": 4,
+  "collapsed": false,
+  "key": "quests-building",
+  "link": {
+    "type": "generated-index",
+    "description": "Цели, действия, награды и ветвления.",
+    "slug": "/quests/category/building"
+  }
+}

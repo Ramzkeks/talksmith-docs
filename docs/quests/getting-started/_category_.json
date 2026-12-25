@@ -1,0 +1,11 @@
+{
+  "label": "Getting started",
+  "position": 2,
+  "collapsed": false,
+  "key": "quests-getting-started",
+  "link": {
+    "type": "generated-index",
+    "description": "Installation and the first quest.",
+    "slug": "/quests/category/getting-started"
+  }
+}

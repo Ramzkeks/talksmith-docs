@@ -1,0 +1,11 @@
+{
+  "label": "Developers",
+  "position": 7,
+  "collapsed": true,
+  "key": "quests-developers",
+  "link": {
+    "type": "generated-index",
+    "description": "Connect your own Lua code.",
+    "slug": "/quests/category/developers"
+  }
+}

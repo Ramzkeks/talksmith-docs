@@ -1,0 +1,11 @@
+{
+  "label": "Утилиты",
+  "position": 11,
+  "collapsed": true,
+  "key": "api-utils",
+  "link": {
+    "type": "generated-index",
+    "description": "Функции Утилиты.",
+    "slug": "/dialogue/category/api-utils"
+  }
+}

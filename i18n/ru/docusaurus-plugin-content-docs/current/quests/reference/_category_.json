@@ -1,0 +1,11 @@
+{
+  "label": "Справочник",
+  "position": 8,
+  "collapsed": true,
+  "key": "quests-reference",
+  "link": {
+    "type": "generated-index",
+    "description": "Команды, права, файлы и ограничения.",
+    "slug": "/quests/category/reference"
+  }
+}

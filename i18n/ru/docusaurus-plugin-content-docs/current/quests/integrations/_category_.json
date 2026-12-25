@@ -1,0 +1,11 @@
+{
+  "label": "Интеграции",
+  "position": 6,
+  "collapsed": true,
+  "key": "quests-integrations",
+  "link": {
+    "type": "generated-index",
+    "description": "Режимы игры и Talksmith Dialogue.",
+    "slug": "/quests/category/integrations"
+  }
+}

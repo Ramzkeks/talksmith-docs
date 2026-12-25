@@ -1,0 +1,11 @@
+{
+  "label": "Building a quest",
+  "position": 4,
+  "collapsed": false,
+  "key": "quests-building",
+  "link": {
+    "type": "generated-index",
+    "description": "Goals, actions, rewards, and branches.",
+    "slug": "/quests/category/building"
+  }
+}

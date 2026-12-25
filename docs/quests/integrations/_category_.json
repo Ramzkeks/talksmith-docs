@@ -1,0 +1,11 @@
+{
+  "label": "Integrations",
+  "position": 6,
+  "collapsed": true,
+  "key": "quests-integrations",
+  "link": {
+    "type": "generated-index",
+    "description": "Game modes and Talksmith Dialogue.",
+    "slug": "/quests/category/integrations"
+  }
+}

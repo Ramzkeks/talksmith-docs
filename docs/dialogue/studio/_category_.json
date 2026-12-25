@@ -1,0 +1,11 @@
+{
+  "label": "Talksmith Dialogue Studio",
+  "position": 3,
+  "collapsed": true,
+  "key": "section-studio",
+  "link": {
+    "type": "generated-index",
+    "description": "Visual editor.",
+    "slug": "/dialogue/category/studio"
+  }
+}

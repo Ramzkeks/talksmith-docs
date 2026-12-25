@@ -1,0 +1,11 @@
+{
+  "label": "Разработчикам",
+  "position": 7,
+  "collapsed": true,
+  "key": "quests-developers",
+  "link": {
+    "type": "generated-index",
+    "description": "Как подключить свой код на Lua.",
+    "slug": "/quests/category/developers"
+  }
+}

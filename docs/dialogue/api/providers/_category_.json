@@ -1,0 +1,11 @@
+{
+  "label": "Providers",
+  "position": 10,
+  "collapsed": true,
+  "key": "api-providers",
+  "link": {
+    "type": "generated-index",
+    "description": "Providers functions.",
+    "slug": "/dialogue/category/api-providers"
+  }
+}

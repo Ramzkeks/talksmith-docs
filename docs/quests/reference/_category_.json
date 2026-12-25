@@ -1,0 +1,11 @@
+{
+  "label": "Reference",
+  "position": 8,
+  "collapsed": true,
+  "key": "quests-reference",
+  "link": {
+    "type": "generated-index",
+    "description": "Commands, rights, files, and limits.",
+    "slug": "/quests/category/reference"
+  }
+}
