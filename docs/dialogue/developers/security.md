@@ -25,7 +25,7 @@ The weapon allowlist can be managed under <strong>Talksmith Dialogue Studio → 
 
 1. Revalidate every ID and parameter set.
 2. Calculate and enforce total cost.
-3. Run every preflight.
+3. Run every preflight. Along with <code>false</code> the function may return a string with the reason: it goes to the log and to the author's hint.
 4. Create or check the journal record.
 5. Execute actions in order.
 6. Stop on the first rejection.

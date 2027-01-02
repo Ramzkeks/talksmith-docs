@@ -4,7 +4,7 @@ description: "Connect your own money system."
 sidebar_position: 3
 ---
 
-DarkRP and Helix money works by itself. For another economy add these server hooks. They are asked first:
+DarkRP and Helix money works by itself, and so does nMoney2 in Sandbox. For another economy add these server hooks. They are asked first:
 
 ```lua
 hook.Add("TalksmithQuests.GetMoney", "MyEconomy", function(ply)

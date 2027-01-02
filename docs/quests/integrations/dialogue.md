@@ -33,8 +33,10 @@ The fields for the giver, the hand-in NPC, and goal NPCs accept either a quest N
 | `quest.confirm` | `quest`, `objective` (optional) | Counts a goal; without an ID, the conversation with this Actor |
 | `quest.emit_event` | `event`, `quest` (optional) | Counts **Event** goals |
 | `quest.turn_in` | `quest` | Hands in a ready quest |
-| `quest.fail` | `quest` | Fails the quest |
+| `quest.fail` | `quest`, `text` (optional) | Fails the quest. The text is shown to the player under "QUEST FAILED" and in the journal; empty: the usual text. Up to 200 bytes |
 | `quest.offers` | none | Closes the conversation and opens this NPC's journal |
+
+If `quest.start` or `quest.turn_in` cannot run, the conversation closes and the player sees the reason, for example how long the pause between repeats still lasts.
 
 The Dialogue action `core.emit_event` also counts **Event** goals.
 
@@ -42,10 +44,25 @@ The Dialogue action `core.emit_event` also counts **Event** goals.
 | --- | --- |
 | `quest.can_start` | The player can take the quest |
 | `quest.not_started` | The quest is not active and was never completed |
-| `quest.active` | The quest is in progress |
-| `quest.can_turn_in` | The quest is ready to hand in |
+| `quest.taken` | The quest is taken: in progress or ready to hand in |
+| `quest.active` | The quest is in progress and its goals are not done yet |
+| `quest.can_turn_in` | The goals are done and the quest is ready to hand in |
 | `quest.completed` | The quest was completed, not counting test runs |
 | `quest.objective` | The goal with the given ID is active now |
+
+### Quest states in dialogues {#quest-states}
+
+A quest goes through these states, and at most one of them is true at a time:
+
+| State | Condition |
+| --- | --- |
+| Can be taken | `quest.can_start` |
+| In progress | `quest.active` |
+| Ready to hand in | `quest.can_turn_in` |
+
+All conditions of one response or one starting rule must be true at once, so "in progress" together with "ready to hand in" never works. Use `quest.taken` for both, or make two rules. Studio warns about such pairs.
+
+### Variables
 
 | Variable | Text |
 | --- | --- |

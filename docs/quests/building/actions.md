@@ -37,7 +37,7 @@ Actions are on the right of the step page. Each one runs at a chosen moment: whe
 
 | Action | ID | What is configured |
 | --- | --- | --- |
-| Money | `money` | DarkRP, Helix, or a custom economy |
+| Money | `money` | DarkRP, Helix, nMoney2, or a custom economy |
 | Take money | `take_money` | Takes what the player has if it is less than the amount |
 | Give an item | `give_item` | Helix item and count. What does not fit drops nearby |
 | Take an item | `take_item` | Helix item and count. Worn items and filled bags are not touched |

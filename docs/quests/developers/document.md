@@ -22,4 +22,15 @@ Node types: `Start`, `Stage`, `Condition`, `Choice`, `Wait`, `Dialogue`, `Action
 
 A complete small quest is in [`first_steps.json`](https://github.com/Ramzkeks/talksmith_quests/blob/main/data_static/talksmith_quests/examples/first_steps.json).
 
+A `collect` goal has these fields; all except `placement` are optional:
+
+| Field | Contents |
+| --- | --- |
+| `placement` | The first item point: `map`, `x`, `y`, `z` |
+| `points` | A list of up to 31 more points in the same format |
+| `random` | `true`: the points are chosen at random each time the step starts |
+| `hidden` | `true`: no markers on the items |
+
+`settings.hours_from` and `settings.hours_to` hold the quest hours as `HH:MM`; fill in both or neither.
+
 Limits: 48 KB per document, 256 quests, 32 created objects per run, 256 transitions in a row. By default a player can have 5 active quests; this is changed in **Settings → Limits**.

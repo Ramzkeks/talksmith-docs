@@ -10,6 +10,8 @@ sidebar_position: 5
 - **Notifications and sounds** for a new quest, an update, completion, and failure.
 - **Quest NPCs and boards**: press `E` to open their quests.
 
+The server can also hide markers for everyone: see [Markers for all players](./studio.md#markers-for-all-players).
+
 Every player can turn markers and notifications off, and change the HUD size, the volume, and the language.
 
 The screenshots were taken on the RP_SouthSide map. The map, the car, and the character models are not part of the addon.

@@ -7,7 +7,7 @@ sidebar_position: 2
 
 ## Conditions
 
-A condition reads state and returns a boolean. Every condition on an option must pass before the option becomes visible. Conditions must be read-only.
+A condition reads state and returns a boolean. All conditions on an option must pass at the same time before the option becomes visible. Conditional starting lines work the same way: rules are checked from top to bottom, and the conversation starts with the first rule whose conditions all pass. For "or", add another rule with the same node or another option. Conditions must be read-only.
 
 ## Actions
 

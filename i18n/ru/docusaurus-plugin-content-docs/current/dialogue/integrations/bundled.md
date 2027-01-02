@@ -19,7 +19,7 @@ sidebar_position: 2
 | <code>darkrp_leveling</code> | DarkRP Leveling System | level, XP, can level | XP and level changes | level, xp, max_xp, progression |
 | <code>darkrp_multicharacter</code> | DarkRP Multi Character | ready, name, index, job | none | name, index, job, character |
 | <code>advanced_character_creator</code> | Advanced Character Creator 1.5.5+ | ready, name, ID, job, faction | none | name, first_name, last_name, id, job, faction, faction_id, character |
-| <code>stormfox2</code> | StormFox 2 | day, night, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
+| <code>stormfox2</code> | StormFox 2 | day, night, time range, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
 | <code>ulib</code> | ULib | access, usergroup | none | usergroup, permissions |
 | <code>ulx</code> | ULX | command access, editor access | none | none |
 | <code>sadmin</code> | sAdmin | access, usergroup, editor access | none | usergroup, permissions |
@@ -39,7 +39,7 @@ sidebar_position: 2
 | <code>darkrp_leveling</code> | <code>darkrp_leveling.level_at_least</code>, <code>darkrp_leveling.level_at_most</code>, <code>darkrp_leveling.xp_at_least</code>, <code>darkrp_leveling.can_level_up</code> | <code>darkrp_leveling.add_xp</code>, <code>darkrp_leveling.take_xp</code>, <code>darkrp_leveling.add_levels</code>, <code>darkrp_leveling.set_level</code> | <code>darkrp_leveling.level</code>, <code>darkrp_leveling.xp</code>, <code>darkrp_leveling.max_xp</code> | progression: <code>darkrp_leveling</code> |
 | <code>darkrp_multicharacter</code> | <code>darkrp_multicharacter.ready</code>, <code>darkrp_multicharacter.name_is</code>, <code>darkrp_multicharacter.index_is</code>, <code>darkrp_multicharacter.job_is</code> | none | <code>darkrp_multicharacter.name</code>, <code>darkrp_multicharacter.index</code>, <code>darkrp_multicharacter.job</code> | character: <code>darkrp_multicharacter</code> |
 | <code>advanced_character_creator</code> | <code>advanced_character_creator.ready</code>, <code>advanced_character_creator.name_is</code>, <code>advanced_character_creator.id_is</code>, <code>advanced_character_creator.job_is</code>, <code>advanced_character_creator.faction_is</code> | none | <code>advanced_character_creator.name</code>, <code>advanced_character_creator.first_name</code>, <code>advanced_character_creator.last_name</code>, <code>advanced_character_creator.id</code>, <code>advanced_character_creator.job</code>, <code>advanced_character_creator.faction</code>, <code>advanced_character_creator.faction_id</code> | character: <code>advanced_character_creator</code> |
-| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
+| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code>, <code>stormfox2.time_between</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
 | <code>ulib</code> | <code>ulib.has_access</code>, <code>ulib.usergroup_is</code> | none | <code>ulib.usergroup</code> | permissions: <code>ulib</code> |
 | <code>ulx</code> | <code>ulx.has_access</code>, <code>ulx.can_edit_dialogues</code> | none | none | none |
 | <code>sadmin</code> | <code>sadmin.has_access</code>, <code>sadmin.usergroup_is</code>, <code>sadmin.can_edit_dialogues</code> | none | <code>sadmin.usergroup</code> | permissions: <code>sadmin</code> |
@@ -59,6 +59,8 @@ sidebar_position: 2
 Поддерживается только StormFox 2. Первый StormFox нужно выключить: рядом с ним StormFox 2 не запускается, и интеграция остаётся недоступной.
 
 Время в <code>&#123;stormfox2.time&#125;</code> показывается как <code>12:05</code>. Температура указана в градусах Цельсия, сила погоды от 0 до 1. Снег в StormFox 2 это погода <code>Rain</code> при температуре -2 и ниже, для него есть условие <code>stormfox2.is_snowing</code>.
+
+Условие <code>stormfox2.time_between</code> проверяет, что игровое время между <code>from</code> и <code>to</code> в виде <code>ЧЧ:ММ</code>, например с <code>22:00</code> до <code>06:00</code>. Такой промежуток идёт через полночь. Начало входит в промежуток, конец нет.
 
 ## DarkRP Multi Character
 

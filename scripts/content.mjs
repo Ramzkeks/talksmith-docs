@@ -592,7 +592,12 @@ The server keeps one Actor per dialogue ID. Placing or creating another Actor fo
 - зарегистрированные condition и action IDs;
 - скалярные параметры и лимиты;
 - безопасность действий и permissions;
-- зависимости <code>open_dialogue</code>.
+- зависимости <code>open_dialogue</code>;
+- условия, которые не бывают верны одновременно, например «флаг установлен» и «флаг не установлен» с одним ключом. Это предупреждение, сохранить диалог можно.
+
+## Подсказки в игре
+
+Если во время разговора условия скрыли все ответы или действие не выполнилось, причина приходит в чат с пометкой <code>[Talksmith]</code>. Её видят только те, у кого есть доступ к Studio. Отказ действия также записывается в лог сервера с его ID.
 
 ## Preview
 
@@ -618,7 +623,12 @@ Errors block save and Preview. Warnings identify suspicious but valid state. Sel
 - registered condition and action IDs;
 - scalar parameters and limits;
 - action security and permissions;
-- <code>open_dialogue</code> dependencies.
+- <code>open_dialogue</code> dependencies;
+- conditions that are never true together, such as "flag is set" and "flag is not set" with the same key. This is a warning, and the dialogue can still be saved.
+
+## Hints in the game
+
+When conditions hide every response during a conversation, or an action does not run, the reason appears in chat with the <code>[Talksmith]</code> label. Only players with access to Studio see it. A rejected action is also written to the server log with its ID.
 
 ## Preview
 
@@ -642,7 +652,7 @@ Preview cannot prove third-party addon API availability, permissions, inventory 
 
 Сервер выполняет actions узла, разрешает variables, вычисляет видимые options и отправляет клиенту подготовленный payload. Клиент не получает скрытые ответы и не выбирает переход самостоятельно.
 
-Узел без авторских ответов автоматически переходит к <code>auto_next</code> после реплики и ожидания озвучки. Если цель не задана, разговор завершается. Если у узла есть ответы, но все скрыты условиями, сервер завершает разговор с причиной <code>no_options</code>.
+Узел без авторских ответов автоматически переходит к <code>auto_next</code> после реплики и ожидания озвучки. Если цель не задана, разговор завершается. Если у узла есть ответы, но все скрыты условиями, игрок видит реплику без ответов, а затем разговор завершается с причиной <code>no_options</code>. Если у такого узла нет текста, разговор завершается сразу. Игроку с доступом к Studio в чат приходит подсказка, в каком диалоге и на какой реплике это случилось.
 
 ## Выбор
 
@@ -664,7 +674,7 @@ Pressing <code>E</code> invokes the Actor's server-side <code>ENT:Use</code>. Th
 
 The server executes node actions, resolves variables, evaluates visible options, and sends a prepared payload to the client. The client never receives hidden options and does not choose transitions by itself.
 
-A node authored without responses follows <code>auto_next</code> after displaying the line and waiting for its audio. If no destination is set, the session ends. If a node has responses and conditions hide all of them, the server ends the conversation with <code>no_options</code>.
+A node authored without responses follows <code>auto_next</code> after displaying the line and waiting for its audio. If no destination is set, the session ends. If a node has responses and conditions hide all of them, the player sees the line without responses, and then the conversation ends with <code>no_options</code>. If such a node has no text, it ends at once. A player with access to Studio gets a chat hint that names the dialogue and the line.
 
 ## Selection
 
@@ -860,7 +870,7 @@ The current schema remains <code>3</code>. <code>Talksmith.Dialogues.Normalize</
     content: T(String.raw`
 ## Conditions
 
-Условие читает состояние и возвращает boolean. Все условия ответа должны пройти, чтобы ответ стал видимым. Conditions обязаны быть read-only.
+Условие читает состояние и возвращает boolean. Все условия ответа должны пройти одновременно, чтобы ответ стал видимым. Так же работают стартовые реплики по условиям: правила проверяются сверху вниз, и разговор начинается с первого правила, у которого верны все условия. Чтобы получить «или», добавьте ещё одно правило с тем же узлом или ещё один ответ. Conditions обязаны быть read-only.
 
 ## Actions
 
@@ -882,7 +892,7 @@ Variable заменяет <code>&#123;id&#125;</code> или <code>&#123;id:argu
 `, String.raw`
 ## Conditions
 
-A condition reads state and returns a boolean. Every condition on an option must pass before the option becomes visible. Conditions must be read-only.
+A condition reads state and returns a boolean. All conditions on an option must pass at the same time before the option becomes visible. Conditional starting lines work the same way: rules are checked from top to bottom, and the conversation starts with the first rule whose conditions all pass. For "or", add another rule with the same node or another option. Conditions must be read-only.
 
 ## Actions
 
@@ -1064,7 +1074,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 | <code>darkrp_leveling</code> | DarkRP Leveling System | level, XP, can level | XP and level changes | level, xp, max_xp, progression |
 | <code>darkrp_multicharacter</code> | DarkRP Multi Character | ready, name, index, job | none | name, index, job, character |
 | <code>advanced_character_creator</code> | Advanced Character Creator 1.5.5+ | ready, name, ID, job, faction | none | name, first_name, last_name, id, job, faction, faction_id, character |
-| <code>stormfox2</code> | StormFox 2 | day, night, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
+| <code>stormfox2</code> | StormFox 2 | day, night, time range, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
 | <code>ulib</code> | ULib | access, usergroup | none | usergroup, permissions |
 | <code>ulx</code> | ULX | command access, editor access | none | none |
 | <code>sadmin</code> | sAdmin | access, usergroup, editor access | none | usergroup, permissions |
@@ -1084,7 +1094,7 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 | <code>darkrp_leveling</code> | <code>darkrp_leveling.level_at_least</code>, <code>darkrp_leveling.level_at_most</code>, <code>darkrp_leveling.xp_at_least</code>, <code>darkrp_leveling.can_level_up</code> | <code>darkrp_leveling.add_xp</code>, <code>darkrp_leveling.take_xp</code>, <code>darkrp_leveling.add_levels</code>, <code>darkrp_leveling.set_level</code> | <code>darkrp_leveling.level</code>, <code>darkrp_leveling.xp</code>, <code>darkrp_leveling.max_xp</code> | progression: <code>darkrp_leveling</code> |
 | <code>darkrp_multicharacter</code> | <code>darkrp_multicharacter.ready</code>, <code>darkrp_multicharacter.name_is</code>, <code>darkrp_multicharacter.index_is</code>, <code>darkrp_multicharacter.job_is</code> | none | <code>darkrp_multicharacter.name</code>, <code>darkrp_multicharacter.index</code>, <code>darkrp_multicharacter.job</code> | character: <code>darkrp_multicharacter</code> |
 | <code>advanced_character_creator</code> | <code>advanced_character_creator.ready</code>, <code>advanced_character_creator.name_is</code>, <code>advanced_character_creator.id_is</code>, <code>advanced_character_creator.job_is</code>, <code>advanced_character_creator.faction_is</code> | none | <code>advanced_character_creator.name</code>, <code>advanced_character_creator.first_name</code>, <code>advanced_character_creator.last_name</code>, <code>advanced_character_creator.id</code>, <code>advanced_character_creator.job</code>, <code>advanced_character_creator.faction</code>, <code>advanced_character_creator.faction_id</code> | character: <code>advanced_character_creator</code> |
-| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
+| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code>, <code>stormfox2.time_between</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
 | <code>ulib</code> | <code>ulib.has_access</code>, <code>ulib.usergroup_is</code> | none | <code>ulib.usergroup</code> | permissions: <code>ulib</code> |
 | <code>ulx</code> | <code>ulx.has_access</code>, <code>ulx.can_edit_dialogues</code> | none | none | none |
 | <code>sadmin</code> | <code>sadmin.has_access</code>, <code>sadmin.usergroup_is</code>, <code>sadmin.can_edit_dialogues</code> | none | <code>sadmin.usergroup</code> | permissions: <code>sadmin</code> |
@@ -1104,6 +1114,8 @@ The [step-by-step integration guide](../developers/integration-guide.md) explain
 Поддерживается только StormFox 2. Первый StormFox нужно выключить: рядом с ним StormFox 2 не запускается, и интеграция остаётся недоступной.
 
 Время в <code>&#123;stormfox2.time&#125;</code> показывается как <code>12:05</code>. Температура указана в градусах Цельсия, сила погоды от 0 до 1. Снег в StormFox 2 это погода <code>Rain</code> при температуре -2 и ниже, для него есть условие <code>stormfox2.is_snowing</code>.
+
+Условие <code>stormfox2.time_between</code> проверяет, что игровое время между <code>from</code> и <code>to</code> в виде <code>ЧЧ:ММ</code>, например с <code>22:00</code> до <code>06:00</code>. Такой промежуток идёт через полночь. Начало входит в промежуток, конец нет.
 
 ## DarkRP Multi Character
 
@@ -1131,7 +1143,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 | <code>darkrp_leveling</code> | DarkRP Leveling System | level, XP, can level | XP and level changes | level, xp, max_xp, progression |
 | <code>darkrp_multicharacter</code> | DarkRP Multi Character | ready, name, index, job | none | name, index, job, character |
 | <code>advanced_character_creator</code> | Advanced Character Creator 1.5.5+ | ready, name, ID, job, faction | none | name, first_name, last_name, id, job, faction, faction_id, character |
-| <code>stormfox2</code> | StormFox 2 | day, night, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
+| <code>stormfox2</code> | StormFox 2 | day, night, time range, rain, snow, fog, weather, temperature | none | weather, temperature, time, weather_percent, world |
 | <code>ulib</code> | ULib | access, usergroup | none | usergroup, permissions |
 | <code>ulx</code> | ULX | command access, editor access | none | none |
 | <code>sadmin</code> | sAdmin | access, usergroup, editor access | none | usergroup, permissions |
@@ -1151,7 +1163,7 @@ ULib, ULX и sAdmin читают access и groups. Они не заменяют 
 | <code>darkrp_leveling</code> | <code>darkrp_leveling.level_at_least</code>, <code>darkrp_leveling.level_at_most</code>, <code>darkrp_leveling.xp_at_least</code>, <code>darkrp_leveling.can_level_up</code> | <code>darkrp_leveling.add_xp</code>, <code>darkrp_leveling.take_xp</code>, <code>darkrp_leveling.add_levels</code>, <code>darkrp_leveling.set_level</code> | <code>darkrp_leveling.level</code>, <code>darkrp_leveling.xp</code>, <code>darkrp_leveling.max_xp</code> | progression: <code>darkrp_leveling</code> |
 | <code>darkrp_multicharacter</code> | <code>darkrp_multicharacter.ready</code>, <code>darkrp_multicharacter.name_is</code>, <code>darkrp_multicharacter.index_is</code>, <code>darkrp_multicharacter.job_is</code> | none | <code>darkrp_multicharacter.name</code>, <code>darkrp_multicharacter.index</code>, <code>darkrp_multicharacter.job</code> | character: <code>darkrp_multicharacter</code> |
 | <code>advanced_character_creator</code> | <code>advanced_character_creator.ready</code>, <code>advanced_character_creator.name_is</code>, <code>advanced_character_creator.id_is</code>, <code>advanced_character_creator.job_is</code>, <code>advanced_character_creator.faction_is</code> | none | <code>advanced_character_creator.name</code>, <code>advanced_character_creator.first_name</code>, <code>advanced_character_creator.last_name</code>, <code>advanced_character_creator.id</code>, <code>advanced_character_creator.job</code>, <code>advanced_character_creator.faction</code>, <code>advanced_character_creator.faction_id</code> | character: <code>advanced_character_creator</code> |
-| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
+| <code>stormfox2</code> | <code>stormfox2.is_day</code>, <code>stormfox2.is_night</code>, <code>stormfox2.is_raining</code>, <code>stormfox2.is_snowing</code>, <code>stormfox2.is_foggy</code>, <code>stormfox2.weather_is</code>, <code>stormfox2.temperature_at_least</code>, <code>stormfox2.temperature_at_most</code>, <code>stormfox2.time_between</code> | none | <code>stormfox2.weather</code>, <code>stormfox2.temperature</code>, <code>stormfox2.time</code>, <code>stormfox2.weather_percent</code> | world: <code>stormfox2</code> |
 | <code>ulib</code> | <code>ulib.has_access</code>, <code>ulib.usergroup_is</code> | none | <code>ulib.usergroup</code> | permissions: <code>ulib</code> |
 | <code>ulx</code> | <code>ulx.has_access</code>, <code>ulx.can_edit_dialogues</code> | none | none | none |
 | <code>sadmin</code> | <code>sadmin.has_access</code>, <code>sadmin.usergroup_is</code>, <code>sadmin.can_edit_dialogues</code> | none | <code>sadmin.usergroup</code> | permissions: <code>sadmin</code> |
@@ -1171,6 +1183,8 @@ The balance is the wallet and the bank together. <code>nmoney2.take_money</code>
 Only StormFox 2 is supported. Disable the original StormFox: StormFox 2 does not start next to it, and the integration stays unavailable.
 
 <code>&#123;stormfox2.time&#125;</code> shows time as <code>12:05</code>. Temperature is in degrees Celsius, and weather strength ranges from 0 to 1. Snow in StormFox 2 is <code>Rain</code> weather at -2 or below. Use <code>stormfox2.is_snowing</code> to check for it.
+
+The <code>stormfox2.time_between</code> condition checks that the game time is between <code>from</code> and <code>to</code>, written as <code>HH:MM</code>, for example <code>22:00</code> and <code>06:00</code>. Such a range goes through midnight. The start is included, the end is not.
 
 ## DarkRP Multi Character
 
@@ -1841,7 +1855,7 @@ Client hooks are presentation signals. Never grant rewards or mutate server stat
 
 1. Все IDs и params повторно валидируются.
 2. Считается и проверяется общий cost.
-3. Выполняются все preflight.
+3. Выполняются все preflight. Вместе с <code>false</code> функция может вернуть строку с причиной: она попадёт в лог и в подсказку автору.
 4. Создаётся или проверяется journal record.
 5. Actions выполняются по порядку.
 6. Первый отказ останавливает sequence.
@@ -1872,7 +1886,7 @@ The weapon allowlist can be managed under <strong>Talksmith Dialogue Studio → 
 
 1. Revalidate every ID and parameter set.
 2. Calculate and enforce total cost.
-3. Run every preflight.
+3. Run every preflight. Along with <code>false</code> the function may return a string with the reason: it goes to the log and to the author's hint.
 4. Create or check the journal record.
 5. Execute actions in order.
 6. Stop on the first rejection.

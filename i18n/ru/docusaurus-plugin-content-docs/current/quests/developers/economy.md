@@ -4,7 +4,7 @@ description: "Как подключить свою систему денег."
 sidebar_position: 3
 ---
 
-Деньги DarkRP и Helix работают сами. Для другой экономики добавьте серверные хуки, они проверяются первыми:
+Деньги DarkRP и Helix работают сами, в Sandbox — ещё и nMoney2. Для другой экономики добавьте серверные хуки, они проверяются первыми:
 
 ```lua
 hook.Add("TalksmithQuests.GetMoney", "MyEconomy", function(ply)

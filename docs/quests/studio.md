@@ -29,6 +29,16 @@ Players who have already taken a quest finish the version they started with.
 
 A new quest is saved as a server draft right away. Unsaved changes are also kept on your computer every 15 seconds. If another editor changed or deleted the same quest, Studio shows a window where you choose which version to keep.
 
+## Markers for all players
+
+**Settings → Appearance → World markers** applies to the whole server:
+
+- **Icons above quest NPCs and boards** turns these icons on or off;
+- **Goal markers** turns the markers of goals on or off;
+- **Distance of the icons above NPCs** is set from 5 to 150 m. The default is 38 m.
+
+What is turned off here is hidden for every player. The icons above NPCs are not seen through walls.
+
 ## Shortcuts
 
 | Key | Action |

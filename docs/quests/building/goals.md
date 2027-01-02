@@ -44,10 +44,20 @@ A quest's own NPC counts for the owner of the quest even if another player or th
 
 | Goal | ID | How it works |
 | --- | --- | --- |
-| Collect | `collect` | Picks up quest items placed on the map. Only the quest owner can take them; up to 32 |
+| Collect | `collect` | Picks up quest items placed on the map. Only the quest owner can take them; up to 32. [Several points and hidden items](#several-points-and-hidden-items) |
 | Use | `use` | Press `E` on an object of the set class. Holding the key counts once |
 | Get into a vehicle | `vehicle` | Take a seat in the created vehicle. Losing it fails the step |
 | Escort an NPC | `escort` | Bring all NPCs with the tag to the area. Losing one fails the step |
+
+### Several points and hidden items
+
+By default all items of a **Collect** goal lie next to each other at one point. Under **More points for the items** you can add up to 31 more, with **+ My position** or **+ With crosshair**.
+
+- Items are spread over all points evenly. If there are more points than items, the extra points stay empty.
+- **Random points** chooses anew which points get the items each time the step starts. After a reconnect the items stay where they were.
+- **Hidden: no markers on the items** removes the markers, so the player has to find the items. Describe where to look in the goal text or in a dialogue.
+
+All points must be on the map of the quest.
 
 ## Other
 

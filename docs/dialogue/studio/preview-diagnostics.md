@@ -21,7 +21,12 @@ Errors block save and Preview. Warnings identify suspicious but valid state. Sel
 - registered condition and action IDs;
 - scalar parameters and limits;
 - action security and permissions;
-- <code>open_dialogue</code> dependencies.
+- <code>open_dialogue</code> dependencies;
+- conditions that are never true together, such as "flag is set" and "flag is not set" with the same key. This is a warning, and the dialogue can still be saved.
+
+## Hints in the game
+
+When conditions hide every response during a conversation, or an action does not run, the reason appears in chat with the <code>[Talksmith]</code> label. Only players with access to Studio see it. A rejected action is also written to the server log with its ID.
 
 ## Preview
 
